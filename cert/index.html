@@ -62,7 +62,7 @@ textarea{width:100%;font:13px "JetBrains Mono",monospace;background:var(--bg);co
 </head>
 <body>
 <header><div class="bar">
-<span class="logo"><svg width="22" height="22" viewBox="2 2 20 20"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>DonatJS</span>
+<a class="logo" href="/" style="text-decoration:none" aria-label="DonatJS, kembali ke beranda"><svg width="22" height="22" viewBox="2 2 20 20"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>DonatJS</a>
 <nav id="nav"></nav></div></header>
 <main id="app"></main>
 <script>
@@ -90,7 +90,7 @@ function tok(){try{return sessionStorage.getItem(TOK)||""}catch(e){return ""}}
 function setTok(t){try{t?sessionStorage.setItem(TOK,t):sessionStorage.removeItem(TOK)}catch(e){}}
 function api(path,body,method){var h={"Content-Type":"application/json"};if(tok())h.Authorization="Bearer "+tok();
  return fetch(API+path,{method:method||(body?"POST":"GET"),headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,s:r.status,d:d}})},function(){return {ok:false,s:0,d:{error:"jaringan"}}})}
-function errMsg(r){var e=r.d&&r.d.error;return {captcha:"Jawaban verifikasi salah, coba lagi.",limit:"Terlalu sering mencoba, tunggu beberapa menit.",jaringan:"Tidak dapat terhubung ke server.",kirim:"Pesan gagal dikirim. Periksa pengaturan WhatsApp/email di server.",salah:"Kode salah atau sudah kedaluwarsa."}[e]||e||"Terjadi kesalahan."}
+function errMsg(r){var e=r.d&&r.d.error;return {captcha:"Jawaban verifikasi salah, coba lagi.",limit:"Terlalu sering mencoba, tunggu beberapa menit.",jaringan:"Tidak dapat terhubung ke server.",salah:"PIN salah.",terkunci:"Terlalu banyak PIN salah. Login dikunci sekitar 15 menit.",pin_format:"PIN baru harus 6 sampai 12 angka.",pin_lemah:"PIN terlalu mudah ditebak. Hindari angka berulang atau berurutan.",pin_sama:"PIN baru harus berbeda dari PIN lama."}[e]||e||"Terjadi kesalahan."}
 function fakeQR(seed){var h=0,i,x,y,r="";for(i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
  function f(x,y){h=(h*1103515245+12345+x*7+y*13)>>>0;return (h>>16)&1}
  for(y=0;y<25;y++)for(x=0;x<25;x++){var fin=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);
@@ -106,7 +106,7 @@ var VIEWS=[["daftar","Daftar"],["status","Status saya"],["verifikasi","Cek serti
 function qcode(){var q=location.search.replace(/^\?/,"");if(q.indexOf("=")>-1){var m=q.match(/(?:kode|k|code)=([^&]+)/i);q=m?m[1]:""}try{q=decodeURIComponent(q)}catch(e){}return q.trim().toUpperCase()}
 function view(){var h=location.hash.replace("#","");if(!h&&qcode())return "verifikasi";return VIEWS.some(function(v){return v[0]===h})?h:"daftar"}
 function render(){var v=view();
- $("#nav").innerHTML=VIEWS.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===v?"on":"")+'">'+x[1]+'</a>'}).join("");
+ $("#nav").innerHTML='<a href="/">Beranda</a><a href="/#katalog">Katalog</a>'+VIEWS.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===v?"on":"")+'">'+x[1]+'</a>'}).join("");
  ({daftar:vDaftar,status:vStatus,verifikasi:vVerif,admin:vAdmin})[v]()}
 function loading(){$("#app").innerHTML='<p class="note">Memuat...</p>'}
 // ===== DAFTAR =====
@@ -173,19 +173,19 @@ function vVerif(){
 // ===== ADMIN =====
 function vAdmin(){
  if(!tok()){
-  $("#app").innerHTML='<h1>Admin</h1><div class="card"><p style="margin-top:0">Kode masuk 6 angka dikirim ke WhatsApp atau email admin. Berlaku 5 menit.</p><div class="row" style="margin-top:0"><button id="bw">Kirim ke WhatsApp</button><button id="be" class="ghost">Kirim ke email</button><button id="bb" class="ghost">Keduanya</button></div><label for="pin">Kode 6 angka</label><input id="pin" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="row"><button id="lg">Masuk</button></div><p id="am" class="note"></p></div>';
-  function otp(via){$("#am").textContent="Mengirim...";api("/admin/otp",{via:via}).then(function(r){$("#am").textContent=r.ok?"Kode terkirim. Masukkan di atas.":errMsg(r)})}
-  $("#bw").onclick=function(){otp("wa")};$("#be").onclick=function(){otp("email")};$("#bb").onclick=function(){otp("both")};
-  $("#lg").onclick=function(){api("/admin/login",{code:$("#pin").value.trim()}).then(function(r){if(r.ok){setTok(r.d.token);render()}else $("#am").textContent=errMsg(r)})};return}
+  $("#app").innerHTML='<h1>Admin</h1><div class="card"><label for="pin">PIN admin</label><input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"><div class="row"><button id="lg">Masuk</button></div><p id="am" class="note"></p></div>';
+  function go(){var b=$("#lg");b.disabled=true;api("/admin/login",{code:$("#pin").value.trim()}).then(function(r){if(r.ok){setTok(r.d.token);render()}else{b.disabled=false;$("#am").textContent=errMsg(r)}})}
+  $("#lg").onclick=go;$("#pin").onkeydown=function(e){if(e.key==="Enter")go()};return}
  loading();
  api("/admin/orders").then(function(r){
   if(r.s===401){setTok("");render();return}
   if(!r.ok){$("#app").innerHTML='<p class="note">'+esc(errMsg(r))+'</p>';return}
   var h='<h1>Admin</h1><p class="sub">Cocokkan mutasi QRIS dengan nominal dan kode, lalu verifikasi. Pembeli otomatis menerima pesan saat diverifikasi.</p><div class="card tw"><table><thead><tr><th>Kode</th><th>Nama</th><th>Kontak</th><th>Paket</th><th>Nominal</th><th>Status</th><th></th></tr></thead><tbody>';
   h+=r.d.length?r.d.map(function(o){return '<tr><td><span class="code">'+o.kode+'</span></td><td>'+esc(o.nama)+'</td><td>'+esc(o.email)+'<br><a href="https://wa.me/'+esc(o.wa)+'" target="_blank" rel="noopener">'+esc(o.wa)+'</a></td><td>'+plan(o.paket).nama+(o.apps?'<span class="note" style="display:block;white-space:normal;min-width:220px">'+esc(o.apps.map(aname).join(", "))+'</span>':'')+'</td><td>'+rp(o.harga)+'</td><td>'+tag(o.status)+'</td><td>'+(o.status==="ok"?'':'<button data-a="ok" data-k="'+o.kode+'">Verifikasi</button> <button class="bad" data-a="tolak" data-k="'+o.kode+'">Tolak</button>')+'</td></tr>'}).join(""):'<tr><td colspan="7">Belum ada pendaftaran.</td></tr>';
-  h+='</tbody></table></div><div class="row"><button class="ghost" id="rf">Muat ulang</button><button class="ghost" id="out">Keluar</button></div>';
+  h+='</tbody></table></div><div class="row"><button class="ghost" id="rf">Muat ulang</button><button class="ghost" id="out">Keluar</button></div><div class="card" style="margin-top:16px"><h2>Ganti PIN</h2><label for="p0">PIN lama</label><input id="p0" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"><label for="p1">PIN baru (6 sampai 12 angka)</label><input id="p1" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"><label for="p2">Ulangi PIN baru</label><input id="p2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"><div class="row"><button id="cp">Simpan PIN</button></div><p id="pm" class="note"></p></div>';
   $("#app").innerHTML=h;
   document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){b.disabled=true;api("/admin/orders/"+b.dataset.k+"/"+b.dataset.a,{}).then(render)}});
+  $("#cp").onclick=function(){var m=$("#pm");if($("#p1").value!==$("#p2").value){m.textContent="Ulangi PIN baru tidak sama.";return}m.textContent="Menyimpan...";api("/admin/pin",{lama:$("#p0").value.trim(),baru:$("#p1").value.trim()}).then(function(r){if(r.ok){["p0","p1","p2"].forEach(function(i){$("#"+i).value=""});m.textContent="PIN diganti. Sesi di perangkat lain sudah keluar."}else if(r.s===401&&r.d.error==="unauthorized"){setTok("");render()}else m.textContent=errMsg(r)})};
   $("#rf").onclick=render;$("#out").onclick=function(){api("/admin/logout",{}).then(function(){setTok("");render()})}})}
 window.addEventListener("hashchange",render);render();
 })();
