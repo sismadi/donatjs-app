@@ -103,7 +103,9 @@ function copy(t,btn){function ok(){var o=btn.textContent;btn.textContent="Tersal
 function certHTML(o){var p=plan(o.paket);return '<div class="cert"><svg width="36" height="36" viewBox="2 2 20 20" style="color:var(--pr)"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg><h3>Sertifikat Lisensi DonatJS</h3><div class="note">Diberikan kepada</div><div class="nm">'+esc(o.nama)+'</div><div>'+esc(o.org||"")+'</div><p style="margin:12px 0 0">Pemegang lisensi <b>'+p.nama+'</b> ('+p.isi+')</p>'+(o.apps?'<p class="note" style="margin:6px 0 0">'+esc(o.apps.map(aname).join(", "))+'</p>':'')+'<p class="note" style="margin:6px 0 0">No. <span class="code">'+esc(o.sertifikat)+'</span> | Terbit '+tgl(o.diverifikasi)+'</p></div>'}
 // ===== NAV =====
 var VIEWS=[["daftar","Daftar"],["status","Status saya"],["verifikasi","Cek sertifikat"],["admin","Admin"]];
-function qcode(){var q=location.search.replace(/^\?/,"");if(q.indexOf("=")>-1){var m=q.match(/(?:kode|k|code)=([^&]+)/i);q=m?m[1]:""}try{q=decodeURIComponent(q)}catch(e){}return q.trim().toUpperCase()}
+var OPTS={opt1:"p10",opt2:"all",opt3:"agensi"};
+function optPlan(){var q=location.search.replace(/^\?/,"").split("&")[0].toLowerCase();return OPTS[q]||""}
+function qcode(){var q=location.search.replace(/^\?/,"");if(optPlan())return "";if(q.indexOf("=")>-1){var m=q.match(/(?:kode|k|code)=([^&]+)/i);q=m?m[1]:""}try{q=decodeURIComponent(q)}catch(e){}return q.trim().toUpperCase()}
 function view(){var h=location.hash.replace("#","");if(!h&&qcode())return "verifikasi";return VIEWS.some(function(v){return v[0]===h})?h:"daftar"}
 function render(){var v=view();
  $("#nav").innerHTML='<a href="/">Beranda</a><a href="/#katalog">Katalog</a>'+VIEWS.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===v?"on":"")+'">'+x[1]+'</a>'}).join("");
@@ -111,8 +113,9 @@ function render(){var v=view();
 function loading(){$("#app").innerHTML='<p class="note">Memuat...</p>'}
 // ===== DAFTAR =====
 function vDaftar(){
+ var DEF=optPlan()||"all";
  $("#app").innerHTML='<h1>Daftar pembelian template</h1><p class="sub">Isi data, bayar lewat QRIS, lalu dapatkan sertifikat dan badge setelah pembayaran diverifikasi. Konfirmasi dikirim ke email dan WhatsApp Anda.</p>'+
- '<div class="card"><label>Pilih paket</label><div class="plans">'+PLANS.map(function(p,i){return '<label class="plan'+(i===1?" sel":"")+'"><input type="radio" name="pl" value="'+p.id+'"'+(i===1?" checked":"")+'><b>'+p.nama+'</b>'+rp(p.harga)+'<br><small>'+p.isi+'</small></label>'}).join("")+'</div>'+
+ '<div class="card"><label>Pilih paket</label><div class="plans">'+PLANS.map(function(p,i){return '<label class="plan'+(p.id===DEF?" sel":"")+'"><input type="radio" name="pl" value="'+p.id+'"'+(p.id===DEF?" checked":"")+'><b>'+p.nama+'</b>'+rp(p.harga)+'<br><small>'+p.isi+'</small></label>'}).join("")+'</div>'+
  '<div id="pk" class="hide"><label>Pilih 10 aplikasi <span id="cnt" class="note"></span></label><input id="q" placeholder="Cari aplikasi atau bidang..." autocomplete="off"><div class="pick" id="pl" style="margin-top:8px"></div></div>'+
  '<label for="n">Nama lengkap</label><input id="n" autocomplete="name">'+
  '<label for="o">Organisasi / usaha</label><input id="o" autocomplete="organization">'+
@@ -128,7 +131,7 @@ function vDaftar(){
   $("#cnt").textContent="("+sel.length+"/10 dipilih)";
   $("#pl").innerHTML=APPS.filter(function(a){return !q||(a[1]+" "+a[2]).toLowerCase().indexOf(q)>-1}).map(function(a){var on=sel.indexOf(a[0])>-1;return '<label class="pi"><input type="checkbox" value="'+a[0]+'"'+(on?" checked":"")+(full&&!on?" disabled":"")+'>'+esc(a[1])+'<small>'+esc(a[2])+'</small></label>'}).join("")||'<p class="note" style="margin:6px">Tidak ada yang cocok.</p>'}
  function sync(){$("#pk").classList.toggle("hide",curPlan()!=="p10")}
- document.querySelectorAll("input[name=pl]").forEach(function(r){r.addEventListener("change",sync)});
+ document.querySelectorAll("input[name=pl]").forEach(function(r){r.addEventListener("change",function(){sync();var k=Object.keys(OPTS).filter(function(o){return OPTS[o]===r.value})[0];if(k&&history.replaceState)history.replaceState(null,"",location.pathname+"?"+k+location.hash)})});
  $("#pl").addEventListener("change",function(e){var v=e.target.value,i=sel.indexOf(v),st=$("#pl").scrollTop;
   if(e.target.checked&&i<0&&sel.length<10)sel.push(v);else if(!e.target.checked&&i>-1)sel.splice(i,1);drawPick();$("#pl").scrollTop=st});
  $("#q").addEventListener("input",drawPick);
