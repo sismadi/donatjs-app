@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pendaftaran Lisensi DonatJS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cpath fill='%23164391' d='M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--tx:#14203a;--mu:#5b6783;--bd:#dde3f0;--pr:#164391;--pr2:#386CC1;--onpr:#fff;--ok:#157a43;--okbg:#e3f5ea;--wa:#8a6100;--wabg:#fff3d1;--er:#b3261e;--erbg:#fde7e5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--card:#16203a;--tx:#e8edf9;--mu:#9aa7c7;--bd:#2a3858;--pr:#86AAFF;--pr2:#5b86e0;--onpr:#0e1526;--ok:#6fd49b;--okbg:#12301f;--wa:#f0c24d;--wabg:#33290d;--er:#ff9a92;--erbg:#3a1815}}
+:root[data-theme="dark"]{--bg:#0e1526;--card:#16203a;--tx:#e8edf9;--mu:#9aa7c7;--bd:#2a3858;--pr:#86AAFF;--pr2:#5b86e0;--onpr:#0e1526;--ok:#6fd49b;--okbg:#12301f;--wa:#f0c24d;--wabg:#33290d;--er:#ff9a92;--erbg:#3a1815}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:9}
+.bar{max-width:880px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font:700 18px "Bricolage Grotesque",sans-serif;color:var(--pr);display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:6px 12px;border-radius:99px;color:var(--mu);text-decoration:none;font-size:14px;font-weight:500}
+nav a.on{background:var(--pr);color:var(--onpr)}
+main{max-width:880px;margin:auto;padding:24px 16px 56px}
+h1{font:700 28px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 6px}
+h2{font:600 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.sub{color:var(--mu);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.plan{border:2px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;display:block;margin:0;font-weight:500}
+.plan input{width:auto;margin-right:6px}
+.plan.sel{border-color:var(--pr)}
+.plan b{display:block;font-size:17px}.plan small{color:var(--mu)}
+button,.btn{background:var(--pr);color:var(--onpr);border:0;border-radius:10px;padding:10px 18px;font:600 15px inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+button.bad{background:var(--er);color:var(--bg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.s-bayar{background:var(--wabg);color:var(--wa)}.s-cek{background:var(--wabg);color:var(--wa)}
+.s-ok{background:var(--okbg);color:var(--ok)}.s-tolak{background:var(--erbg);color:var(--er)}
+.code{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--bg);border:1px dashed var(--bd);padding:2px 8px;border-radius:6px}
+.note{font-size:13px;color:var(--mu)}
+.qris{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+@media(max-width:560px){.qris{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.qr{width:200px;height:200px;background:#fff;padding:8px;border-radius:10px;border:1px solid var(--bd)}
+.qr svg,.qr img{width:100%;height:100%;display:block}
+.cert{border:3px double var(--pr);border-radius:12px;padding:28px 20px;text-align:center;background:var(--card);position:relative}
+.cert h3{font:700 26px "Bricolage Grotesque",sans-serif;margin:8px 0;color:var(--pr)}
+.cert .nm{font:700 30px "Bricolage Grotesque",sans-serif;margin:10px 0 2px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ok);background:var(--okbg);color:var(--ok);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+textarea{width:100%;font:13px "JetBrains Mono",monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;min-height:70px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<span class="logo"><svg width="22" height="22" viewBox="2 2 20 20"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>DonatJS</span>
+<nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+(function(){
+// ===== KONFIGURASI =====
+var PLANS=[
+ {id:"p10",nama:"Pilih 10",harga:599000,isi:"10 aplikasi pilihan"},
+ {id:"all",nama:"Semua Aplikasi",harga:990000,isi:"127 aplikasi, 1 organisasi"},
+ {id:"agensi",nama:"Lisensi Agensi",harga:3900000,isi:"127 aplikasi, boleh untuk klien"}
+];
+var ADMIN_PIN="1234";            // ganti sebelum dipakai
+var ADMIN_WA="6287885073237",ADMIN_EMAIL="wawan@sismadi.com";
+var CERT_BASE=location.origin+location.pathname+"?";   // tautan verifikasi = alamat halaman ini + ?kode
+var QRIS_IMG="";                 // isi data-URI gambar QRIS asli (gambar dari URL luar diblokir)
+var KEY="djs_orders",ME="djs_me",ADM="djs_admin";
+// ===== DATABASE (localStorage) =====
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){alert("Penyimpanan penuh atau diblokir.")}}
+function me(){try{return localStorage.getItem(ME)||""}catch(e){return ""}}
+function setMe(c){try{localStorage.setItem(ME,c)}catch(e){}}
+function isAdm(){try{return sessionStorage.getItem(ADM)==="1"}catch(e){return false}}
+function find(c){c=(c||"").trim().toUpperCase();return load().filter(function(o){return o.kode===c})[0]}
+function upd(c,f){var a=load();a.forEach(function(o){if(o.kode===c)f(o)});save(a)}
+// ===== UTIL =====
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rp(n){return "Rp"+n.toLocaleString("id-ID")}
+function tgl(t){return new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}
+function plan(id){return PLANS.filter(function(p){return p.id===id})[0]}
+function rnd(n){var s="",c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(var i=0;i<n;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function tag(s){var m={bayar:["Menunggu pembayaran","s-bayar"],cek:["Menunggu verifikasi","s-cek"],ok:["Terverifikasi","s-ok"],tolak:["Ditolak","s-tolak"]}[s];return '<span class="tag '+m[1]+'">'+m[0]+'</span>'}
+function fakeQR(seed){var h=0,i,x,y,r="";for(i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+ function f(x,y){h=(h*1103515245+12345+x*7+y*13)>>>0;return (h>>16)&1}
+ for(y=0;y<25;y++)for(x=0;x<25;x++){var fin=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);
+  var on=fin?(x%18<7&&y%18<7&&!(x%18>0&&x%18<6&&y%18>0&&y%18<6&&!(x%18>1&&x%18<5&&y%18>1&&y%18<5))):f(x,y);
+  if(on)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+ return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" fill="#000">'+r+'</svg>'}
+function copy(t,btn){function ok(){var o=btn.textContent;btn.textContent="Tersalin";setTimeout(function(){btn.textContent=o},1500)}
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+ function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}}
+// ===== NAV =====
+var VIEWS=[["daftar","Daftar"],["status","Status saya"],["verifikasi","Cek sertifikat"],["admin","Admin"]];
+function qcode(){var q=location.search.replace(/^\?/,"");if(q.indexOf("=")>-1){var m=q.match(/(?:kode|k|code)=([^&]+)/i);q=m?m[1]:""}try{q=decodeURIComponent(q)}catch(e){}return q.trim().toUpperCase()}
+function view(){var h=location.hash.replace("#","");if(!h&&qcode())return "verifikasi";return VIEWS.some(function(v){return v[0]===h})?h:"daftar"}
+function render(){var v=view();
+ $("#nav").innerHTML=VIEWS.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===v?"on":"")+'">'+x[1]+'</a>'}).join("");
+ var f={daftar:vDaftar,status:vStatus,verifikasi:vVerif,admin:vAdmin}[v];f()}
+// ===== DAFTAR =====
+function vDaftar(){
+ var ca=1+Math.floor(Math.random()*9),cb=1+Math.floor(Math.random()*9);
+ $("#app").innerHTML='<h1>Daftar pembelian template</h1><p class="sub">Isi data, bayar lewat QRIS, lalu dapatkan sertifikat dan badge setelah pembayaran diverifikasi.</p>'+
+ '<div class="card"><label>Pilih paket</label><div class="plans">'+PLANS.map(function(p,i){return '<label class="plan'+(i===1?" sel":"")+'"><input type="radio" name="pl" value="'+p.id+'"'+(i===1?" checked":"")+'><b>'+p.nama+'</b>'+rp(p.harga)+'<br><small>'+p.isi+'</small></label>'}).join("")+'</div>'+
+ '<label for="n">Nama lengkap</label><input id="n" autocomplete="name">'+
+ '<label for="o">Organisasi / usaha</label><input id="o" autocomplete="organization">'+
+ '<label for="e">Email</label><input id="e" type="email" autocomplete="email">'+
+ '<label for="w">WhatsApp</label><input id="w" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">'+
+ '<label for="cx">Verifikasi: berapa '+ca+' + '+cb+' ?</label><input id="cx" inputmode="numeric" autocomplete="off">'+
+ '<p id="err" class="note" style="color:var(--er)"></p><div class="row"><button id="go">Daftar dan lanjut bayar</button></div></div>';
+ document.querySelectorAll(".plan").forEach(function(l){l.addEventListener("click",function(){document.querySelectorAll(".plan").forEach(function(x){x.classList.remove("sel")});l.classList.add("sel")})});
+ $("#go").onclick=function(){
+  var n=$("#n").value.trim(),o=$("#o").value.trim(),e=$("#e").value.trim(),w=$("#w").value.trim(),p=document.querySelector("input[name=pl]:checked").value;
+  if($("#cx").value.trim()!==String(ca+cb)){$("#err").textContent="Jawaban verifikasi salah, coba lagi.";$("#cx").value="";return}
+  if(n.length<3||!/^\S+@\S+\.\S+$/.test(e)||w.replace(/\D/g,"").length<9){$("#err").textContent="Lengkapi nama, email yang valid, dan nomor WhatsApp.";return}
+  var a=load(),kode;do{kode="DJS-"+rnd(6)}while(a.some(function(x){return x.kode===kode}));
+  a.push({kode:kode,nama:n,org:o,email:e,wa:w,paket:p,harga:plan(p).harga,status:"bayar",dibuat:Date.now()});
+  save(a);setMe(kode);location.hash="#status"}}
+// ===== STATUS =====
+function vStatus(){var o=find(me());
+ if(!o){$("#app").innerHTML='<h1>Status saya</h1><div class="card"><p>Belum ada pendaftaran di perangkat ini.</p><div class="row"><a class="btn" href="#daftar">Daftar sekarang</a></div><label for="kc">Atau masukkan kode pendaftaran</label><input id="kc" placeholder="DJS-XXXXXX"><div class="row"><button id="kb" class="ghost">Buka</button></div></div>';
+  $("#kb").onclick=function(){var x=find($("#kc").value);if(x){setMe(x.kode);render()}else alert("Kode tidak ditemukan di penyimpanan peramban ini.")};return}
+ var p=plan(o.paket),h='<h1>Status saya</h1><p class="sub">Kode: <span class="code">'+o.kode+'</span> '+tag(o.status)+'</p>';
+ h+='<div class="card"><h2>'+esc(o.nama)+'</h2><div class="note">'+esc(o.org||"-")+' | '+esc(o.email)+' | '+esc(o.wa)+'</div><p style="margin:10px 0 0"><b>'+p.nama+'</b> ('+p.isi+') | <b>'+rp(o.harga)+'</b></p></div>';
+ if(o.status!=="ok"){var bw=o.wa.replace(/\D/g,"");bw=bw.charAt(0)==="0"?"62"+bw.slice(1):bw;
+  var msg="Pendaftaran template DonatJS\nKode: "+o.kode+"\nNama: "+o.nama+"\nOrganisasi: "+(o.org||"-")+"\nPaket: "+p.nama+" ("+rp(o.harga)+")\nEmail: "+o.email+"\nWA: "+o.wa,em=encodeURIComponent(msg),
+  mail="mailto:"+encodeURIComponent(o.email)+","+ADMIN_EMAIL+"?subject="+encodeURIComponent("Pendaftaran DonatJS "+o.kode)+"&body="+em;
+  h+='<div class="card"><h2>Kirim konfirmasi pendaftaran</h2><p class="note" style="margin-top:0">Pesan sudah disiapkan. Tekan tombol di bawah, lalu kirim dari WhatsApp atau aplikasi email Anda.</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+ADMIN_WA+'?text='+em+'">WhatsApp ke admin</a><a class="btn ghost" style="background:transparent;color:var(--pr);border:1px solid var(--pr)" target="_blank" rel="noopener" href="https://wa.me/'+bw+'?text='+em+'">WhatsApp ke nomor saya</a><a class="btn ghost" style="background:transparent;color:var(--pr);border:1px solid var(--pr)" target="_blank" rel="noopener" href="'+mail+'">Email ke saya dan admin</a></div></div>'}
+ if(o.status==="bayar"){h+='<div class="card"><h2>Bayar dengan QRIS</h2><div class="qris"><div class="qr">'+(QRIS_IMG?'<img alt="QRIS" src="'+QRIS_IMG+'">':fakeQR(o.kode))+'</div><div><p style="margin:0 0 6px">Pindai dengan aplikasi bank atau e-wallet, lalu bayar tepat <b>'+rp(o.harga)+'</b>. Tulis kode <span class="code">'+o.kode+'</span> pada catatan bila ada.</p>'+(QRIS_IMG?'':'<p class="note">Ini QR contoh. Isi <span class="code">QRIS_IMG</span> dengan QRIS asli sebelum dipakai.</p>')+'<div class="row"><button id="paid">Saya sudah bayar</button></div></div></div></div>'}
+ if(o.status==="cek")h+='<div class="card"><p style="margin:0">Terima kasih. Pembayaran sedang diperiksa admin. Muat ulang halaman ini nanti untuk melihat statusnya.</p></div>';
+ if(o.status==="tolak")h+='<div class="card"><p style="margin:0">Pembayaran tidak dapat diverifikasi. Hubungi admin dengan menyertakan kode <span class="code">'+o.kode+'</span>.</p></div>';
+ if(o.status==="ok"){var link=CERT_BASE+o.kode,snip='<a href="'+link+'">DonatJS Verified | '+o.kode+'</a>';
+  h+='<div class="card"><div class="cert"><svg width="40" height="40" viewBox="2 2 20 20" style="color:var(--pr)"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg><h3>Sertifikat Lisensi DonatJS</h3><div class="note">Diberikan kepada</div><div class="nm">'+esc(o.nama)+'</div><div>'+esc(o.org||"")+'</div><p style="margin:12px 0 0">Pemegang lisensi <b>'+p.nama+'</b> ('+p.isi+')</p><p class="note" style="margin:6px 0 0">No. <span class="code">'+o.sertifikat+'</span> | Terbit '+tgl(o.diverifikasi)+'</p></div><p class="note">Simpan sertifikat dengan tangkapan layar.</p></div>'+
+  '<div class="card"><h2>Badge terverifikasi</h2><p><span class="badge">&#10003; DonatJS Verified</span></p><p class="note">Tempel di situs Anda. Pengunjung yang mengeklik langsung melihat keaslian lisensi untuk kode <span class="code">'+o.kode+'</span>. Tautan: <span class="code">'+esc(link)+'</span></p><textarea readonly id="sn">'+esc(snip)+'</textarea><div class="row"><button id="cp">Salin kode badge</button><button id="cl" class="ghost">Salin tautan verifikasi</button></div></div>'}
+ $("#app").innerHTML=h;
+ if($("#paid"))$("#paid").onclick=function(){upd(o.kode,function(x){x.status="cek";x.dibayar=Date.now()});render()};
+ if($("#cp")){$("#cp").onclick=function(){copy(snip,$("#cp"))};$("#cl").onclick=function(){copy(link,$("#cl"))}}}
+// ===== VERIFIKASI PUBLIK =====
+function vVerif(){
+ $("#app").innerHTML='<h1>Cek sertifikat</h1><p class="sub">Masukkan kode untuk memastikan lisensi DonatJS asli dan sudah lunas.</p><div class="card"><label for="vc">Kode pendaftaran</label><input id="vc" placeholder="DJS-XXXXXX" autocomplete="off" value="'+esc(qcode())+'"><div class="row"><button id="vb">Periksa</button></div><div id="vr" style="margin-top:14px"></div></div>';
+ function chk(c){var o=find(c),r=$("#vr");
+  if(!c){r.innerHTML="";return}
+  if(o&&o.status==="ok"){var p=plan(o.paket);
+   r.innerHTML='<span class="badge">&#10003; Lisensi terverifikasi</span><div class="cert" style="margin-top:14px"><svg width="36" height="36" viewBox="2 2 20 20" style="color:var(--pr)"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg><h3>Sertifikat Lisensi DonatJS</h3><div class="note">Diberikan kepada</div><div class="nm">'+esc(o.nama)+'</div><div>'+esc(o.org||"")+'</div><p style="margin:12px 0 0">Pemegang lisensi <b>'+p.nama+'</b> ('+p.isi+')</p><p class="note" style="margin:6px 0 0">No. <span class="code">'+o.sertifikat+'</span> | Terbit '+tgl(o.diverifikasi)+'</p></div>'}
+  else if(o)r.innerHTML='<span class="tag s-cek">Belum terverifikasi</span><p class="note">Pembayaran untuk kode <span class="code">'+esc(c)+'</span> belum dikonfirmasi.</p>';
+  else r.innerHTML='<span class="tag s-tolak">Kode tidak ditemukan</span><p class="note">Periksa kembali kode <span class="code">'+esc(c)+'</span>.</p>'}
+ $("#vb").onclick=function(){var v=$("#vc").value.trim().toUpperCase();try{history.replaceState(null,"",location.pathname+(v?"?"+v:"")+location.hash)}catch(e){}chk(v)};
+ chk(qcode())}
+// ===== ADMIN =====
+function vAdmin(){
+ if(!isAdm()){$("#app").innerHTML='<h1>Admin</h1><div class="card"><label for="pin">PIN admin</label><input id="pin" type="password"><div class="row"><button id="lg">Masuk</button></div><p class="note">Hanya melihat data yang tersimpan di peramban ini.</p></div>';
+  $("#lg").onclick=function(){if($("#pin").value===ADMIN_PIN){try{sessionStorage.setItem(ADM,"1")}catch(e){}render()}else alert("PIN salah.")};return}
+ var a=load().slice().reverse();
+ var h='<h1>Admin</h1><p class="sub">Cocokkan mutasi QRIS dengan nominal dan kode, lalu verifikasi.</p><div class="card tw"><table><thead><tr><th>Kode</th><th>Nama</th><th>Paket</th><th>Nominal</th><th>Status</th><th></th></tr></thead><tbody>';
+ h+=a.length?a.map(function(o){return '<tr><td><span class="code">'+o.kode+'</span></td><td>'+esc(o.nama)+'</td><td>'+plan(o.paket).nama+'</td><td>'+rp(o.harga)+'</td><td>'+tag(o.status)+'</td><td>'+(o.status==="ok"?'':'<button data-a="ok" data-k="'+o.kode+'">Verifikasi</button> <button class="bad" data-a="tolak" data-k="'+o.kode+'">Tolak</button>')+'</td></tr>'}).join(""):'<tr><td colspan="6">Belum ada pendaftaran.</td></tr>';
+ h+='</tbody></table></div><div class="row"><button class="ghost" id="out">Keluar</button></div>';
+ $("#app").innerHTML=h;
+ document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){var k=b.dataset.k,ok=b.dataset.a==="ok";
+  upd(k,function(o){if(ok){o.status="ok";o.diverifikasi=Date.now();o.sertifikat=o.sertifikat||("DJS/"+new Date().getFullYear()+"/"+rnd(5))}else o.status="tolak"});render()}});
+ $("#out").onclick=function(){try{sessionStorage.removeItem(ADM)}catch(e){}render()}}
+window.addEventListener("hashchange",render);render();
+})();
+</script>
+</body>
+</html>
