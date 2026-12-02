@@ -274,6 +274,7 @@ footer .bar{align-items:center}
       <a href="#harga">Harga</a>
       <a href="#batas">Batasan</a>
       <a href="#faq">Tanya jawab</a>
+      <a href="/cert/#verifikasi">Cek lisensi</a>
       <a class="btn btn-primary btn-sm" href="#pesan" data-kontak>Pesan template</a>
     </nav>
   </div>
@@ -502,17 +503,17 @@ footer .bar{align-items:center}
   <div class="wrap bar">
     <a class="brand" href="#atas" style="font-size:1.1rem">
       <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path fill-rule="evenodd" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>DonatJS</a>
-    <span>Made with donat.id</span>
+    <span><a href="/cert/#daftar">Daftar lisensi</a> · <a href="/cert/#status">Status saya</a> · <a href="/cert/#verifikasi">Cek sertifikat</a> · Made with donat.id</span>
   </div>
 </footer>
 
 <script>
-// Alamat tujuan tombol "Pesan template". Ganti dengan WhatsApp, formulir, atau email Anda.
-var KONTAK_URL = "https://donat.id";
+// Alamat tujuan tombol "Pesan template": halaman pendaftaran di /cert/.
+var KONTAK_URL = "/cert/#daftar";   // halaman pendaftaran lisensi (repo donatjs-api melayani /api/*)
 var DEMO_BASE = "https://app.donat.id/";
 
 document.querySelectorAll("[data-kontak]").forEach(function(a){
-  a.href = KONTAK_URL; a.target = "_blank"; a.rel = "noopener";
+  a.href = KONTAK_URL;
 });
 
 /* ---------- Simulasi alur tiket ---------- */
@@ -633,7 +634,7 @@ var SULTAN = {nama:"Beli Putus", harga:150000000, teks:"Seluruh 127 aplikasi men
   s.innerHTML = "<div><h3></h3><p></p></div><div><div class=\"price\"></div><a class=\"btn btn-ghost btn-sm\" data-kontak></a></div>";
   s.querySelector("h3").textContent = SULTAN.nama; s.querySelector("p").textContent = SULTAN.teks;
   s.querySelector(".price").textContent = RUPIAH(SULTAN.harga); s.querySelector(".btn").textContent = SULTAN.tombol;
-  document.querySelectorAll("[data-kontak]").forEach(function(a){ a.href = KONTAK_URL; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-kontak]").forEach(function(a){ a.href = KONTAK_URL; });
 })();
 document.documentElement.lang = "id";
 /* Favicon: pastikan terpasang, dan terang di tab mode gelap */
