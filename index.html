@@ -1,194 +1,667 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pendaftaran Lisensi DonatJS</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cpath fill='%23164391' d='M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Template Aplikasi DonatJS</title>
+<meta name="description" content="127 template aplikasi web siap pakai tanpa server: kasir, antrean, laundry, perpustakaan, klinik, sekolah, desa. Coba demo gratis, bayar sekali mulai Rp599.000.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#164391">
+<meta name="application-name" content="DonatJS">
+<link rel="icon" id="fav" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cpath fill='%23164391' d='M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="DonatJS">
+<meta property="og:title" content="Template Aplikasi Web DonatJS: 127 Aplikasi Siap Pakai">
+<meta property="og:description" content="127 template aplikasi web siap pakai tanpa server: kasir, antrean, laundry, perpustakaan, klinik, sekolah, desa. Coba demo gratis, bayar sekali mulai Rp599.000.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Template Aplikasi Web DonatJS: 127 Aplikasi Siap Pakai">
+<meta name="twitter:description" content="127 template aplikasi web siap pakai tanpa server: kasir, antrean, laundry, perpustakaan, klinik, sekolah, desa. Coba demo gratis, bayar sekali mulai Rp599.000.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Template Aplikasi DonatJS","description":"127 template aplikasi web siap pakai tanpa server: kasir, antrean, laundry, perpustakaan, klinik, sekolah, desa. Coba demo gratis, bayar sekali mulai Rp599.000.","brand":{"@type":"Brand","name":"DonatJS"},"category":"Template aplikasi web","offers":{"@type":"AggregateOffer","priceCurrency":"IDR","lowPrice":599000,"highPrice":3900000,"offerCount":3,"availability":"https://schema.org/InStock"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Datanya disimpan di mana?","acceptedAnswer":{"@type":"Answer","text":"Di penyimpanan browser (localStorage) pada perangkat yang dipakai, sekitar 5 MB per alamat situs. Gunakan Ekspor CSV untuk cadangan dan untuk memindahkan data."}},{"@type":"Question","name":"Perlu internet?","acceptedAnswer":{"@type":"Answer","text":"Ya. Tampilan dan kerangka program dimuat dari kit.donat.id, jadi perangkat perlu terhubung saat aplikasi dibuka."}},{"@type":"Question","name":"Bisa disesuaikan dengan usaha saya?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Nama, kolom, status, halaman, laporan, dokumen cetak, dan menu diatur lewat data di config.js dan berkas data, tanpa mengubah kode kerangka."}},{"@type":"Question","name":"Bisa dipakai beberapa orang sekaligus?","acceptedAnswer":{"@type":"Answer","text":"Tiap perangkat menyimpan datanya sendiri. Untuk pemakaian bersama dengan satu data dan hak akses, kebutuhan Anda perlu dibicarakan dulu."}},{"@type":"Question","name":"Kebutuhan saya tidak ada di daftar.","acceptedAnswer":{"@type":"Answer","text":"Sebutkan saat memesan. Kerangka yang sama dipakai untuk semua aplikasi, jadi jenis baru yang berupa pencatatan dan laporan umumnya bisa disusun dari contoh terdekat."}}]},{"@type":"ItemList","name":"Demo aplikasi DonatJS","numberOfItems":127,"itemListElement":[{"@type":"ListItem","position":1,"name":"Kasir Toko","url":"https://app.donat.id/kasir"},{"@type":"ListItem","position":2,"name":"Antrian","url":"https://app.donat.id/antrian"},{"@type":"ListItem","position":3,"name":"Parkir","url":"https://app.donat.id/parkir"},{"@type":"ListItem","position":4,"name":"Perpustakaan","url":"https://app.donat.id/perpustakaan"},{"@type":"ListItem","position":5,"name":"Laundry","url":"https://app.donat.id/laundry"},{"@type":"ListItem","position":6,"name":"Booking Lapangan Olahraga","url":"https://app.donat.id/booking-lapangan"},{"@type":"ListItem","position":7,"name":"Arisan dan Tabungan Kelompok","url":"https://app.donat.id/arisan"},{"@type":"ListItem","position":8,"name":"Helpdesk dan Ticketing","url":"https://app.donat.id/helpdesk"},{"@type":"ListItem","position":9,"name":"Bengkel dan Servis Kendaraan","url":"https://app.donat.id/bengkel"},{"@type":"ListItem","position":10,"name":"E-commerce","url":"https://app.donat.id/e-commerce"},{"@type":"ListItem","position":11,"name":"Food Delivery","url":"https://app.donat.id/food-delivery"},{"@type":"ListItem","position":12,"name":"Lelang Online","url":"https://app.donat.id/lelang-online"},{"@type":"ListItem","position":13,"name":"Logistik dan Pengiriman","url":"https://app.donat.id/logistik-pengiriman"},{"@type":"ListItem","position":14,"name":"Loyalty, Poin dan Kupon","url":"https://app.donat.id/loyalty-poin"},{"@type":"ListItem","position":15,"name":"Manajemen Franchise","url":"https://app.donat.id/manajemen-franchise"},{"@type":"ListItem","position":16,"name":"Manajemen Gudang (WMS)","url":"https://app.donat.id/wms-gudang"},{"@type":"ListItem","position":17,"name":"Marketplace","url":"https://app.donat.id/marketplace"},{"@type":"ListItem","position":18,"name":"Print on Demand","url":"https://app.donat.id/print-on-demand"},{"@type":"ListItem","position":19,"name":"Real Estate dan Listing Properti","url":"https://app.donat.id/real-estate"},{"@type":"ListItem","position":20,"name":"Affiliate dan Referral","url":"https://app.donat.id/affiliate-referral"},{"@type":"ListItem","position":21,"name":"Donasi dan Crowdfunding","url":"https://app.donat.id/donasi-crowdfunding"},{"@type":"ListItem","position":22,"name":"Investasi (Pencatatan Portofolio)","url":"https://app.donat.id/investasi-portofolio"},{"@type":"ListItem","position":23,"name":"Invoice dan Billing","url":"https://app.donat.id/invoice-billing"},{"@type":"ListItem","position":24,"name":"Keuangan dan Akuntansi","url":"https://app.donat.id/keuangan-akuntansi"},{"@type":"ListItem","position":25,"name":"Koperasi dan Simpan Pinjam","url":"https://app.donat.id/koperasi"},{"@type":"ListItem","position":26,"name":"Langganan Digital","url":"https://app.donat.id/langganan-digital"},{"@type":"ListItem","position":27,"name":"Pajak Online (Pencatat)","url":"https://app.donat.id/pajak-online"},{"@type":"ListItem","position":28,"name":"Zakat, Infaq dan Wakaf","url":"https://app.donat.id/zakat-infaq-wakaf"},{"@type":"ListItem","position":29,"name":"e-Budgeting","url":"https://app.donat.id/e-budgeting"},{"@type":"ListItem","position":30,"name":"e-Faktur dan Pelaporan Pajak (Pencatat)","url":"https://app.donat.id/e-faktur"},{"@type":"ListItem","position":31,"name":"Booking Klinik dan Janji Medis","url":"https://app.donat.id/booking-klinik"},{"@type":"ListItem","position":32,"name":"Kalender dan Penjadwalan","url":"https://app.donat.id/kalender-penjadwalan"},{"@type":"ListItem","position":33,"name":"Layanan Rumah Tangga On-Demand","url":"https://app.donat.id/layanan-rumah-tangga"},{"@type":"ListItem","position":34,"name":"Manajemen Event","url":"https://app.donat.id/manajemen-event"},{"@type":"ListItem","position":35,"name":"Manajemen Gedung dan Fasilitas","url":"https://app.donat.id/manajemen-gedung"},{"@type":"ListItem","position":36,"name":"Rental Kendaraan","url":"https://app.donat.id/rental-kendaraan"},{"@type":"ListItem","position":37,"name":"Reservasi Hotel","url":"https://app.donat.id/reservasi-hotel"},{"@type":"ListItem","position":38,"name":"Reservasi Restoran","url":"https://app.donat.id/reservasi-restoran"},{"@type":"ListItem","position":39,"name":"Salon dan Spa Booking","url":"https://app.donat.id/salon-spa"},{"@type":"ListItem","position":40,"name":"Tiket","url":"https://app.donat.id/tiket-acara"},{"@type":"ListItem","position":41,"name":"Transportasi Publik","url":"https://app.donat.id/transportasi-publik"},{"@type":"ListItem","position":42,"name":"Wisata, Tour dan Travel Booking","url":"https://app.donat.id/tour-travel"},{"@type":"ListItem","position":43,"name":"CBT dan Ujian Online","url":"https://app.donat.id/cbt-ujian"},{"@type":"ListItem","position":44,"name":"Language Learning dan Flashcards","url":"https://app.donat.id/flashcards"},{"@type":"ListItem","position":45,"name":"Manajemen Beasiswa","url":"https://app.donat.id/beasiswa"},{"@type":"ListItem","position":46,"name":"Manajemen Sekolah","url":"https://app.donat.id/manajemen-sekolah"},{"@type":"ListItem","position":47,"name":"Marketplace Tutor dan Les Privat","url":"https://app.donat.id/marketplace-tutor"},{"@type":"ListItem","position":48,"name":"Peer Review dan Manajemen Konferensi","url":"https://app.donat.id/peer-review"},{"@type":"ListItem","position":49,"name":"Penelitian dan PkM","url":"https://app.donat.id/penelitian-pkm"},{"@type":"ListItem","position":50,"name":"Penerimaan Mahasiswa Baru (PMB)","url":"https://app.donat.id/pmb"},{"@type":"ListItem","position":51,"name":"Pengecekan Plagiarisme","url":"https://app.donat.id/plagiarisme"},{"@type":"ListItem","position":52,"name":"Penitipan Anak (Daycare)","url":"https://app.donat.id/daycare"},{"@type":"ListItem","position":53,"name":"Pesantren dan Manajemen TPQ","url":"https://app.donat.id/pesantren-tpq"},{"@type":"ListItem","position":54,"name":"Portal Alumni","url":"https://app.donat.id/portal-alumni"},{"@type":"ListItem","position":55,"name":"Repository Institusi dan Jurnal (OJS)","url":"https://app.donat.id/repository-ojs"},{"@type":"ListItem","position":56,"name":"Research Data Management","url":"https://app.donat.id/research-data"},{"@type":"ListItem","position":57,"name":"CRM","url":"https://app.donat.id/crm"},{"@type":"ListItem","position":58,"name":"E-Government dan SPBE (Layanan)","url":"https://app.donat.id/e-government"},{"@type":"ListItem","position":59,"name":"Manajemen Dokumen dan Arsip","url":"https://app.donat.id/manajemen-dokumen"},{"@type":"ListItem","position":60,"name":"Manajemen Kebencanaan","url":"https://app.donat.id/kebencanaan"},{"@type":"ListItem","position":61,"name":"Manajemen Legal dan Kasus","url":"https://app.donat.id/manajemen-legal"},{"@type":"ListItem","position":62,"name":"Manajemen Proyek","url":"https://app.donat.id/manajemen-proyek"},{"@type":"ListItem","position":63,"name":"Manajemen Vendor dan Procurement","url":"https://app.donat.id/vendor-procurement"},{"@type":"ListItem","position":64,"name":"Pengaduan Masyarakat","url":"https://app.donat.id/pengaduan"},{"@type":"ListItem","position":65,"name":"Perizinan Online","url":"https://app.donat.id/perizinan-online"},{"@type":"ListItem","position":66,"name":"Persuratan dan Naskah Dinas","url":"https://app.donat.id/persuratan"},{"@type":"ListItem","position":67,"name":"e-Procurement dan LPSE (Pencatat)","url":"https://app.donat.id/e-procurement"},{"@type":"ListItem","position":68,"name":"Asuransi Online","url":"https://app.donat.id/asuransi"},{"@type":"ListItem","position":69,"name":"Donor Darah","url":"https://app.donat.id/donor-darah"},{"@type":"ListItem","position":70,"name":"HRM dan Payroll","url":"https://app.donat.id/hrm-payroll"},{"@type":"ListItem","position":71,"name":"Kepegawaian ASN dan e-Kinerja","url":"https://app.donat.id/kepegawaian-asn"},{"@type":"ListItem","position":72,"name":"Kependudukan","url":"https://app.donat.id/kependudukan"},{"@type":"ListItem","position":73,"name":"Klinik Hewan","url":"https://app.donat.id/klinik-hewan"},{"@type":"ListItem","position":74,"name":"Konseling Online","url":"https://app.donat.id/konseling-online"},{"@type":"ListItem","position":75,"name":"LIMS (Laboratorium Penelitian)","url":"https://app.donat.id/lims"},{"@type":"ListItem","position":76,"name":"Laboratorium dan Radiologi","url":"https://app.donat.id/laboratorium"},{"@type":"ListItem","position":77,"name":"Manajemen Apotek","url":"https://app.donat.id/apotek"},{"@type":"ListItem","position":78,"name":"Manajemen Bansos","url":"https://app.donat.id/bansos"},{"@type":"ListItem","position":79,"name":"Manajemen Komunitas","url":"https://app.donat.id/komunitas"},{"@type":"ListItem","position":80,"name":"Manajemen Masjid dan Rumah Ibadah","url":"https://app.donat.id/masjid"},{"@type":"ListItem","position":81,"name":"Manajemen Organisasi dan Keanggotaan","url":"https://app.donat.id/organisasi-keanggotaan"},{"@type":"ListItem","position":82,"name":"Manajemen Panti dan Yayasan","url":"https://app.donat.id/panti-yayasan"},{"@type":"ListItem","position":83,"name":"Manajemen Relawan","url":"https://app.donat.id/relawan"},{"@type":"ListItem","position":84,"name":"Manajemen Uji Klinis (Pencatat)","url":"https://app.donat.id/uji-klinis"},{"@type":"ListItem","position":85,"name":"Portal Desa dan Smart Village","url":"https://app.donat.id/portal-desa"},{"@type":"ListItem","position":86,"name":"Rekam Medis Elektronik (Pencatat)","url":"https://app.donat.id/rekam-medis"},{"@type":"ListItem","position":87,"name":"Fleet Management","url":"https://app.donat.id/fleet-management"},{"@type":"ListItem","position":88,"name":"Kehutanan dan Lingkungan","url":"https://app.donat.id/kehutanan"},{"@type":"ListItem","position":89,"name":"Kontraktor dan Manajemen Konstruksi (RAB)","url":"https://app.donat.id/kontraktor-rab"},{"@type":"ListItem","position":90,"name":"Manajemen Aset","url":"https://app.donat.id/manajemen-aset"},{"@type":"ListItem","position":91,"name":"Manajemen Energi","url":"https://app.donat.id/manajemen-energi"},{"@type":"ListItem","position":92,"name":"Manajemen Industri (MES)","url":"https://app.donat.id/mes-industri"},{"@type":"ListItem","position":93,"name":"Manajemen Kos dan Sewa Properti","url":"https://app.donat.id/kos-sewa"},{"@type":"ListItem","position":94,"name":"Manajemen Perikanan","url":"https://app.donat.id/perikanan"},{"@type":"ListItem","position":95,"name":"Manajemen Sampah dan Lingkungan","url":"https://app.donat.id/sampah-lingkungan"},{"@type":"ListItem","position":96,"name":"Peternakan dan Pertanian","url":"https://app.donat.id/peternakan-pertanian"},{"@type":"ListItem","position":97,"name":"Tambang dan Energi","url":"https://app.donat.id/tambang-energi"},{"@type":"ListItem","position":98,"name":"Alat Kolaborasi Tim","url":"https://app.donat.id/kolaborasi-tim"},{"@type":"ListItem","position":99,"name":"Blog dan Publishing","url":"https://app.donat.id/blog-publishing"},{"@type":"ListItem","position":100,"name":"CMS","url":"https://app.donat.id/cms"},{"@type":"ListItem","position":101,"name":"Email Marketing dan Newsletter","url":"https://app.donat.id/email-marketing"},{"@type":"ListItem","position":102,"name":"Forum Diskusi","url":"https://app.donat.id/forum-diskusi"},{"@type":"ListItem","position":103,"name":"Job Portal dan Rekrutmen (ATS)","url":"https://app.donat.id/job-portal"},{"@type":"ListItem","position":104,"name":"Review dan Rating","url":"https://app.donat.id/review-rating"},{"@type":"ListItem","position":105,"name":"Social Media Scheduler (Perencana)","url":"https://app.donat.id/social-scheduler"},{"@type":"ListItem","position":106,"name":"Website Builder (Konten Halaman)","url":"https://app.donat.id/website-builder"},{"@type":"ListItem","position":107,"name":"Wiki dan Knowledge Base","url":"https://app.donat.id/wiki-knowledge-base"},{"@type":"ListItem","position":108,"name":"Manajemen Hobi dan Koleksi","url":"https://app.donat.id/hobi-koleksi"},{"@type":"ListItem","position":109,"name":"Manajemen Pemilu","url":"https://app.donat.id/pemilu"},{"@type":"ListItem","position":110,"name":"Polling dan E-Voting Organisasi","url":"https://app.donat.id/polling-evoting"},{"@type":"ListItem","position":111,"name":"Survey dan Form Builder","url":"https://app.donat.id/survey-form-builder"},{"@type":"ListItem","position":112,"name":"Wedding dan Event Planner","url":"https://app.donat.id/wedding-planner"},{"@type":"ListItem","position":113,"name":"BI dan Dashboard Visualisasi Data","url":"https://app.donat.id/bi-dashboard"},{"@type":"ListItem","position":114,"name":"Fitness Tracker","url":"https://app.donat.id/fitness-tracker"},{"@type":"ListItem","position":115,"name":"Konverter File (Pencatat)","url":"https://app.donat.id/konverter-file"},{"@type":"ListItem","position":116,"name":"Note-taking dan Mind Map (Catatan)","url":"https://app.donat.id/note-taking"},{"@type":"ListItem","position":117,"name":"Resep dan Meal Planner","url":"https://app.donat.id/resep-meal-planner"},{"@type":"ListItem","position":118,"name":"To-Do Pribadi","url":"https://app.donat.id/todo-pribadi"},{"@type":"ListItem","position":119,"name":"Travel Planner","url":"https://app.donat.id/travel-planner"},{"@type":"ListItem","position":120,"name":"API Gateway dan Developer Portal (Dokumentasi)","url":"https://app.donat.id/api-portal"},{"@type":"ListItem","position":121,"name":"Chatbot dan Customer Service Builder","url":"https://app.donat.id/chatbot-builder"},{"@type":"ListItem","position":122,"name":"Cloud Storage dan Drive (Katalog)","url":"https://app.donat.id/cloud-storage"},{"@type":"ListItem","position":123,"name":"DevOps Dashboard (Pencatat)","url":"https://app.donat.id/devops-dashboard"},{"@type":"ListItem","position":124,"name":"IoT Dashboard dan Smart Home (Pencatat)","url":"https://app.donat.id/iot-dashboard"},{"@type":"ListItem","position":125,"name":"Monitoring dan Analytics (Pencatat)","url":"https://app.donat.id/monitoring-analytics"},{"@type":"ListItem","position":126,"name":"Smart City Dashboard","url":"https://app.donat.id/smart-city"},{"@type":"ListItem","position":127,"name":"Status Page dan Incident Management","url":"https://app.donat.id/status-page"}]}]}</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#f6f8fc;--card:#fff;--tx:#14203a;--mu:#5b6783;--bd:#dde3f0;--pr:#164391;--pr2:#386CC1;--onpr:#fff;--ok:#157a43;--okbg:#e3f5ea;--wa:#8a6100;--wabg:#fff3d1;--er:#b3261e;--erbg:#fde7e5;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--card:#16203a;--tx:#e8edf9;--mu:#9aa7c7;--bd:#2a3858;--pr:#86AAFF;--pr2:#5b86e0;--onpr:#0e1526;--ok:#6fd49b;--okbg:#12301f;--wa:#f0c24d;--wabg:#33290d;--er:#ff9a92;--erbg:#3a1815}}
-:root[data-theme="dark"]{--bg:#0e1526;--card:#16203a;--tx:#e8edf9;--mu:#9aa7c7;--bd:#2a3858;--pr:#86AAFF;--pr2:#5b86e0;--onpr:#0e1526;--ok:#6fd49b;--okbg:#12301f;--wa:#f0c24d;--wabg:#33290d;--er:#ff9a92;--erbg:#3a1815}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+/* Layout: hero terbelah (kalimat pembuka + simulasi alur tiket), lalu katalog berupa daftar URL demo yang bisa disaring.
+   Warna status (kuning/biru/hijau) diambil dari aplikasi Antrian itu sendiri. */
+:root{
+  --bg:#F3F6FC; --surface:#FFFFFF; --soft:#E7EDF9; --ink:#0D1B3A; --muted:#51607F; --line:#D5DDEE;
+  --brand:#164391; --brand-2:#386CC1; --on-brand:#FFFFFF;
+  --wait:#9A6D00; --wait-bg:#FBF0CF; --call:#13708F; --call-bg:#D9F0F9; --done:#217A47; --done-bg:#DAF1E3;
+  --no:#A33A3A;
+  --f-display:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1226; --surface:#101A34; --soft:#17244A; --ink:#EAF0FF; --muted:#9DABCB; --line:#233159;
+    --brand:#86AAFF; --brand-2:#5A86E6; --on-brand:#0A1226;
+    --wait:#F0C54A; --wait-bg:#3A2F0B; --call:#58C6EC; --call-bg:#0F3243; --done:#58CE8D; --done-bg:#12351F;
+    --no:#F08C8C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1226; --surface:#101A34; --soft:#17244A; --ink:#EAF0FF; --muted:#9DABCB; --line:#233159;
+  --brand:#86AAFF; --brand-2:#5A86E6; --on-brand:#0A1226;
+  --wait:#F0C54A; --wait-bg:#3A2F0B; --call:#58C6EC; --call-bg:#0F3243; --done:#58CE8D; --done-bg:#12351F;
+  --no:#F08C8C; color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:9}
-.bar{max-width:880px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{font:700 18px "Bricolage Grotesque",sans-serif;color:var(--pr);display:flex;align-items:center;gap:8px}
-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav a{padding:6px 12px;border-radius:99px;color:var(--mu);text-decoration:none;font-size:14px;font-weight:500}
-nav a.on{background:var(--pr);color:var(--onpr)}
-main{max-width:880px;margin:auto;padding:24px 16px 56px}
-h1{font:700 28px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 6px}
-h2{font:600 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px}
-.sub{color:var(--mu);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:16px}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
-input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
-.plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.plan{border:2px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;display:block;margin:0;font-weight:500}
-.plan input{width:auto;margin-right:6px}
-.plan.sel{border-color:var(--pr)}
-.plan b{display:block;font-size:17px}.plan small{color:var(--mu)}
-button,.btn{background:var(--pr);color:var(--onpr);border:0;border-radius:10px;padding:10px 18px;font:600 15px inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-button.ghost{background:transparent;color:var(--pr);border:1px solid var(--pr)}
-button.bad{background:var(--er);color:var(--bg)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
-.s-bayar{background:var(--wabg);color:var(--wa)}.s-cek{background:var(--wabg);color:var(--wa)}
-.s-ok{background:var(--okbg);color:var(--ok)}.s-tolak{background:var(--erbg);color:var(--er)}
-.code{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--bg);border:1px dashed var(--bd);padding:2px 8px;border-radius:6px}
-.note{font-size:13px;color:var(--mu)}
-.qris{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
-@media(max-width:560px){.qris{grid-template-columns:1fr;justify-items:center;text-align:center}}
-.qr{width:200px;height:200px;background:#fff;padding:8px;border-radius:10px;border:1px solid var(--bd)}
-.qr svg,.qr img{width:100%;height:100%;display:block}
-.cert{border:3px double var(--pr);border-radius:12px;padding:28px 20px;text-align:center;background:var(--card);position:relative}
-.cert h3{font:700 26px "Bricolage Grotesque",sans-serif;margin:8px 0;color:var(--pr)}
-.cert .nm{font:700 30px "Bricolage Grotesque",sans-serif;margin:10px 0 2px}
-.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ok);background:var(--okbg);color:var(--ok);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-.tw{overflow-x:auto}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
-textarea{width:100%;font:13px "JetBrains Mono",monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;min-height:70px}
-.pick{max-height:280px;overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:6px;background:var(--bg)}
-.pi{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;margin:0;font-weight:500;font-size:14px;cursor:pointer}
-.pi:hover{background:var(--card)}.pi input{width:auto}.pi small{color:var(--mu);margin-left:auto;font-size:12px;text-align:right}
-.hide{display:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:800;line-height:1.2}
+p{margin:0}
+.eyebrow{font:500 .78rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.lead{font-size:1.125rem;color:var(--muted);max-width:60ch}
+section{padding-block:clamp(56px,9vw,104px)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.7rem 1.25rem;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--brand);cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .15s}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-ghost{background:transparent;color:var(--brand)}
+.btn:hover{transform:translateY(-2px)}
+.btn-sm{min-height:40px;padding:.4rem .9rem;font-size:.92rem}
+.mono{font-family:var(--f-mono)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.top.stuck{border-bottom-color:var(--line)}
+section[id]{scroll-margin-top:76px}
+.burger{display:none;width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;padding:0;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s,top .2s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}
+.burger[aria-expanded="true"] span:nth-child(1){top:19px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:19px;transform:rotate(-45deg)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.35rem/1 var(--f-display);text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px;fill:var(--brand)}
+nav.main{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted)}
+nav.main a:hover{color:var(--ink)}
+nav.main a.btn-primary,nav.main a.btn-primary:hover{color:var(--on-brand)}
+@media (max-width:720px){
+  .burger{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(13,27,58,.35)}
+  nav.main.open{display:flex}
+  nav.main a:not(.btn){display:flex;align-items:center;min-height:48px;font-size:1.05rem;color:var(--ink);border-bottom:1px solid var(--line)}
+  nav.main .btn{margin-top:14px;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.burger span,header.top{transition:none}}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:.98;margin-block:18px 22px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .lead{margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.ring{position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;border:90px solid var(--soft);z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.ring{right:-300px;top:-60px}}
+
+/* simulasi tiket */
+.sim{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -28px rgba(13,27,58,.35);overflow:hidden;min-width:0}
+.sim-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:.95rem}
+.sim-head svg{width:20px;height:20px;fill:currentColor}
+.sim-head .mono{margin-left:auto;font-weight:400;font-size:.75rem;opacity:.85}
+.now{padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.now small{display:block;font:500 .72rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.now-no{font:800 3.4rem/1 var(--f-display);letter-spacing:-.03em;color:var(--call)}
+.now-no span{font:600 1rem/1 var(--f-body);color:var(--muted);letter-spacing:0;margin-left:10px}
+.queue{list-style:none;margin:0;padding:6px 8px;display:grid;gap:2px;min-height:218px;align-content:start}
+.queue li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;font-size:.95rem}
+.queue li:nth-child(odd){background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.queue .no{font:500 .88rem var(--f-mono);min-width:56px}
+.queue .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.pill{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.s-Menunggu{background:var(--wait-bg);color:var(--wait)}
+.s-Dipanggil{background:var(--call-bg);color:var(--call)}
+.s-Selesai{background:var(--done-bg);color:var(--done)}
+.sim-actions{display:flex;gap:10px;padding:12px 16px 16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.sim-foot{padding:0 16px 14px;font-size:.8rem;color:var(--muted)}
+.sim-foot a{color:var(--brand);font-weight:700}
+
+/* angka */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:clamp(36px,6vw,64px)}
+.fact{padding:22px 18px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:800 clamp(2rem,4vw,2.8rem)/1 var(--f-display);letter-spacing:-.03em;color:var(--brand);font-variant-numeric:tabular-nums}
+.fact span{font-size:.9rem;color:var(--muted)}
+@media (max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* biasanya vs donatjs */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.vs>div{padding:28px;min-width:0}
+.vs .old{background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.vs h3{margin-bottom:16px}
+.vs .old h3{color:var(--muted)}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vs li{display:flex;gap:12px;align-items:flex-start}
+.vs li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--line)}
+.vs .old li{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.vs .new li::before{background:var(--done)}
+@media (max-width:720px){.vs{grid-template-columns:minmax(0,1fr)}}
+
+/* tiga berkas */
+.three{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:start;margin-top:40px}
+.tree{background:var(--ink);color:#E8EEFF;border-radius:16px;padding:22px;font:400 .92rem/1.9 var(--f-mono);overflow-x:auto;white-space:pre}
+:root[data-theme="dark"] .tree{background:#060C1C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tree{background:#060C1C}}
+.tree .d{color:#8FB0FF}
+.tree .sz{color:#7E8DB0;float:right;margin-left:24px}
+.tree .c{color:#7E8DB0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font:800 1.2rem var(--f-display)}
+.steps b{display:block;font-size:1.05rem;margin-bottom:2px}
+.steps p{color:var(--muted)}
+.code{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:400 .82rem/1.7 var(--f-mono);overflow-x:auto;white-space:pre;color:var(--ink)}
+.code .k{color:var(--brand)}
+@media (max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+
+/* bawaan */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:36px}
+.feat div{padding:18px 0;border-top:1px solid var(--line);min-width:0}
+.feat h3{font-size:1.05rem;margin-bottom:4px}
+.feat p{color:var(--muted);font-size:.97rem}
+@media (max-width:720px){.feat{grid-template-columns:minmax(0,1fr)}}
+
+/* katalog */
+#katalog{background:var(--surface);border-block:1px solid var(--line)}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.tools input{flex:1 1 220px;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.tools input:focus{border-color:var(--brand-2);outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);padding:6px 14px;border-radius:99px;font:600 .88rem var(--f-body);cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.count{font:500 .85rem var(--f-mono);color:var(--muted);margin-top:18px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 4px;border-top:1px solid var(--line);text-decoration:none;align-items:center;transition:background .15s}
+.row:hover{background:var(--soft)}
+.row h3{font-size:1.08rem}
+.row p{grid-column:1;color:var(--muted);font-size:.93rem;line-height:1.45}
+.row .u{grid-column:1;font:400 .78rem var(--f-mono);color:var(--brand);overflow-wrap:anywhere}
+.row .go{grid-column:2;grid-row:1/4;align-self:center;font-weight:700;color:var(--brand);font-size:.9rem;white-space:nowrap}
+.empty{padding:32px 0;color:var(--muted)}
+@media (max-width:820px){.list{grid-template-columns:minmax(0,1fr)}}
+
+/* menyusul */
+.soon{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.soon span{padding:8px 14px;border:2px dashed var(--line);border-radius:10px;font-weight:600;font-size:.92rem;color:var(--muted)}
+
+/* batas */
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.limits>div{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--surface);min-width:0}
+.limits h3{margin-bottom:14px}
+.limits ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.limits li{display:flex;gap:10px;font-size:.97rem}
+.limits .yes li::before{content:"\2713";color:var(--done);font-weight:800}
+.limits .no li::before{content:"\2715";color:var(--no);font-weight:800}
+@media (max-width:720px){.limits{grid-template-columns:minmax(0,1fr)}}
+
+/* harga */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.plan.pick{border:3px solid var(--brand);position:relative;box-shadow:0 24px 60px -30px rgba(22,67,145,.5)}
+.plan .tag{position:absolute;top:-15px;left:24px;background:var(--brand);color:var(--on-brand);font:700 .78rem var(--f-body);padding:4px 14px;border-radius:99px}
+.plan h3{font-size:1.25rem}
+.plan .price{font:800 clamp(2rem,3.4vw,2.6rem)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.plan .price small{display:block;font:500 .85rem var(--f-body);letter-spacing:0;color:var(--muted);margin-top:8px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;font-size:.96rem}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"\2713";color:var(--done);font-weight:800}
+.plan li.x{color:var(--muted)}
+.plan li.x::before{content:"\2715";color:var(--no)}
+.plan .btn{justify-content:center}
+.plan.pick .btn{background:var(--brand);color:var(--on-brand)}
+.sultan{margin-top:16px;border:2px dashed var(--line);border-radius:18px;padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center}
+.sultan h3{font-size:1.15rem}
+.sultan p{color:var(--muted);font-size:.96rem;margin-top:4px;max-width:62ch}
+.sultan .price{font:800 1.9rem/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
+.sultan .btn{margin-top:10px;justify-self:end}
+.note-p{margin-top:18px;font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan.pick{order:-1}}
+@media (max-width:720px){.sultan{grid-template-columns:minmax(0,1fr)}.sultan .price,.sultan .btn{text-align:left;justify-self:start}}
+
+/* kartu: latar gambar yang relevan dengan isi kartu (ikon garis samar, sudut kanan atas) */
+.plan,.limits>div,.sultan{background-repeat:no-repeat;background-position:right 20px top 20px;background-size:auto 64px}
+#plans .plan:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2026%27%3E%3Cstyle%3E.s%7Bstroke:%23164391;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23164391;stroke:none%7D.r%7Bstroke:%23A33A3A;fill:none;stroke-width:2.4;stroke-linecap:round%7D%40media%20(prefers-color-scheme:dark)%7B.s%7Bstroke:%2386AAFF%7D.f%7Bfill:%2386AAFF%7D.r%7Bstroke:%23F08C8C%7D%7D%3C/style%3E%3Cg%20opacity=%27.13%27%3E%3Crect%20class=%27s%27%20x=%272.0%27%20y=%277.0%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27f%27%20x=%2711.2%27%20y=%277.0%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27s%27%20x=%2720.4%27%20y=%277.0%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27s%27%20x=%2729.6%27%20y=%277.0%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27f%27%20x=%2738.8%27%20y=%277.0%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27s%27%20x=%272.0%27%20y=%2716.2%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27s%27%20x=%2711.2%27%20y=%2716.2%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27s%27%20x=%2720.4%27%20y=%2716.2%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27f%27%20x=%2729.6%27%20y=%2716.2%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3Crect%20class=%27s%27%20x=%2738.8%27%20y=%2716.2%27%20width=%277%27%20height=%277%27%20rx=%271.6%27/%3E%3C/g%3E%3C/svg%3E")}
+#plans .plan:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2036%27%3E%3Cstyle%3E.s%7Bstroke:%23164391;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23164391;stroke:none%7D.r%7Bstroke:%23A33A3A;fill:none;stroke-width:2.4;stroke-linecap:round%7D%40media%20(prefers-color-scheme:dark)%7B.s%7Bstroke:%2386AAFF%7D.f%7Bfill:%2386AAFF%7D.r%7Bstroke:%23F08C8C%7D%7D%3C/style%3E%3Cg%20opacity=%27.13%27%3E%3Crect%20class=%27f%27%20x=%271.0%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%276.8%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2712.6%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2718.4%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2724.2%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2730.0%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2735.8%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2741.6%27%20y=%271.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%271.0%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%276.8%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2712.6%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2718.4%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2724.2%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2730.0%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2735.8%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2741.6%27%20y=%276.8%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%271.0%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%276.8%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2712.6%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2718.4%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2724.2%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2730.0%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2735.8%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2741.6%27%20y=%2712.6%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%271.0%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%276.8%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2712.6%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2718.4%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2724.2%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2730.0%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2735.8%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2741.6%27%20y=%2718.4%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%271.0%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%276.8%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2712.6%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2718.4%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2724.2%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2730.0%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2735.8%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2741.6%27%20y=%2724.2%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%271.0%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%276.8%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2712.6%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2718.4%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2724.2%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2730.0%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27s%27%20x=%2735.8%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3Crect%20class=%27f%27%20x=%2741.6%27%20y=%2730.0%27%20width=%274.4%27%20height=%274.4%27%20rx=%271%27/%3E%3C/g%3E%3C/svg%3E");background-size:auto 76px}
+#plans .plan:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2048%27%3E%3Cstyle%3E.s%7Bstroke:%23164391;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23164391;stroke:none%7D.r%7Bstroke:%23A33A3A;fill:none;stroke-width:2.4;stroke-linecap:round%7D%40media%20(prefers-color-scheme:dark)%7B.s%7Bstroke:%2386AAFF%7D.f%7Bfill:%2386AAFF%7D.r%7Bstroke:%23F08C8C%7D%7D%3C/style%3E%3Cg%20opacity=%27.13%27%3E%3Ccircle%20class=%27f%27%20cx=%2724%27%20cy=%2724%27%20r=%276%27/%3E%3Cpath%20class=%27s%27%20d=%27M24%2018V9M24%2030v9M18%2024H9M30%2024h9M19.5%2019.5L12%2012M28.5%2019.5L36%2012M19.5%2028.5L12%2036M28.5%2028.5L36%2036%27/%3E%3Crect%20class=%27s%27%20x=%2719%27%20y=%272%27%20width=%2710%27%20height=%277%27%20rx=%272%27/%3E%3Crect%20class=%27s%27%20x=%2719%27%20y=%2739%27%20width=%2710%27%20height=%277%27%20rx=%272%27/%3E%3Crect%20class=%27s%27%20x=%272%27%20y=%2720%27%20width=%277%27%20height=%278%27%20rx=%272%27/%3E%3Crect%20class=%27s%27%20x=%2739%27%20y=%2720%27%20width=%277%27%20height=%278%27%20rx=%272%27/%3E%3C/g%3E%3C/svg%3E")}
+.sultan{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2048%27%3E%3Cstyle%3E.s%7Bstroke:%23164391;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23164391;stroke:none%7D.r%7Bstroke:%23A33A3A;fill:none;stroke-width:2.4;stroke-linecap:round%7D%40media%20(prefers-color-scheme:dark)%7B.s%7Bstroke:%2386AAFF%7D.f%7Bfill:%2386AAFF%7D.r%7Bstroke:%23F08C8C%7D%7D%3C/style%3E%3Cg%20opacity=%27.13%27%3E%3Ccircle%20class=%27s%27%20cx=%2713%27%20cy=%2724%27%20r=%279%27/%3E%3Ccircle%20class=%27f%27%20cx=%2713%27%20cy=%2724%27%20r=%273%27/%3E%3Cpath%20class=%27s%27%20d=%27M22%2024h22M36%2024v8M43%2024v6%27/%3E%3C/g%3E%3C/svg%3E");background-position:right 30% center;background-size:auto 72px}
+.limits .yes{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2048%27%3E%3Cstyle%3E.s%7Bstroke:%23164391;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23164391;stroke:none%7D.r%7Bstroke:%23A33A3A;fill:none;stroke-width:2.4;stroke-linecap:round%7D%40media%20(prefers-color-scheme:dark)%7B.s%7Bstroke:%2386AAFF%7D.f%7Bfill:%2386AAFF%7D.r%7Bstroke:%23F08C8C%7D%7D%3C/style%3E%3Cg%20opacity=%27.13%27%3E%3Cpath%20class=%27s%27%20d=%27M6%2018L10%206H38L42%2018%27/%3E%3Cpath%20class=%27s%27%20d=%27M6%2018q4.5%206%209%200q4.5%206%209%200q4.5%206%209%200q4.5%206%209%200%27/%3E%3Cpath%20class=%27s%27%20d=%27M9%2024V43H39V24%27/%3E%3Crect%20class=%27s%27%20x=%2720%27%20y=%2731%27%20width=%278%27%20height=%2712%27/%3E%3C/g%3E%3C/svg%3E");background-size:auto 84px}
+.limits .no{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2048%2048%27%3E%3Cstyle%3E.s%7Bstroke:%23164391;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23164391;stroke:none%7D.r%7Bstroke:%23A33A3A;fill:none;stroke-width:2.4;stroke-linecap:round%7D%40media%20(prefers-color-scheme:dark)%7B.s%7Bstroke:%2386AAFF%7D.f%7Bfill:%2386AAFF%7D.r%7Bstroke:%23F08C8C%7D%7D%3C/style%3E%3Cg%20opacity=%27.13%27%3E%3Crect%20class=%27s%27%20x=%278%27%20y=%275%27%20width=%2732%27%20height=%2711%27%20rx=%272.5%27/%3E%3Crect%20class=%27s%27%20x=%278%27%20y=%2719%27%20width=%2732%27%20height=%2711%27%20rx=%272.5%27/%3E%3Crect%20class=%27s%27%20x=%278%27%20y=%2733%27%20width=%2732%27%20height=%2711%27%20rx=%272.5%27/%3E%3Ccircle%20class=%27f%27%20cx=%2714%27%20cy=%2710.5%27%20r=%271.6%27/%3E%3Ccircle%20class=%27f%27%20cx=%2714%27%20cy=%2724.5%27%20r=%271.6%27/%3E%3Ccircle%20class=%27f%27%20cx=%2714%27%20cy=%2738.5%27%20r=%271.6%27/%3E%3Cpath%20class=%27r%27%20d=%27M5%2045L43%204%27/%3E%3C/g%3E%3C/svg%3E");background-size:auto 84px}
+.sim{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cstyle%3Epath%7Bfill:%23164391;opacity:.07%7D@media (prefers-color-scheme:dark)%7Bpath%7Bfill:%2386AAFF;opacity:.09%7D%7D%3C/style%3E%3Cpath d='M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:130px 130px;background-position:right -30px bottom -30px}
+@media (max-width:720px){.sultan{background-position:right 20px top 16px}}
+/* faq */
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 1.08rem var(--f-body);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.4rem/1 var(--f-mono);color:var(--brand)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--muted);max-width:68ch}
+.faq{max-width:780px;margin-top:32px}
+
+/* penutup */
+.final{background:var(--brand);color:var(--on-brand);border-radius:24px;padding:clamp(32px,6vw,72px);position:relative;overflow:hidden}
+.final h2{max-width:18ch}
+.final p{margin-top:16px;max-width:52ch;opacity:.9;font-size:1.1rem}
+.final .cta{margin-top:28px}
+.final .btn-primary{background:var(--on-brand);color:var(--brand);border-color:var(--on-brand)}
+.final .btn-ghost{color:var(--on-brand);border-color:var(--on-brand)}
+.final::after{content:"";position:absolute;right:-70px;bottom:-120px;width:400px;height:400px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cpath fill='%23ffffff' fill-opacity='.14' d='M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+footer{padding-block:40px;color:var(--muted);font-size:.9rem}
+footer .bar{align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 </style>
-</head>
-<body>
-<header><div class="bar">
-<span class="logo"><svg width="22" height="22" viewBox="2 2 20 20"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>DonatJS</span>
-<nav id="nav"></nav></div></header>
-<main id="app"></main>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#atas" aria-label="DonatJS">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>
+      DonatJS
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="main" id="nav" aria-label="Utama">
+      <a href="#cara">Cara kerja</a>
+      <a href="#katalog">127 demo</a>
+      <a href="#harga">Harga</a>
+      <a href="#batas">Batasan</a>
+      <a href="#faq">Tanya jawab</a>
+      <a class="btn btn-primary btn-sm" href="#pesan" data-kontak>Pesan template</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+<section class="hero" style="padding-top:clamp(28px,5vw,64px)">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Template aplikasi web DonatJS</p>
+        <h1>Jangan bangun aplikasi dari nol. <em>Sudah ada 127 yang jalan.</em></h1>
+        <p class="lead">Template aplikasi web siap pakai: kasir, antrean, laundry, perpustakaan, klinik, sekolah, desa, dan seratus lebih lainnya. Setiap aplikasi hanya tiga berkas kecil, tanpa server dan tanpa database. Klik demonya sekarang, pakai di browser Anda hari ini.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://app.donat.id/antrian" target="_blank" rel="noopener">Coba demo Antrean ↗</a>
+          <a class="btn btn-ghost" href="#katalog">Lihat 127 aplikasi</a>
+        </div>
+        <p class="hero-note">Demo bisa dicoba tanpa daftar dan tanpa login.</p>
+      </div>
+
+      <div class="sim" aria-labelledby="simj">
+        <div class="sim-head">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>
+          <span id="simj">Antrian · Kantor Contoh</span>
+          <span class="mono">simulasi</span>
+        </div>
+        <div class="now" aria-live="polite">
+          <small>Sedang dipanggil</small>
+          <div class="now-no" id="now">–</div>
+        </div>
+        <ol class="queue" id="queue"></ol>
+        <div class="sim-actions">
+          <button class="btn btn-primary btn-sm" id="add" type="button">Tambah tiket</button>
+          <button class="btn btn-ghost btn-sm" id="next" type="button">Panggil berikutnya</button>
+        </div>
+        <p class="sim-foot">Alur tiket: Menunggu, Dipanggil, Selesai. Ini tiruan singkat; <a href="https://app.donat.id/antrian" target="_blank" rel="noopener">buka aplikasi aslinya ↗</a></p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>127</b><span>aplikasi dengan demo yang bisa dibuka</span></div>
+      <div class="fact"><b>3</b><span>berkas per aplikasi, sekitar 10–14 KB</span></div>
+      <div class="fact"><b>0</b><span>server, database, atau dependensi</span></div>
+      <div class="fact"><b>11</b><span>bidang: usaha, sekolah, klinik, desa, dan lainnya</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="beda">
+  <div class="wrap">
+    <p class="eyebrow">Kenapa DonatJS</p>
+    <h2 style="margin-top:14px;max-width:20ch">Aplikasi sederhana tidak butuh proyek besar.</h2>
+    <p class="lead" style="margin-top:18px">Kebanyakan kantor, toko, dan komunitas hanya perlu mencatat, mencari, menghitung, dan mencetak. Itu semua sudah ada di dalam kerangkanya.</p>
+    <div class="vs">
+      <div class="old">
+        <h3>Cara biasa</h3>
+        <ul>
+          <li>Sewa developer dan tunggu berminggu-minggu</li>
+          <li>Bayar server, database, dan domain tiap bulan</li>
+          <li>Setiap perubahan kecil menunggu antrean developer</li>
+          <li>Data sulit dipindah ke aplikasi lain</li>
+        </ul>
+      </div>
+      <div class="new">
+        <h3>Dengan DonatJS</h3>
+        <ul>
+          <li>Buka demo, coba alurnya, putuskan dalam sepuluh menit</li>
+          <li>Cukup hosting statis; tidak ada server untuk dirawat</li>
+          <li>Ganti nama, kolom, status, dan menu lewat satu berkas pengaturan</li>
+          <li>Ekspor dan impor CSV ada di setiap tabel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cara" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow">Cara kerja</p>
+    <h2 style="margin-top:14px;max-width:18ch">Satu aplikasi sama dengan tiga berkas.</h2>
+    <div class="three">
+      <div>
+        <div class="tree" role="img" aria-label="Isi folder antrian: index.html, config.js, antrian.data.js">
+<span class="d">antrian/</span>
+├─ index.html<span class="sz">3,9 KB</span>
+├─ config.js<span class="sz">6,4 KB</span>
+└─ antrian.data.js<span class="sz">0,9 KB</span>
+
+<span class="c">CSS dan JS bersama dimuat dari</span>
+<span class="c">https://kit.donat.id/</span>
+        </div>
+        <div class="code" aria-label="Cuplikan config.js"><span class="k">var</span> appInfo = {
+  "nama": "Antrian",
+  "organisasi": "Kantor Contoh",
+  "prefix": "antrian",
+  "warna": {"Menunggu":"#e0a100",
+            "Dipanggil":"#2b9fc9"}
+};</div>
+      </div>
+      <ol class="steps">
+        <li><div><b>Coba demonya</b><p>Pilih aplikasi yang paling mirip dengan kebutuhan Anda dan jalankan alurnya dari awal sampai cetak.</p></div></li>
+        <li><div><b>Sesuaikan lewat data</b><p>Ubah nama, organisasi, kolom, status, laporan, dan menu di <span class="mono">config.js</span>. Tidak perlu menulis kode program.</p></div></li>
+        <li><div><b>Unggah ke hosting statis</b><p>Taruh tiga berkas di hosting apa saja yang menyajikan berkas HTML. Selesai, alamatnya bisa dibagikan.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Sudah ada di setiap aplikasi</p>
+    <h2 style="margin-top:14px;max-width:20ch">Fitur kerja harian, tanpa konfigurasi tambahan.</h2>
+    <div class="feat">
+      <div><h3>Tabel yang langsung berguna</h3><p>Pencarian, filter, paging, serta form tambah, ubah, dan hapus untuk setiap data.</p></div>
+      <div><h3>Alur status</h3><p>Tiket, pesanan, atau peminjaman berpindah lewat tombol Lanjut, lengkap dengan warna status.</p></div>
+      <div><h3>Cetak siap pakai</h3><p>Nota, tiket, dan daftar data tercetak dengan kop organisasi Anda.</p></div>
+      <div><h3>Laporan dan dashboard</h3><p>Rekap per kategori dan per bulan, ditambah dashboard ringkas yang dibaca dari data yang sama.</p></div>
+      <div><h3>Ekspor dan impor CSV</h3><p>Pindahkan data dari dan ke Excel atau Google Sheets kapan saja.</p></div>
+      <div><h3>Nyaman di ponsel</h3><p>Tampilan diuji pada lebar 390 px dan bisa ditambahkan ke layar utama.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="katalog">
+  <div class="wrap">
+    <div class="cat-head">
+      <div>
+        <p class="eyebrow">Katalog demo</p>
+        <h2 style="margin-top:14px">127 aplikasi, semua bisa dibuka.</h2>
+      </div>
+    </div>
+    <div class="tools">
+      <label for="cari" style="position:absolute;left:-9999px">Cari aplikasi</label>
+      <input id="cari" type="search" placeholder="Cari, misalnya kasir atau booking" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Kelompok aplikasi"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"><a class="row" href="https://app.donat.id/kasir" target="_blank" rel="noopener"><h3>Kasir Toko</h3><p>Aplikasi kasir sederhana: produk, penjualan beralur status, struk, laporan, dan dashboard dari satu dataset.</p><span class="u">app.donat.id/kasir</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/antrian" target="_blank" rel="noopener"><h3>Antrian</h3><p>Aplikasi antrian sederhana: layanan, loket, tiket beralur status, laporan, dan dashboard dari satu dataset.</p><span class="u">app.donat.id/antrian</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/parkir" target="_blank" rel="noopener"><h3>Parkir</h3><p>Aplikasi parkir sederhana: area, kendaraan langganan, karcis beralur status, biaya, laporan, dan dashboard dari satu dataset.</p><span class="u">app.donat.id/parkir</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/perpustakaan" target="_blank" rel="noopener"><h3>Perpustakaan</h3><p>Aplikasi perpustakaan sederhana: koleksi buku, anggota, peminjaman beralur status, laporan, dan dashboard dari satu dataset.</p><span class="u">app.donat.id/perpustakaan</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/laundry" target="_blank" rel="noopener"><h3>Laundry</h3><p>Order cucian dengan status bertahap, rincian layanan, nota, dan rekap.</p><span class="u">app.donat.id/laundry</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/booking-lapangan" target="_blank" rel="noopener"><h3>Booking Lapangan Olahraga</h3><p>Pesan lapangan per jam, check-in, hitung biaya, dan rekap pemakaian.</p><span class="u">app.donat.id/booking-lapangan</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/arisan" target="_blank" rel="noopener"><h3>Arisan dan Tabungan Kelompok</h3><p>Peserta per kelompok arisan, setoran rutin, dan rekap per putaran.</p><span class="u">app.donat.id/arisan</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/helpdesk" target="_blank" rel="noopener"><h3>Helpdesk dan Ticketing</h3><p>Terima keluhan, tetapkan prioritas, catat tindak lanjut, dan pantau tiket sampai selesai.</p><span class="u">app.donat.id/helpdesk</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/bengkel" target="_blank" rel="noopener"><h3>Bengkel dan Servis Kendaraan</h3><p>Order servis dengan suku cadang dan jasa, status pengerjaan, nota, dan rekap.</p><span class="u">app.donat.id/bengkel</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/e-commerce" target="_blank" rel="noopener"><h3>E-commerce</h3><p>Katalog produk, pesanan beralur, dan nota. Pembayaran online dan SSR/SEO belum ada.</p><span class="u">app.donat.id/e-commerce</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/food-delivery" target="_blank" rel="noopener"><h3>Food Delivery</h3><p>Menu, pelanggan, dan pesanan sampai diantar. Pelacakan dan pembayaran online belum ada.</p><span class="u">app.donat.id/food-delivery</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/lelang-online" target="_blank" rel="noopener"><h3>Lelang Online</h3><p>Lot lelang, peserta, dan penawaran berurutan. Penawaran real-time belum ada; layar perlu dimuat ulang.</p><span class="u">app.donat.id/lelang-online</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/logistik-pengiriman" target="_blank" rel="noopener"><h3>Logistik dan Pengiriman</h3><p>Pengiriman paket dengan status manual, rincian barang, dan biaya. Pelacakan GPS tidak termasuk.</p><span class="u">app.donat.id/logistik-pengiriman</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/loyalty-poin" target="_blank" rel="noopener"><h3>Loyalty, Poin dan Kupon</h3><p>Member per level, transaksi poin tambah dan tukar, serta rekap per bulan.</p><span class="u">app.donat.id/loyalty-poin</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/manajemen-franchise" target="_blank" rel="noopener"><h3>Manajemen Franchise</h3><p>Gerai per wilayah, royalti, dan penagihan biaya waralaba.</p><span class="u">app.donat.id/manajemen-franchise</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/wms-gudang" target="_blank" rel="noopener"><h3>Manajemen Gudang (WMS)</h3><p>Barang dan gudang, mutasi masuk dan keluar beralur persetujuan, serta nilai stok.</p><span class="u">app.donat.id/wms-gudang</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/marketplace" target="_blank" rel="noopener"><h3>Marketplace</h3><p>Penjual, produk, dan pesanan. Pemisahan multi-vendor, komisi, dan pembayaran belum otomatis.</p><span class="u">app.donat.id/marketplace</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/print-on-demand" target="_blank" rel="noopener"><h3>Print on Demand</h3><p>Produk cetak, pesanan, dan produksi. Editor desain belum ada; berkas desain dirujuk lewat keterangan.</p><span class="u">app.donat.id/print-on-demand</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/real-estate" target="_blank" rel="noopener"><h3>Real Estate dan Listing Properti</h3><p>Listing properti, agen, dan inkuiri calon pembeli sampai deal. SEO/SSR belum ada.</p><span class="u">app.donat.id/real-estate</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/affiliate-referral" target="_blank" rel="noopener"><h3>Affiliate dan Referral</h3><p>Program afiliasi, afiliator, dan komisi klik atau penjualan.</p><span class="u">app.donat.id/affiliate-referral</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/donasi-crowdfunding" target="_blank" rel="noopener"><h3>Donasi dan Crowdfunding</h3><p>Kampanye, donatur, dan donasi masuk. Pembayaran online belum ada; donasi dicatat manual.</p><span class="u">app.donat.id/donasi-crowdfunding</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/investasi-portofolio" target="_blank" rel="noopener"><h3>Investasi (Pencatatan Portofolio)</h3><p>Mencatat transaksi beli dan jual instrumen untuk memantau portofolio. Tanpa eksekusi order.</p><span class="u">app.donat.id/investasi-portofolio</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/invoice-billing" target="_blank" rel="noopener"><h3>Invoice dan Billing</h3><p>Buat invoice dengan rincian, kirim, tandai lunas, dan cetak.</p><span class="u">app.donat.id/invoice-billing</span><span class="go">Buka demo ↗</span></a><a class="row" href="https://app.donat.id/keuangan-akuntansi" target="_blank" rel="noopener"><h3>Keuangan dan Akuntansi</h3><p>Bagan akun, jurnal berpasangan debit dan kredit, dan selisih per jurnal. Laporan keuangan formal belum ada.</p><span class="u">app.donat.id/keuangan-akuntansi</span><span class="go">Buka demo ↗</span></a></div>
+    <noscript><ul><li><a href="https://app.donat.id/kasir">Kasir Toko</a>: Aplikasi kasir sederhana: produk, penjualan beralur status, struk, laporan, dan dashboard dari satu dataset.</li><li><a href="https://app.donat.id/antrian">Antrian</a>: Aplikasi antrian sederhana: layanan, loket, tiket beralur status, laporan, dan dashboard dari satu dataset.</li><li><a href="https://app.donat.id/parkir">Parkir</a>: Aplikasi parkir sederhana: area, kendaraan langganan, karcis beralur status, biaya, laporan, dan dashboard dari satu dataset.</li><li><a href="https://app.donat.id/perpustakaan">Perpustakaan</a>: Aplikasi perpustakaan sederhana: koleksi buku, anggota, peminjaman beralur status, laporan, dan dashboard dari satu dataset.</li><li><a href="https://app.donat.id/laundry">Laundry</a>: Order cucian dengan status bertahap, rincian layanan, nota, dan rekap.</li><li><a href="https://app.donat.id/booking-lapangan">Booking Lapangan Olahraga</a>: Pesan lapangan per jam, check-in, hitung biaya, dan rekap pemakaian.</li><li><a href="https://app.donat.id/arisan">Arisan dan Tabungan Kelompok</a>: Peserta per kelompok arisan, setoran rutin, dan rekap per putaran.</li><li><a href="https://app.donat.id/helpdesk">Helpdesk dan Ticketing</a>: Terima keluhan, tetapkan prioritas, catat tindak lanjut, dan pantau tiket sampai selesai.</li><li><a href="https://app.donat.id/bengkel">Bengkel dan Servis Kendaraan</a>: Order servis dengan suku cadang dan jasa, status pengerjaan, nota, dan rekap.</li><li><a href="https://app.donat.id/e-commerce">E-commerce</a>: Katalog produk, pesanan beralur, dan nota. Pembayaran online dan SSR/SEO belum ada.</li><li><a href="https://app.donat.id/food-delivery">Food Delivery</a>: Menu, pelanggan, dan pesanan sampai diantar. Pelacakan dan pembayaran online belum ada.</li><li><a href="https://app.donat.id/lelang-online">Lelang Online</a>: Lot lelang, peserta, dan penawaran berurutan. Penawaran real-time belum ada; layar perlu dimuat ulang.</li><li><a href="https://app.donat.id/logistik-pengiriman">Logistik dan Pengiriman</a>: Pengiriman paket dengan status manual, rincian barang, dan biaya. Pelacakan GPS tidak termasuk.</li><li><a href="https://app.donat.id/loyalty-poin">Loyalty, Poin dan Kupon</a>: Member per level, transaksi poin tambah dan tukar, serta rekap per bulan.</li><li><a href="https://app.donat.id/manajemen-franchise">Manajemen Franchise</a>: Gerai per wilayah, royalti, dan penagihan biaya waralaba.</li><li><a href="https://app.donat.id/wms-gudang">Manajemen Gudang (WMS)</a>: Barang dan gudang, mutasi masuk dan keluar beralur persetujuan, serta nilai stok.</li><li><a href="https://app.donat.id/marketplace">Marketplace</a>: Penjual, produk, dan pesanan. Pemisahan multi-vendor, komisi, dan pembayaran belum otomatis.</li><li><a href="https://app.donat.id/print-on-demand">Print on Demand</a>: Produk cetak, pesanan, dan produksi. Editor desain belum ada; berkas desain dirujuk lewat keterangan.</li><li><a href="https://app.donat.id/real-estate">Real Estate dan Listing Properti</a>: Listing properti, agen, dan inkuiri calon pembeli sampai deal. SEO/SSR belum ada.</li><li><a href="https://app.donat.id/affiliate-referral">Affiliate dan Referral</a>: Program afiliasi, afiliator, dan komisi klik atau penjualan.</li><li><a href="https://app.donat.id/donasi-crowdfunding">Donasi dan Crowdfunding</a>: Kampanye, donatur, dan donasi masuk. Pembayaran online belum ada; donasi dicatat manual.</li><li><a href="https://app.donat.id/investasi-portofolio">Investasi (Pencatatan Portofolio)</a>: Mencatat transaksi beli dan jual instrumen untuk memantau portofolio. Tanpa eksekusi order.</li><li><a href="https://app.donat.id/invoice-billing">Invoice dan Billing</a>: Buat invoice dengan rincian, kirim, tandai lunas, dan cetak.</li><li><a href="https://app.donat.id/keuangan-akuntansi">Keuangan dan Akuntansi</a>: Bagan akun, jurnal berpasangan debit dan kredit, dan selisih per jurnal. Laporan keuangan formal belum ada.</li><li><a href="https://app.donat.id/koperasi">Koperasi dan Simpan Pinjam</a>: Anggota, simpanan, pinjaman, dan angsuran. Bunga dan saldo otomatis belum dihitung.</li><li><a href="https://app.donat.id/langganan-digital">Langganan Digital</a>: Paket, pelanggan, dan tagihan berulang. Penagihan otomatis belum ada; tagihan dibuat manual.</li><li><a href="https://app.donat.id/pajak-online">Pajak Online (Pencatat)</a>: Jenis pajak, wajib pajak, dan setoran tercatat. Perhitungan, e-filing, dan regulasi pajak tidak dimodelkan.</li><li><a href="https://app.donat.id/zakat-infaq-wakaf">Zakat, Infaq dan Wakaf</a>: Muzaki per program, penerimaan zakat, infaq, wakaf, dan penyalurannya.</li><li><a href="https://app.donat.id/e-budgeting">e-Budgeting</a>: Unit, program, anggaran berjenjang, dan realisasi belanja per anggaran.</li><li><a href="https://app.donat.id/e-faktur">e-Faktur dan Pelaporan Pajak (Pencatat)</a>: Faktur dengan rincian dan status terbit sampai dilaporkan. PPN, pelaporan ke DJP, dan ketentuan faktur pajak tidak dihitung; wajib divalidasi pihak berwenang.</li><li><a href="https://app.donat.id/booking-klinik">Booking Klinik dan Janji Medis</a>: Janji temu pasien dengan dokter, kehadiran, dan biaya konsultasi. Data contoh fiktif.</li><li><a href="https://app.donat.id/kalender-penjadwalan">Kalender dan Penjadwalan</a>: Beberapa kalender, agenda berdurasi, dan status terjadwal sampai selesai.</li><li><a href="https://app.donat.id/layanan-rumah-tangga">Layanan Rumah Tangga On-Demand</a>: Penyedia jasa, pelanggan, dan pesanan per jam. Pencocokan otomatis belum ada; penugasan manual.</li><li><a href="https://app.donat.id/manajemen-event">Manajemen Event</a>: Acara, peserta, registrasi tiket, dan check-in kehadiran.</li><li><a href="https://app.donat.id/manajemen-gedung">Manajemen Gedung dan Fasilitas</a>: Ruangan, penyewa, dan jadwal pemakaian fasilitas beserta biayanya.</li><li><a href="https://app.donat.id/rental-kendaraan">Rental Kendaraan</a>: Armada, penyewa, sewa per hari, dan biaya total.</li><li><a href="https://app.donat.id/reservasi-hotel">Reservasi Hotel</a>: Kamar, tamu, reservasi per malam, check-in dan check-out.</li><li><a href="https://app.donat.id/reservasi-restoran">Reservasi Restoran</a>: Meja, tamu, reservasi per orang dengan deposit, dan kehadiran.</li><li><a href="https://app.donat.id/salon-spa">Salon dan Spa Booking</a>: Reservasi perawatan dengan terapis, durasi, dan biaya, lengkap dengan rekap.</li><li><a href="https://app.donat.id/tiket-acara">Tiket</a>: Acara, pembeli, pemesanan tiket, pembayaran, dan kehadiran.</li><li><a href="https://app.donat.id/transportasi-publik">Transportasi Publik</a>: Rute, penumpang, dan tiket per kursi. Pelacakan real-time belum ada.</li><li><a href="https://app.donat.id/tour-travel">Wisata, Tour dan Travel Booking</a>: Paket wisata, peserta, booking per orang, pembayaran, dan keberangkatan.</li><li><a href="https://app.donat.id/cbt-ujian">CBT dan Ujian Online</a>: Ujian, peserta, pencatatan hasil, dan nilai. Soal terenkripsi memakai modul LMS.</li><li><a href="https://app.donat.id/flashcards">Language Learning dan Flashcards</a>: Deck kartu kosakata, tingkat hafalan, dan rekap belajar.</li><li><a href="https://app.donat.id/beasiswa">Manajemen Beasiswa</a>: Program beasiswa, pendaftar, seleksi, dan keputusan penerima.</li><li><a href="https://app.donat.id/manajemen-sekolah">Manajemen Sekolah</a>: Kelas, siswa, nilai, dan absensi harian.</li><li><a href="https://app.donat.id/marketplace-tutor">Marketplace Tutor dan Les Privat</a>: Tutor, murid, sesi les berbiaya, dan pembayaran. Pencocokan otomatis belum ada.</li><li><a href="https://app.donat.id/peer-review">Peer Review dan Manajemen Konferensi</a>: Konferensi, penulis, naskah, dan skor review sampai keputusan.</li><li><a href="https://app.donat.id/penelitian-pkm">Penelitian dan PkM</a>: Skema hibah, peneliti, proposal, dan dana yang diajukan.</li><li><a href="https://app.donat.id/pmb">Penerimaan Mahasiswa Baru (PMB)</a>: Program studi, pendaftar, verifikasi berkas, dan jadwal tes seleksi.</li><li><a href="https://app.donat.id/plagiarisme">Pengecekan Plagiarisme</a>: Koleksi sendiri, penulis, dan hasil pengecekan kemiripan yang diinput manual. Pembanding web dan mesin pembanding tidak termasuk.</li><li><a href="https://app.donat.id/daycare">Penitipan Anak (Daycare)</a>: Anak per kelas, catatan penitipan dan penjemputan, serta biaya. Data contoh fiktif.</li><li><a href="https://app.donat.id/pesantren-tpq">Pesantren dan Manajemen TPQ</a>: Santri per kelas, penilaian hafalan atau akademik, dan rekap nilai.</li><li><a href="https://app.donat.id/portal-alumni">Portal Alumni</a>: Data alumni per angkatan, kegiatan, donasi, dan mentoring.</li><li><a href="https://app.donat.id/repository-ojs">Repository Institusi dan Jurnal (OJS)</a>: Jurnal, naskah, ulasan reviewer, dan penerbitan.</li><li><a href="https://app.donat.id/research-data">Research Data Management</a>: Proyek riset, peneliti, dan dataset beralur draf, review, terbit.</li><li><a href="https://app.donat.id/crm">CRM</a>: Peluang penjualan per segmen dengan prioritas, tahap negosiasi, dan tindak lanjut.</li><li><a href="https://app.donat.id/e-government">E-Government dan SPBE (Layanan)</a>: Layanan satu instansi: permohonan, prioritas, dan tindak lanjut. Integrasi lintas instansi belum ada.</li><li><a href="https://app.donat.id/manajemen-dokumen">Manajemen Dokumen dan Arsip</a>: Dokumen per kategori, riwayat versi, pengesahan, dan arsip. Tanda tangan tersertifikasi butuh penyelenggara eksternal.</li><li><a href="https://app.donat.id/kebencanaan">Manajemen Kebencanaan</a>: Laporan kejadian bencana, prioritas, dan penanganan. Peta belum ada.</li><li><a href="https://app.donat.id/manajemen-legal">Manajemen Legal dan Kasus</a>: Perkara per jenis, prioritas, tahap penanganan, dan catatan tindakan.</li><li><a href="https://app.donat.id/manajemen-proyek">Manajemen Proyek</a>: Proyek, tugas berprioritas, status pengerjaan, dan catatan tindak lanjut.</li><li><a href="https://app.donat.id/vendor-procurement">Manajemen Vendor dan Procurement</a>: Vendor, barang, dan pembelian dengan persetujuan sampai diterima.</li><li><a href="https://app.donat.id/pengaduan">Pengaduan Masyarakat</a>: Terima pengaduan warga, tindak lanjut petugas, dan rekap per kategori.</li><li><a href="https://app.donat.id/perizinan-online">Perizinan Online</a>: Jenis izin, permohonan, verifikasi berjenjang, dan penerbitan.</li><li><a href="https://app.donat.id/persuratan">Persuratan dan Naskah Dinas</a>: Surat per jenis, disposisi, dan pengarsipan naskah dinas.</li><li><a href="https://app.donat.id/e-procurement">e-Procurement dan LPSE (Pencatat)</a>: Paket pengadaan, penyedia, dan penawaran sampai pemenang. Ketentuan regulasi pengadaan tidak dimodelkan.</li><li><a href="https://app.donat.id/asuransi">Asuransi Online</a>: Produk, nasabah, polis, dan klaim berjenjang. Data contoh fiktif.</li><li><a href="https://app.donat.id/donor-darah">Donor Darah</a>: Data donor per golongan darah, kegiatan donasi, dan volume terkumpul.</li><li><a href="https://app.donat.id/hrm-payroll">HRM dan Payroll</a>: Pegawai per unit, penggajian, dan presensi. Aturan PPh21 dan BPJS belum dihitung.</li><li><a href="https://app.donat.id/kepegawaian-asn">Kepegawaian ASN dan e-Kinerja</a>: Pegawai per unit dan penilaian kinerja bulanan atau tahunan.</li><li><a href="https://app.donat.id/kependudukan">Kependudukan</a>: Penduduk per wilayah dan peristiwa kependudukan. Data pribadi sensitif: kebijakan enkripsi dan akses perlu diputuskan sebelum data nyata. Data contoh fiktif.</li><li><a href="https://app.donat.id/klinik-hewan">Klinik Hewan</a>: Hewan per spesies, kunjungan periksa atau vaksin, dan biaya.</li><li><a href="https://app.donat.id/konseling-online">Konseling Online</a>: Jadwal sesi konselor dan klien. Data kesehatan jiwa sensitif: kebijakan privasi perlu diputuskan sebelum data nyata. Data contoh fiktif.</li><li><a href="https://app.donat.id/lims">LIMS (Laboratorium Penelitian)</a>: Proyek, sampel, dan pengujian dari diterima sampai selesai.</li><li><a href="https://app.donat.id/laboratorium">Laboratorium dan Radiologi</a>: Layanan pemeriksaan, pasien, dan order dari diterima sampai selesai. Citra DICOM tidak termasuk; data contoh fiktif.</li><li><a href="https://app.donat.id/apotek">Manajemen Apotek</a>: Daftar obat dan stok, penjualan, dan nota. Stok tidak berkurang otomatis.</li><li><a href="https://app.donat.id/bansos">Manajemen Bansos</a>: Program bantuan, penerima, dan penyaluran terjadwal.</li><li><a href="https://app.donat.id/komunitas">Manajemen Komunitas</a>: Anggota per kelompok, kegiatan komunitas, dan biaya kegiatan.</li><li><a href="https://app.donat.id/masjid">Manajemen Masjid dan Rumah Ibadah</a>: Jamaah per bidang, penerimaan infaq, zakat, wakaf, dan penyalurannya.</li><li><a href="https://app.donat.id/organisasi-keanggotaan">Manajemen Organisasi dan Keanggotaan</a>: Anggota per bidang, iuran, dan rekap keanggotaan.</li><li><a href="https://app.donat.id/panti-yayasan">Manajemen Panti dan Yayasan</a>: Penghuni per program, bantuan dan donasi masuk, serta rekap per bulan.</li><li><a href="https://app.donat.id/relawan">Manajemen Relawan</a>: Data relawan per divisi, penugasan kegiatan, dan jam kontribusi.</li><li><a href="https://app.donat.id/uji-klinis">Manajemen Uji Klinis (Pencatat)</a>: Studi, subjek, dan kunjungan protokol. Kepatuhan regulasi uji klinis tidak dimodelkan; data contoh fiktif.</li><li><a href="https://app.donat.id/portal-desa">Portal Desa dan Smart Village</a>: Layanan administrasi desa: permohonan warga, prioritas, dan tindak lanjut.</li><li><a href="https://app.donat.id/rekam-medis">Rekam Medis Elektronik (Pencatat)</a>: Pasien per poli, kunjungan, dan tindakan berbiaya. Privasi dan regulasi data kesehatan belum diterapkan: tanpa login atau enkripsi, jangan isi data nyata. Data contoh fiktif.</li><li><a href="https://app.donat.id/fleet-management">Fleet Management</a>: Kendaraan per jenis, perjalanan, servis, dan biaya. Pelacakan GPS belum ada.</li><li><a href="https://app.donat.id/kehutanan">Kehutanan dan Lingkungan</a>: Petak hutan, patroli, dan temuan lapangan. Peta/GIS belum ada; lokasi berupa teks.</li><li><a href="https://app.donat.id/kontraktor-rab">Kontraktor dan Manajemen Konstruksi (RAB)</a>: Material, klien, dan rencana anggaran biaya per proyek dengan total otomatis.</li><li><a href="https://app.donat.id/manajemen-aset">Manajemen Aset</a>: Daftar aset per kategori dan lokasi, kondisi, serta jadwal dan biaya pemeliharaan.</li><li><a href="https://app.donat.id/manajemen-energi">Manajemen Energi</a>: Meter listrik, air, dan gas dengan pembacaan manual serta biaya. Sensor otomatis tidak termasuk.</li><li><a href="https://app.donat.id/mes-industri">Manajemen Industri (MES)</a>: Lini dan mesin, catatan produksi dan perawatan, serta biaya. Integrasi mesin tidak termasuk.</li><li><a href="https://app.donat.id/kos-sewa">Manajemen Kos dan Sewa Properti</a>: Kamar per blok, penyewa, dan tagihan sewa bulanan atau tahunan.</li><li><a href="https://app.donat.id/perikanan">Manajemen Perikanan</a>: Kolam per komoditas, pakan, perawatan, dan panen beserta biayanya.</li><li><a href="https://app.donat.id/sampah-lingkungan">Manajemen Sampah dan Lingkungan</a>: Titik pengumpulan sampah per jenis, jadwal pengangkutan, dan biaya operasional.</li><li><a href="https://app.donat.id/peternakan-pertanian">Peternakan dan Pertanian</a>: Kandang atau lahan per komoditas, kegiatan harian, dan biaya produksi.</li><li><a href="https://app.donat.id/tambang-energi">Tambang dan Energi</a>: Blok tambang per komoditas, produksi dan pengangkutan, serta biaya operasional.</li><li><a href="https://app.donat.id/kolaborasi-tim">Alat Kolaborasi Tim</a>: Ruang tim, diskusi, dan pesan berurutan. Chat real-time belum ada; layar perlu dimuat ulang.</li><li><a href="https://app.donat.id/blog-publishing">Blog dan Publishing</a>: Artikel per kategori dengan alur draf, review, terbit, dan komentar pembaca. SSR/SEO belum ada.</li><li><a href="https://app.donat.id/cms">CMS</a>: Artikel per seksi, revisi, dan halaman statis dengan alur draf sampai terbit.</li><li><a href="https://app.donat.id/email-marketing">Email Marketing dan Newsletter</a>: Daftar kontak, kampanye, dan penerima. Pengiriman email butuh layanan eksternal; di sini hanya perencanaan.</li><li><a href="https://app.donat.id/forum-diskusi">Forum Diskusi</a>: Topik, utas diskusi, balasan, dan moderasi sebelum tayang.</li><li><a href="https://app.donat.id/job-portal">Job Portal dan Rekrutmen (ATS)</a>: Lowongan, pelamar, dan tahap seleksi sampai diterima.</li><li><a href="https://app.donat.id/review-rating">Review dan Rating</a>: Kumpulkan ulasan dan rating produk, moderasi sebelum ditampilkan, dan rekap per produk.</li><li><a href="https://app.donat.id/social-scheduler">Social Media Scheduler (Perencana)</a>: Akun media sosial dan jadwal posting. Penayangan otomatis lewat API platform belum ada; hanya perencanaan.</li><li><a href="https://app.donat.id/website-builder">Website Builder (Konten Halaman)</a>: Situs, halaman, dan blok konten dalam bentuk daftar. Editor seret-dan-lepas belum ada.</li><li><a href="https://app.donat.id/wiki-knowledge-base">Wiki dan Knowledge Base</a>: Halaman pengetahuan per ruang dengan riwayat revisi dan status terbit.</li><li><a href="https://app.donat.id/hobi-koleksi">Manajemen Hobi dan Koleksi</a>: Katalog koleksi pribadi: jenis, kondisi, dan riwayat perolehan atau perawatan.</li><li><a href="https://app.donat.id/pemilu">Manajemen Pemilu</a>: Daerah pemilihan, calon, dan rekap suara per tingkat. Aturan regulasi pemilu belum dimodelkan.</li><li><a href="https://app.donat.id/polling-evoting">Polling dan E-Voting Organisasi</a>: Polling, pilihan, dan suara tercatat per kode anonim. Anonimitas dan integritas kriptografis belum ada; hanya untuk pemungutan suara tidak kritis.</li><li><a href="https://app.donat.id/survey-form-builder">Survey dan Form Builder</a>: Daftar survei, respons masuk, validasi, dan rekap skor per survei. Pembuat pertanyaan dinamis belum ada di kit.</li><li><a href="https://app.donat.id/wedding-planner">Wedding dan Event Planner</a>: Rencanakan acara, pilih vendor, dan hitung total biaya rencana.</li><li><a href="https://app.donat.id/bi-dashboard">BI dan Dashboard Visualisasi Data</a>: Sumber data dan metrik yang dicatat, divisualkan oleh dashboard kit. Impor lewat CSV; koneksi data eksternal belum ada.</li><li><a href="https://app.donat.id/fitness-tracker">Fitness Tracker</a>: Catat sesi latihan, durasi, dan rencana mingguan dari satu aplikasi.</li><li><a href="https://app.donat.id/konverter-file">Konverter File (Pencatat)</a>: Versi sederhana: mencatat antrean dan riwayat konversi file per format. Konversi sungguhan butuh pustaka sisi klien di luar kit.</li><li><a href="https://app.donat.id/note-taking">Note-taking dan Mind Map (Catatan)</a>: Versi catatan: buku catatan, isi, dan status draf atau final. Kanvas whiteboard dan mind map belum ada.</li><li><a href="https://app.donat.id/resep-meal-planner">Resep dan Meal Planner</a>: Simpan resep, hitung biaya bahan, dan jadwalkan menu masak.</li><li><a href="https://app.donat.id/todo-pribadi">To-Do Pribadi</a>: Catat proyek dan tugas pribadi, ubah status dari Baru sampai Selesai, dan lihat ringkasan di dashboard.</li><li><a href="https://app.donat.id/travel-planner">Travel Planner</a>: Susun rencana perjalanan, destinasi, dan pengeluaran selama perjalanan.</li><li><a href="https://app.donat.id/api-portal">API Gateway dan Developer Portal (Dokumentasi)</a>: Portal dokumentasi API: kelompok API, endpoint, dan contoh. Gateway dan kunci API tidak termasuk.</li><li><a href="https://app.donat.id/chatbot-builder">Chatbot dan Customer Service Builder</a>: Skenario percakapan berbasis alur dengan langkah dan jawaban. Model bahasa dan penayangan bot butuh layanan eksternal.</li><li><a href="https://app.donat.id/cloud-storage">Cloud Storage dan Drive (Katalog)</a>: Katalog metadata berkas per folder dan pengaturan akses. Penyimpanan objek dan tautan berbagi belum ada; upload di luar lingkup kit.</li><li><a href="https://app.donat.id/devops-dashboard">DevOps Dashboard (Pencatat)</a>: Layanan dan riwayat deploy yang dicatat manual. Integrasi API CI/CD eksternal belum ada.</li><li><a href="https://app.donat.id/iot-dashboard">IoT Dashboard dan Smart Home (Pencatat)</a>: Perangkat dan pembacaan yang dicatat manual. Koneksi MQTT/WebSocket belum ada.</li><li><a href="https://app.donat.id/monitoring-analytics">Monitoring dan Analytics (Pencatat)</a>: Sumber pantau dan peringatan yang dicatat manual. Penampungan log dan metrik otomatis belum ada.</li><li><a href="https://app.donat.id/smart-city">Smart City Dashboard</a>: Titik pantau per sektor dan laporan kondisi. Prototipe dashboard; integrasi sensor tidak termasuk.</li><li><a href="https://app.donat.id/status-page">Status Page dan Incident Management</a>: Status layanan dan insiden berdampak. Pemantauan dan pembaruan terjadwal otomatis belum ada.</li></ul></noscript>
+    <div style="margin-top:28px;text-align:center"><button class="btn btn-ghost" id="more" type="button">Tampilkan lebih banyak</button></div>
+    <p class="empty" id="empty" hidden>Tidak ada aplikasi yang cocok. Coba kata kunci lain.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Di luar jangkauan</p>
+    <h2 style="margin-top:14px;max-width:22ch">Yang sengaja tidak dijadikan template.</h2>
+    <p class="lead" style="margin-top:18px">Jenis aplikasi berikut butuh keamanan, regulasi, atau infrastruktur khusus. DonatJS tidak berpura-pura bisa menggantikannya.</p>
+    <div class="soon">
+      <span>Payment Gateway / Wallet</span><span>Internet &amp; Mobile Banking</span><span>P2P Lending</span><span>Exchange Kripto</span><span>Remitansi</span><span>SSO / Identity Management</span><span>Password Manager</span><span>Video Conference</span><span>Streaming Video / Musik</span><span>Ride-Hailing</span><span>Game Online</span>
+    </div>
+  </div>
+</section>
+
+<section id="batas" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow">Sebelum Anda memesan</p>
+    <h2 style="margin-top:14px;max-width:20ch">Cocok untuk apa, dan belum cocok untuk apa.</h2>
+    <p class="lead" style="margin-top:18px">DonatJS sengaja dibuat sederhana. Data tersimpan di browser perangkat yang dipakai, bukan di server.</p>
+    <div class="limits">
+      <div class="yes">
+        <h3>Cocok untuk</h3>
+        <ul>
+          <li>Usaha kecil, kantor, sekolah, dan komunitas yang mencatat dan mencetak</li>
+          <li>Pemakaian satu perangkat atau satu petugas</li>
+          <li>Prototipe yang ingin dicoba sebelum membangun sistem besar</li>
+          <li>Belajar dan mengajar pembuatan aplikasi web</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Belum ada</h3>
+        <ul>
+          <li>Login dan hak akses antar pengguna</li>
+          <li>Data bersama yang tersinkron di banyak perangkat</li>
+          <li>Unggah berkas, ekspor PDF atau Excel (yang ada: CSV dan cetak)</li>
+          <li>Notifikasi push, real-time, dan integrasi API pihak lain</li>
+          <li>Nomor otomatis dan stok yang berkurang sendiri</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <p class="eyebrow">Harga</p>
+    <h2 style="margin-top:14px;max-width:20ch">Bayar sekali. Pilih yang pas.</h2>
+    <p class="lead" style="margin-top:18px">Semua paket berisi template aplikasi sisi depan (frontend) siap pakai. Tidak ada biaya server, karena memang tidak ada server.</p>
+    <div class="plans" id="plans"></div>
+    <div class="sultan" id="sultan"></div>
+    <p class="note-p">Harga dalam rupiah, sekali bayar. Semua paket tanpa backend: data tersimpan di browser pemakai.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Tanya jawab</p>
+    <h2 style="margin-top:14px">Yang sering ditanyakan.</h2>
+    <div class="faq">
+      <details><summary>Datanya disimpan di mana?</summary><p>Di penyimpanan browser (localStorage) pada perangkat yang dipakai, sekitar 5 MB per alamat situs. Gunakan Ekspor CSV untuk cadangan dan untuk memindahkan data.</p></details>
+      <details><summary>Perlu internet?</summary><p>Ya. Tampilan dan kerangka program dimuat dari kit.donat.id, jadi perangkat perlu terhubung saat aplikasi dibuka.</p></details>
+      <details><summary>Bisa disesuaikan dengan usaha saya?</summary><p>Bisa. Nama, kolom, status, halaman, laporan, dokumen cetak, dan menu diatur lewat data di config.js dan berkas data, tanpa mengubah kode kerangka.</p></details>
+      <details><summary>Bisa dipakai beberapa orang sekaligus?</summary><p>Tiap perangkat menyimpan datanya sendiri. Untuk pemakaian bersama dengan satu data dan hak akses, kebutuhan Anda perlu dibicarakan dulu.</p></details>
+      <details><summary>Kebutuhan saya tidak ada di daftar.</summary><p>Sebutkan saat memesan. Kerangka yang sama dipakai untuk semua aplikasi, jadi jenis baru yang berupa pencatatan dan laporan umumnya bisa disusun dari contoh terdekat.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="pesan" style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Buka satu demo. Sepuluh menit lagi Anda tahu cocok atau tidak.</h2>
+      <p>Tidak ada yang perlu dipasang dan didaftarkan. Kalau sudah ketemu yang pas, pesan template-nya.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://app.donat.id/antrian" target="_blank" rel="noopener">Coba demo Antrean ↗</a>
+        <a class="btn btn-ghost" href="#" data-kontak>Pesan template</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap bar">
+    <a class="brand" href="#atas" style="font-size:1.1rem">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path fill-rule="evenodd" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg>DonatJS</a>
+    <span>Made with donat.id</span>
+  </div>
+</footer>
+
 <script>
-(function(){
-var APPS=[["kasir","Kasir Toko","Usaha & Perdagangan"],["antrian","Antrian","Booking & Reservasi"],["parkir","Parkir","Booking & Reservasi"],["perpustakaan","Perpustakaan","Pendidikan & Riset"],["laundry","Laundry","Usaha & Perdagangan"],["booking-lapangan","Booking Lapangan Olahraga","Booking & Reservasi"],["arisan","Arisan dan Tabungan Kelompok","Keuangan & Pembayaran"],["helpdesk","Helpdesk dan Ticketing","Kantor & Layanan Publik"],["bengkel","Bengkel dan Servis Kendaraan","Usaha & Perdagangan"],["e-commerce","E-commerce","Usaha & Perdagangan"],["food-delivery","Food Delivery","Usaha & Perdagangan"],["lelang-online","Lelang Online","Usaha & Perdagangan"],["logistik-pengiriman","Logistik dan Pengiriman","Usaha & Perdagangan"],["loyalty-poin","Loyalty, Poin dan Kupon","Usaha & Perdagangan"],["manajemen-franchise","Manajemen Franchise","Usaha & Perdagangan"],["wms-gudang","Manajemen Gudang (WMS)","Usaha & Perdagangan"],["marketplace","Marketplace","Usaha & Perdagangan"],["print-on-demand","Print on Demand","Usaha & Perdagangan"],["real-estate","Real Estate dan Listing Properti","Usaha & Perdagangan"],["affiliate-referral","Affiliate dan Referral","Keuangan & Pembayaran"],["donasi-crowdfunding","Donasi dan Crowdfunding","Keuangan & Pembayaran"],["investasi-portofolio","Investasi (Pencatatan Portofolio)","Keuangan & Pembayaran"],["invoice-billing","Invoice dan Billing","Keuangan & Pembayaran"],["keuangan-akuntansi","Keuangan dan Akuntansi","Keuangan & Pembayaran"],["koperasi","Koperasi dan Simpan Pinjam","Keuangan & Pembayaran"],["langganan-digital","Langganan Digital","Keuangan & Pembayaran"],["pajak-online","Pajak Online (Pencatat)","Keuangan & Pembayaran"],["zakat-infaq-wakaf","Zakat, Infaq dan Wakaf","Keuangan & Pembayaran"],["e-budgeting","e-Budgeting","Keuangan & Pembayaran"],["e-faktur","e-Faktur dan Pelaporan Pajak (Pencatat)","Keuangan & Pembayaran"],["booking-klinik","Booking Klinik dan Janji Medis","Booking & Reservasi"],["kalender-penjadwalan","Kalender dan Penjadwalan","Booking & Reservasi"],["layanan-rumah-tangga","Layanan Rumah Tangga On-Demand","Booking & Reservasi"],["manajemen-event","Manajemen Event","Booking & Reservasi"],["manajemen-gedung","Manajemen Gedung dan Fasilitas","Booking & Reservasi"],["rental-kendaraan","Rental Kendaraan","Booking & Reservasi"],["reservasi-hotel","Reservasi Hotel","Booking & Reservasi"],["reservasi-restoran","Reservasi Restoran","Booking & Reservasi"],["salon-spa","Salon dan Spa Booking","Booking & Reservasi"],["tiket-acara","Tiket","Booking & Reservasi"],["transportasi-publik","Transportasi Publik","Booking & Reservasi"],["tour-travel","Wisata, Tour dan Travel Booking","Booking & Reservasi"],["cbt-ujian","CBT dan Ujian Online","Pendidikan & Riset"],["flashcards","Language Learning dan Flashcards","Pendidikan & Riset"],["beasiswa","Manajemen Beasiswa","Pendidikan & Riset"],["manajemen-sekolah","Manajemen Sekolah","Pendidikan & Riset"],["marketplace-tutor","Marketplace Tutor dan Les Privat","Pendidikan & Riset"],["peer-review","Peer Review dan Manajemen Konferensi","Pendidikan & Riset"],["penelitian-pkm","Penelitian dan PkM","Pendidikan & Riset"],["pmb","Penerimaan Mahasiswa Baru (PMB)","Pendidikan & Riset"],["plagiarisme","Pengecekan Plagiarisme","Pendidikan & Riset"],["daycare","Penitipan Anak (Daycare)","Pendidikan & Riset"],["pesantren-tpq","Pesantren dan Manajemen TPQ","Pendidikan & Riset"],["portal-alumni","Portal Alumni","Pendidikan & Riset"],["repository-ojs","Repository Institusi dan Jurnal (OJS)","Pendidikan & Riset"],["research-data","Research Data Management","Pendidikan & Riset"],["crm","CRM","Kantor & Layanan Publik"],["e-government","E-Government dan SPBE (Layanan)","Kantor & Layanan Publik"],["manajemen-dokumen","Manajemen Dokumen dan Arsip","Kantor & Layanan Publik"],["kebencanaan","Manajemen Kebencanaan","Kantor & Layanan Publik"],["manajemen-legal","Manajemen Legal dan Kasus","Kantor & Layanan Publik"],["manajemen-proyek","Manajemen Proyek","Kantor & Layanan Publik"],["vendor-procurement","Manajemen Vendor dan Procurement","Kantor & Layanan Publik"],["pengaduan","Pengaduan Masyarakat","Kantor & Layanan Publik"],["perizinan-online","Perizinan Online","Kantor & Layanan Publik"],["persuratan","Persuratan dan Naskah Dinas","Kantor & Layanan Publik"],["e-procurement","e-Procurement dan LPSE (Pencatat)","Kantor & Layanan Publik"],["asuransi","Asuransi Online","Kesehatan, Sosial & SDM"],["donor-darah","Donor Darah","Kesehatan, Sosial & SDM"],["hrm-payroll","HRM dan Payroll","Kesehatan, Sosial & SDM"],["kepegawaian-asn","Kepegawaian ASN dan e-Kinerja","Kesehatan, Sosial & SDM"],["kependudukan","Kependudukan","Kesehatan, Sosial & SDM"],["klinik-hewan","Klinik Hewan","Kesehatan, Sosial & SDM"],["konseling-online","Konseling Online","Kesehatan, Sosial & SDM"],["lims","LIMS (Laboratorium Penelitian)","Kesehatan, Sosial & SDM"],["laboratorium","Laboratorium dan Radiologi","Kesehatan, Sosial & SDM"],["apotek","Manajemen Apotek","Kesehatan, Sosial & SDM"],["bansos","Manajemen Bansos","Kesehatan, Sosial & SDM"],["komunitas","Manajemen Komunitas","Kesehatan, Sosial & SDM"],["masjid","Manajemen Masjid dan Rumah Ibadah","Kesehatan, Sosial & SDM"],["organisasi-keanggotaan","Manajemen Organisasi dan Keanggotaan","Kesehatan, Sosial & SDM"],["panti-yayasan","Manajemen Panti dan Yayasan","Kesehatan, Sosial & SDM"],["relawan","Manajemen Relawan","Kesehatan, Sosial & SDM"],["uji-klinis","Manajemen Uji Klinis (Pencatat)","Kesehatan, Sosial & SDM"],["portal-desa","Portal Desa dan Smart Village","Kesehatan, Sosial & SDM"],["rekam-medis","Rekam Medis Elektronik (Pencatat)","Kesehatan, Sosial & SDM"],["fleet-management","Fleet Management","Aset, Lapangan & Lingkungan"],["kehutanan","Kehutanan dan Lingkungan","Aset, Lapangan & Lingkungan"],["kontraktor-rab","Kontraktor dan Manajemen Konstruksi (RAB)","Aset, Lapangan & Lingkungan"],["manajemen-aset","Manajemen Aset","Aset, Lapangan & Lingkungan"],["manajemen-energi","Manajemen Energi","Aset, Lapangan & Lingkungan"],["mes-industri","Manajemen Industri (MES)","Aset, Lapangan & Lingkungan"],["kos-sewa","Manajemen Kos dan Sewa Properti","Aset, Lapangan & Lingkungan"],["perikanan","Manajemen Perikanan","Aset, Lapangan & Lingkungan"],["sampah-lingkungan","Manajemen Sampah dan Lingkungan","Aset, Lapangan & Lingkungan"],["peternakan-pertanian","Peternakan dan Pertanian","Aset, Lapangan & Lingkungan"],["tambang-energi","Tambang dan Energi","Aset, Lapangan & Lingkungan"],["kolaborasi-tim","Alat Kolaborasi Tim","Konten & Komunikasi"],["blog-publishing","Blog dan Publishing","Konten & Komunikasi"],["cms","CMS","Konten & Komunikasi"],["email-marketing","Email Marketing dan Newsletter","Konten & Komunikasi"],["forum-diskusi","Forum Diskusi","Konten & Komunikasi"],["job-portal","Job Portal dan Rekrutmen (ATS)","Konten & Komunikasi"],["review-rating","Review dan Rating","Konten & Komunikasi"],["social-scheduler","Social Media Scheduler (Perencana)","Konten & Komunikasi"],["website-builder","Website Builder (Konten Halaman)","Konten & Komunikasi"],["wiki-knowledge-base","Wiki dan Knowledge Base","Konten & Komunikasi"],["hobi-koleksi","Manajemen Hobi dan Koleksi","Acara & Survei"],["pemilu","Manajemen Pemilu","Acara & Survei"],["polling-evoting","Polling dan E-Voting Organisasi","Acara & Survei"],["survey-form-builder","Survey dan Form Builder","Acara & Survei"],["wedding-planner","Wedding dan Event Planner","Acara & Survei"],["bi-dashboard","BI dan Dashboard Visualisasi Data","Harian & Produktivitas"],["fitness-tracker","Fitness Tracker","Harian & Produktivitas"],["konverter-file","Konverter File (Pencatat)","Harian & Produktivitas"],["note-taking","Note-taking dan Mind Map (Catatan)","Harian & Produktivitas"],["resep-meal-planner","Resep dan Meal Planner","Harian & Produktivitas"],["todo-pribadi","To-Do Pribadi","Harian & Produktivitas"],["travel-planner","Travel Planner","Harian & Produktivitas"],["api-portal","API Gateway dan Developer Portal (Dokumentasi)","Teknologi & Data"],["chatbot-builder","Chatbot dan Customer Service Builder","Teknologi & Data"],["cloud-storage","Cloud Storage dan Drive (Katalog)","Teknologi & Data"],["devops-dashboard","DevOps Dashboard (Pencatat)","Teknologi & Data"],["iot-dashboard","IoT Dashboard dan Smart Home (Pencatat)","Teknologi & Data"],["monitoring-analytics","Monitoring dan Analytics (Pencatat)","Teknologi & Data"],["smart-city","Smart City Dashboard","Teknologi & Data"],["status-page","Status Page dan Incident Management","Teknologi & Data"]];
-var API="/api",ME="djs_me",TOK="djs_tok";
-var PLANS=[
- {id:"p10",nama:"Pilih 10",harga:599000,isi:"10 aplikasi pilihan"},
- {id:"all",nama:"Semua Aplikasi",harga:990000,isi:"127 aplikasi, 1 organisasi"},
- {id:"agensi",nama:"Lisensi Agensi",harga:3900000,isi:"127 aplikasi, boleh untuk klien"}
+// Alamat tujuan tombol "Pesan template". Ganti dengan WhatsApp, formulir, atau email Anda.
+var KONTAK_URL = "https://donat.id";
+var DEMO_BASE = "https://app.donat.id/";
+
+document.querySelectorAll("[data-kontak]").forEach(function(a){
+  a.href = KONTAK_URL; a.target = "_blank"; a.rel = "noopener";
+});
+
+/* ---------- Simulasi alur tiket ---------- */
+var names = ["Budi Santoso","Siti Aminah","Rahmat Hidayat","Dewi Lestari","Agus Pratama","Maya Putri","Hendra Wijaya","Ratna Sari"];
+var seq = 3, loketNext = 1;
+var tickets = [
+  {no:"A-001", nm:"Budi Santoso", st:"Selesai", lk:1},
+  {no:"A-002", nm:"Siti Aminah", st:"Dipanggil", lk:2},
+  {no:"A-003", nm:"Rahmat Hidayat", st:"Menunggu"}
 ];
-var QRIS_IMG="";   // isi data-URI gambar QRIS asli
-var CERT_BASE=location.origin+location.pathname+"?";
-function $(s){return document.querySelector(s)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function rp(n){return "Rp"+n.toLocaleString("id-ID")}
-function tgl(t){return new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}
-function plan(id){return PLANS.filter(function(p){return p.id===id})[0]}
-function aname(s){var r=APPS.filter(function(a){return a[0]===s})[0];return r?r[1]:s}
-function appsHTML(o){return o.apps?'<div class="note" style="margin-top:10px"><b>10 aplikasi pilihan:</b> '+o.apps.map(function(s){return '<a href="https://app.donat.id/'+s+'" target="_blank" rel="noopener">'+esc(aname(s))+'</a>'}).join(", ")+'</div>':""}
-function tag(s){var m={bayar:["Menunggu pembayaran","s-bayar"],cek:["Menunggu verifikasi","s-cek"],ok:["Terverifikasi","s-ok"],tolak:["Ditolak","s-tolak"]}[s];return '<span class="tag '+m[1]+'">'+m[0]+'</span>'}
-function me(){try{return localStorage.getItem(ME)||""}catch(e){return ""}}
-function setMe(c){try{localStorage.setItem(ME,c)}catch(e){}}
-function tok(){try{return sessionStorage.getItem(TOK)||""}catch(e){return ""}}
-function setTok(t){try{t?sessionStorage.setItem(TOK,t):sessionStorage.removeItem(TOK)}catch(e){}}
-function api(path,body,method){var h={"Content-Type":"application/json"};if(tok())h.Authorization="Bearer "+tok();
- return fetch(API+path,{method:method||(body?"POST":"GET"),headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,s:r.status,d:d}})},function(){return {ok:false,s:0,d:{error:"jaringan"}}})}
-function errMsg(r){var e=r.d&&r.d.error;return {captcha:"Jawaban verifikasi salah, coba lagi.",limit:"Terlalu sering mencoba, tunggu beberapa menit.",jaringan:"Tidak dapat terhubung ke server.",salah:"PIN salah.",terkunci:"Terlalu banyak PIN salah. Login dikunci sekitar 15 menit.",pin_format:"PIN baru harus 6 sampai 12 angka.",pin_lemah:"PIN terlalu mudah ditebak. Hindari angka berulang atau berurutan.",pin_sama:"PIN baru harus berbeda dari PIN lama."}[e]||e||"Terjadi kesalahan."}
-function fakeQR(seed){var h=0,i,x,y,r="";for(i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
- function f(x,y){h=(h*1103515245+12345+x*7+y*13)>>>0;return (h>>16)&1}
- for(y=0;y<25;y++)for(x=0;x<25;x++){var fin=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);
-  var on=fin?(x%18<7&&y%18<7&&!(x%18>0&&x%18<6&&y%18>0&&y%18<6&&!(x%18>1&&x%18<5&&y%18>1&&y%18<5))):f(x,y);
-  if(on)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
- return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" fill="#000">'+r+'</svg>'}
-function copy(t,btn){function ok(){var o=btn.textContent;btn.textContent="Tersalin";setTimeout(function(){btn.textContent=o},1500)}
- try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
- function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}}
-function certHTML(o){var p=plan(o.paket);return '<div class="cert"><svg width="36" height="36" viewBox="2 2 20 20" style="color:var(--pr)"><path fill="currentColor" d="M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z"/></svg><h3>Sertifikat Lisensi DonatJS</h3><div class="note">Diberikan kepada</div><div class="nm">'+esc(o.nama)+'</div><div>'+esc(o.org||"")+'</div><p style="margin:12px 0 0">Pemegang lisensi <b>'+p.nama+'</b> ('+p.isi+')</p>'+(o.apps?'<p class="note" style="margin:6px 0 0">'+esc(o.apps.map(aname).join(", "))+'</p>':'')+'<p class="note" style="margin:6px 0 0">No. <span class="code">'+esc(o.sertifikat)+'</span> | Terbit '+tgl(o.diverifikasi)+'</p></div>'}
-// ===== NAV =====
-var VIEWS=[["daftar","Daftar"],["status","Status saya"],["verifikasi","Cek sertifikat"],["admin","Admin"]];
-function qcode(){var q=location.search.replace(/^\?/,"");if(q.indexOf("=")>-1){var m=q.match(/(?:kode|k|code)=([^&]+)/i);q=m?m[1]:""}try{q=decodeURIComponent(q)}catch(e){}return q.trim().toUpperCase()}
-function view(){var h=location.hash.replace("#","");if(!h&&qcode())return "verifikasi";return VIEWS.some(function(v){return v[0]===h})?h:"daftar"}
-function render(){var v=view();
- $("#nav").innerHTML=VIEWS.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===v?"on":"")+'">'+x[1]+'</a>'}).join("");
- ({daftar:vDaftar,status:vStatus,verifikasi:vVerif,admin:vAdmin})[v]()}
-function loading(){$("#app").innerHTML='<p class="note">Memuat...</p>'}
-// ===== DAFTAR =====
-function vDaftar(){
- $("#app").innerHTML='<h1>Daftar pembelian template</h1><p class="sub">Isi data, bayar lewat QRIS, lalu dapatkan sertifikat dan badge setelah pembayaran diverifikasi. Konfirmasi dikirim ke email dan WhatsApp Anda.</p>'+
- '<div class="card"><label>Pilih paket</label><div class="plans">'+PLANS.map(function(p,i){return '<label class="plan'+(i===1?" sel":"")+'"><input type="radio" name="pl" value="'+p.id+'"'+(i===1?" checked":"")+'><b>'+p.nama+'</b>'+rp(p.harga)+'<br><small>'+p.isi+'</small></label>'}).join("")+'</div>'+
- '<div id="pk" class="hide"><label>Pilih 10 aplikasi <span id="cnt" class="note"></span></label><input id="q" placeholder="Cari aplikasi atau bidang..." autocomplete="off"><div class="pick" id="pl" style="margin-top:8px"></div></div>'+
- '<label for="n">Nama lengkap</label><input id="n" autocomplete="name">'+
- '<label for="o">Organisasi / usaha</label><input id="o" autocomplete="organization">'+
- '<label for="e">Email</label><input id="e" type="email" autocomplete="email">'+
- '<label for="w">WhatsApp</label><input id="w" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">'+
- '<label for="cx">Verifikasi: berapa <span id="cq">...</span> ?</label><input id="cx" inputmode="numeric" autocomplete="off">'+
- '<p id="err" class="note" style="color:var(--er)"></p><div class="row"><button id="go">Daftar dan lanjut bayar</button></div></div>';
- document.querySelectorAll(".plan").forEach(function(l){l.addEventListener("click",function(){document.querySelectorAll(".plan").forEach(function(x){x.classList.remove("sel")});l.classList.add("sel")})});
- var sel=[],ct="";
- function loadCap(){api("/captcha").then(function(r){ct=r.d.t||"";$("#cq").textContent=r.d.q||"?";$("#cx").value=""})}
- function curPlan(){return document.querySelector("input[name=pl]:checked").value}
- function drawPick(){var q=$("#q").value.toLowerCase(),full=sel.length>=10;
-  $("#cnt").textContent="("+sel.length+"/10 dipilih)";
-  $("#pl").innerHTML=APPS.filter(function(a){return !q||(a[1]+" "+a[2]).toLowerCase().indexOf(q)>-1}).map(function(a){var on=sel.indexOf(a[0])>-1;return '<label class="pi"><input type="checkbox" value="'+a[0]+'"'+(on?" checked":"")+(full&&!on?" disabled":"")+'>'+esc(a[1])+'<small>'+esc(a[2])+'</small></label>'}).join("")||'<p class="note" style="margin:6px">Tidak ada yang cocok.</p>'}
- function sync(){$("#pk").classList.toggle("hide",curPlan()!=="p10")}
- document.querySelectorAll("input[name=pl]").forEach(function(r){r.addEventListener("change",sync)});
- $("#pl").addEventListener("change",function(e){var v=e.target.value,i=sel.indexOf(v),st=$("#pl").scrollTop;
-  if(e.target.checked&&i<0&&sel.length<10)sel.push(v);else if(!e.target.checked&&i>-1)sel.splice(i,1);drawPick();$("#pl").scrollTop=st});
- $("#q").addEventListener("input",drawPick);
- drawPick();sync();loadCap();
- $("#go").onclick=function(){
-  var n=$("#n").value.trim(),o=$("#o").value.trim(),e=$("#e").value.trim(),w=$("#w").value.trim(),p=curPlan();
-  if(n.length<3||!/^\S+@\S+\.\S+$/.test(e)||w.replace(/\D/g,"").length<9){$("#err").textContent="Lengkapi nama, email yang valid, dan nomor WhatsApp.";return}
-  if(p==="p10"&&sel.length!==10){$("#err").textContent="Pilih tepat 10 aplikasi (sekarang "+sel.length+").";return}
-  if(!$("#cx").value.trim()){$("#err").textContent="Jawab soal verifikasi.";return}
-  $("#go").disabled=true;$("#err").textContent="Memproses...";
-  api("/orders",{nama:n,org:o,email:e,wa:w,paket:p,apps:p==="p10"?sel:null,cap:$("#cx").value.trim(),t:ct}).then(function(r){
-   if(r.ok){setMe(r.d.kode);if(location.hash==="#status")render();else location.hash="#status"}
-   else{$("#err").textContent=errMsg(r);$("#go").disabled=false;loadCap()}})}}
-// ===== STATUS =====
-function vStatus(){var k=me();
- if(!k){$("#app").innerHTML='<h1>Status saya</h1><div class="card"><p>Belum ada pendaftaran di perangkat ini.</p><div class="row"><a class="btn" href="#daftar">Daftar sekarang</a></div><label for="kc">Atau masukkan kode pendaftaran</label><input id="kc" placeholder="DJS-XXXXXX"><div class="row"><button id="kb" class="ghost">Buka</button></div></div>';
-  $("#kb").onclick=function(){var v=$("#kc").value.trim().toUpperCase();api("/orders/"+encodeURIComponent(v)).then(function(r){if(r.ok){setMe(v);render()}else alert("Kode tidak ditemukan.")})};return}
- loading();
- api("/orders/"+encodeURIComponent(k)).then(function(r){
-  if(!r.ok){if(r.s===404)setMe("");$("#app").innerHTML='<div class="card"><p>'+(r.s===404?"Pendaftaran tidak ditemukan.":errMsg(r))+'</p><div class="row"><a class="btn" href="#daftar">Daftar</a></div></div>';return}
-  var o=r.d,p=plan(o.paket),h='<h1>Status saya</h1><p class="sub">Kode: <span class="code">'+o.kode+'</span> '+tag(o.status)+'</p>';
-  h+='<div class="card"><h2>'+esc(o.nama)+'</h2><div class="note">'+esc(o.org||"-")+'</div><p style="margin:10px 0 0"><b>'+p.nama+'</b> ('+p.isi+') | <b>'+rp(o.harga)+'</b></p>'+appsHTML(o)+'</div>';
-  if(o.status==="bayar")h+='<div class="card"><h2>Bayar dengan QRIS</h2><div class="qris"><div class="qr">'+(QRIS_IMG?'<img alt="QRIS" src="'+QRIS_IMG+'">':fakeQR(o.kode))+'</div><div><p style="margin:0 0 6px">Pindai dengan aplikasi bank atau e-wallet, lalu bayar tepat <b>'+rp(o.harga)+'</b>. Detail pendaftaran sudah dikirim ke email dan WhatsApp Anda.</p>'+(QRIS_IMG?'':'<p class="note">Ini QR contoh. Isi <span class="code">QRIS_IMG</span> dengan QRIS asli sebelum dipakai.</p>')+'<div class="row"><button id="paid">Saya sudah bayar</button></div></div></div></div>';
-  if(o.status==="cek")h+='<div class="card"><p style="margin:0">Terima kasih. Pembayaran sedang diperiksa admin. Anda akan menerima pesan saat terverifikasi.</p></div>';
-  if(o.status==="tolak")h+='<div class="card"><p style="margin:0">Pembayaran tidak dapat diverifikasi. Hubungi admin dengan menyertakan kode <span class="code">'+o.kode+'</span>.</p></div>';
-  var link=CERT_BASE+o.kode,snip='<a href="'+link+'">DonatJS Verified | '+o.kode+'</a>';
-  if(o.status==="ok")h+='<div class="card">'+certHTML(o)+'<p class="note">Simpan sertifikat dengan tangkapan layar.</p></div><div class="card"><h2>Badge terverifikasi</h2><p><span class="badge">&#10003; DonatJS Verified</span></p><p class="note">Tempel di situs Anda. Pengunjung yang mengeklik langsung melihat keaslian lisensi untuk kode <span class="code">'+o.kode+'</span>. Tautan: <span class="code">'+esc(link)+'</span></p><textarea readonly>'+esc(snip)+'</textarea><div class="row"><button id="cp">Salin kode badge</button><button id="cl" class="ghost">Salin tautan verifikasi</button></div></div>';
-  $("#app").innerHTML=h;
-  if($("#paid"))$("#paid").onclick=function(){$("#paid").disabled=true;api("/orders/"+o.kode+"/paid",{}).then(render)};
-  if($("#cp")){$("#cp").onclick=function(){copy(snip,$("#cp"))};$("#cl").onclick=function(){copy(link,$("#cl"))}}})}
-// ===== VERIFIKASI PUBLIK =====
-function vVerif(){
- $("#app").innerHTML='<h1>Cek sertifikat</h1><p class="sub">Masukkan kode untuk memastikan lisensi DonatJS asli dan sudah lunas.</p><div class="card"><label for="vc">Kode pendaftaran</label><input id="vc" placeholder="DJS-XXXXXX" autocomplete="off" value="'+esc(qcode())+'"><div class="row"><button id="vb">Periksa</button></div><div id="vr" style="margin-top:14px"></div></div>';
- function chk(c){var r=$("#vr");if(!c){r.innerHTML="";return}r.innerHTML='<span class="note">Memeriksa...</span>';
-  api("/orders/"+encodeURIComponent(c)).then(function(x){
-   if(x.ok&&x.d.status==="ok")r.innerHTML='<span class="badge">&#10003; Lisensi terverifikasi</span><div style="margin-top:14px">'+certHTML(x.d)+'</div>';
-   else if(x.ok)r.innerHTML='<span class="tag s-cek">Belum terverifikasi</span><p class="note">Pembayaran untuk kode <span class="code">'+esc(c)+'</span> belum dikonfirmasi.</p>';
-   else if(x.s===404)r.innerHTML='<span class="tag s-tolak">Kode tidak ditemukan</span><p class="note">Periksa kembali kode <span class="code">'+esc(c)+'</span>.</p>';
-   else r.innerHTML='<span class="note">'+esc(errMsg(x))+'</span>'})}
- $("#vb").onclick=function(){var v=$("#vc").value.trim().toUpperCase();try{history.replaceState(null,"",location.pathname+(v?"?"+v:"")+location.hash)}catch(e){}chk(v)};
- chk(qcode())}
-// ===== ADMIN =====
-function vAdmin(){
- if(!tok()){
-  $("#app").innerHTML='<h1>Admin</h1><div class="card"><label for="pin">PIN admin</label><input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"><div class="row"><button id="lg">Masuk</button></div><p id="am" class="note"></p></div>';
-  function go(){var b=$("#lg");b.disabled=true;api("/admin/login",{code:$("#pin").value.trim()}).then(function(r){if(r.ok){setTok(r.d.token);render()}else{b.disabled=false;$("#am").textContent=errMsg(r)}})}
-  $("#lg").onclick=go;$("#pin").onkeydown=function(e){if(e.key==="Enter")go()};return}
- loading();
- api("/admin/orders").then(function(r){
-  if(r.s===401){setTok("");render();return}
-  if(!r.ok){$("#app").innerHTML='<p class="note">'+esc(errMsg(r))+'</p>';return}
-  var h='<h1>Admin</h1><p class="sub">Cocokkan mutasi QRIS dengan nominal dan kode, lalu verifikasi. Pembeli otomatis menerima pesan saat diverifikasi.</p><div class="card tw"><table><thead><tr><th>Kode</th><th>Nama</th><th>Kontak</th><th>Paket</th><th>Nominal</th><th>Status</th><th></th></tr></thead><tbody>';
-  h+=r.d.length?r.d.map(function(o){return '<tr><td><span class="code">'+o.kode+'</span></td><td>'+esc(o.nama)+'</td><td>'+esc(o.email)+'<br><a href="https://wa.me/'+esc(o.wa)+'" target="_blank" rel="noopener">'+esc(o.wa)+'</a></td><td>'+plan(o.paket).nama+(o.apps?'<span class="note" style="display:block;white-space:normal;min-width:220px">'+esc(o.apps.map(aname).join(", "))+'</span>':'')+'</td><td>'+rp(o.harga)+'</td><td>'+tag(o.status)+'</td><td>'+(o.status==="ok"?'':'<button data-a="ok" data-k="'+o.kode+'">Verifikasi</button> <button class="bad" data-a="tolak" data-k="'+o.kode+'">Tolak</button>')+'</td></tr>'}).join(""):'<tr><td colspan="7">Belum ada pendaftaran.</td></tr>';
-  h+='</tbody></table></div><div class="row"><button class="ghost" id="rf">Muat ulang</button><button class="ghost" id="out">Keluar</button></div><div class="card" style="margin-top:16px"><h2>Ganti PIN</h2><label for="p0">PIN lama</label><input id="p0" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"><label for="p1">PIN baru (6 sampai 12 angka)</label><input id="p1" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"><label for="p2">Ulangi PIN baru</label><input id="p2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"><div class="row"><button id="cp">Simpan PIN</button></div><p id="pm" class="note"></p></div>';
-  $("#app").innerHTML=h;
-  document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){b.disabled=true;api("/admin/orders/"+b.dataset.k+"/"+b.dataset.a,{}).then(render)}});
-  $("#cp").onclick=function(){var m=$("#pm");if($("#p1").value!==$("#p2").value){m.textContent="Ulangi PIN baru tidak sama.";return}m.textContent="Menyimpan...";api("/admin/pin",{lama:$("#p0").value.trim(),baru:$("#p1").value.trim()}).then(function(r){if(r.ok){["p0","p1","p2"].forEach(function(i){$("#"+i).value=""});m.textContent="PIN diganti. Sesi di perangkat lain sudah keluar."}else if(r.s===401&&r.d.error==="unauthorized"){setTok("");render()}else m.textContent=errMsg(r)})};
-  $("#rf").onclick=render;$("#out").onclick=function(){api("/admin/logout",{}).then(function(){setTok("");render()})}})}
-window.addEventListener("hashchange",render);render();
+var elQ = document.getElementById("queue"), elNow = document.getElementById("now");
+var btnAdd = document.getElementById("add"), btnNext = document.getElementById("next");
+function pad(n){ return ("00"+n).slice(-3); }
+function renderQ(){
+  elQ.innerHTML = "";
+  tickets.forEach(function(t){
+    var li = document.createElement("li");
+    var no = document.createElement("span"); no.className = "no"; no.textContent = t.no;
+    var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = t.nm;
+    var st = document.createElement("span"); st.className = "pill s-" + t.st; st.textContent = t.st;
+    li.append(no, nm, st); elQ.append(li);
+  });
+  var cur = tickets.filter(function(t){ return t.st === "Dipanggil"; })[0];
+  elNow.innerHTML = "";
+  if(cur){
+    elNow.textContent = cur.no;
+    var s = document.createElement("span"); s.textContent = "ke Loket " + cur.lk; elNow.append(s);
+  } else { elNow.textContent = "–"; }
+  btnNext.disabled = !tickets.some(function(t){ return t.st === "Menunggu"; }) && !cur;
+  btnNext.style.opacity = btnNext.disabled ? ".5" : "1";
+}
+btnAdd.addEventListener("click", function(){
+  seq++;
+  tickets.push({no:"A-"+pad(seq), nm:names[seq % names.length], st:"Menunggu"});
+  while(tickets.length > 6){ tickets.shift(); }
+  renderQ();
+});
+btnNext.addEventListener("click", function(){
+  var cur = tickets.filter(function(t){ return t.st === "Dipanggil"; })[0];
+  if(cur) cur.st = "Selesai";
+  var nxt = tickets.filter(function(t){ return t.st === "Menunggu"; })[0];
+  if(nxt){ nxt.st = "Dipanggil"; nxt.lk = loketNext; loketNext = loketNext === 1 ? 2 : 1; }
+  renderQ();
+});
+renderQ();
+
+/* ---------- Katalog demo (127 folder di github.com/sismadi/donatjs-app; nama folder = alamat demo) ---------- */
+var APPS = [["kasir","Kasir Toko","Usaha & Perdagangan","Aplikasi kasir sederhana: produk, penjualan beralur status, struk, laporan, dan dashboard dari satu dataset."],["antrian","Antrian","Booking & Reservasi","Aplikasi antrian sederhana: layanan, loket, tiket beralur status, laporan, dan dashboard dari satu dataset."],["parkir","Parkir","Booking & Reservasi","Aplikasi parkir sederhana: area, kendaraan langganan, karcis beralur status, biaya, laporan, dan dashboard dari satu dataset."],["perpustakaan","Perpustakaan","Pendidikan & Riset","Aplikasi perpustakaan sederhana: koleksi buku, anggota, peminjaman beralur status, laporan, dan dashboard dari satu dataset."],["laundry","Laundry","Usaha & Perdagangan","Order cucian dengan status bertahap, rincian layanan, nota, dan rekap."],["booking-lapangan","Booking Lapangan Olahraga","Booking & Reservasi","Pesan lapangan per jam, check-in, hitung biaya, dan rekap pemakaian."],["arisan","Arisan dan Tabungan Kelompok","Keuangan & Pembayaran","Peserta per kelompok arisan, setoran rutin, dan rekap per putaran."],["helpdesk","Helpdesk dan Ticketing","Kantor & Layanan Publik","Terima keluhan, tetapkan prioritas, catat tindak lanjut, dan pantau tiket sampai selesai."],["bengkel","Bengkel dan Servis Kendaraan","Usaha & Perdagangan","Order servis dengan suku cadang dan jasa, status pengerjaan, nota, dan rekap."],["e-commerce","E-commerce","Usaha & Perdagangan","Katalog produk, pesanan beralur, dan nota. Pembayaran online dan SSR/SEO belum ada."],["food-delivery","Food Delivery","Usaha & Perdagangan","Menu, pelanggan, dan pesanan sampai diantar. Pelacakan dan pembayaran online belum ada."],["lelang-online","Lelang Online","Usaha & Perdagangan","Lot lelang, peserta, dan penawaran berurutan. Penawaran real-time belum ada; layar perlu dimuat ulang."],["logistik-pengiriman","Logistik dan Pengiriman","Usaha & Perdagangan","Pengiriman paket dengan status manual, rincian barang, dan biaya. Pelacakan GPS tidak termasuk."],["loyalty-poin","Loyalty, Poin dan Kupon","Usaha & Perdagangan","Member per level, transaksi poin tambah dan tukar, serta rekap per bulan."],["manajemen-franchise","Manajemen Franchise","Usaha & Perdagangan","Gerai per wilayah, royalti, dan penagihan biaya waralaba."],["wms-gudang","Manajemen Gudang (WMS)","Usaha & Perdagangan","Barang dan gudang, mutasi masuk dan keluar beralur persetujuan, serta nilai stok."],["marketplace","Marketplace","Usaha & Perdagangan","Penjual, produk, dan pesanan. Pemisahan multi-vendor, komisi, dan pembayaran belum otomatis."],["print-on-demand","Print on Demand","Usaha & Perdagangan","Produk cetak, pesanan, dan produksi. Editor desain belum ada; berkas desain dirujuk lewat keterangan."],["real-estate","Real Estate dan Listing Properti","Usaha & Perdagangan","Listing properti, agen, dan inkuiri calon pembeli sampai deal. SEO/SSR belum ada."],["affiliate-referral","Affiliate dan Referral","Keuangan & Pembayaran","Program afiliasi, afiliator, dan komisi klik atau penjualan."],["donasi-crowdfunding","Donasi dan Crowdfunding","Keuangan & Pembayaran","Kampanye, donatur, dan donasi masuk. Pembayaran online belum ada; donasi dicatat manual."],["investasi-portofolio","Investasi (Pencatatan Portofolio)","Keuangan & Pembayaran","Mencatat transaksi beli dan jual instrumen untuk memantau portofolio. Tanpa eksekusi order."],["invoice-billing","Invoice dan Billing","Keuangan & Pembayaran","Buat invoice dengan rincian, kirim, tandai lunas, dan cetak."],["keuangan-akuntansi","Keuangan dan Akuntansi","Keuangan & Pembayaran","Bagan akun, jurnal berpasangan debit dan kredit, dan selisih per jurnal. Laporan keuangan formal belum ada."],["koperasi","Koperasi dan Simpan Pinjam","Keuangan & Pembayaran","Anggota, simpanan, pinjaman, dan angsuran. Bunga dan saldo otomatis belum dihitung."],["langganan-digital","Langganan Digital","Keuangan & Pembayaran","Paket, pelanggan, dan tagihan berulang. Penagihan otomatis belum ada; tagihan dibuat manual."],["pajak-online","Pajak Online (Pencatat)","Keuangan & Pembayaran","Jenis pajak, wajib pajak, dan setoran tercatat. Perhitungan, e-filing, dan regulasi pajak tidak dimodelkan."],["zakat-infaq-wakaf","Zakat, Infaq dan Wakaf","Keuangan & Pembayaran","Muzaki per program, penerimaan zakat, infaq, wakaf, dan penyalurannya."],["e-budgeting","e-Budgeting","Keuangan & Pembayaran","Unit, program, anggaran berjenjang, dan realisasi belanja per anggaran."],["e-faktur","e-Faktur dan Pelaporan Pajak (Pencatat)","Keuangan & Pembayaran","Faktur dengan rincian dan status terbit sampai dilaporkan. PPN, pelaporan ke DJP, dan ketentuan faktur pajak tidak dihitung; wajib divalidasi pihak berwenang."],["booking-klinik","Booking Klinik dan Janji Medis","Booking & Reservasi","Janji temu pasien dengan dokter, kehadiran, dan biaya konsultasi. Data contoh fiktif."],["kalender-penjadwalan","Kalender dan Penjadwalan","Booking & Reservasi","Beberapa kalender, agenda berdurasi, dan status terjadwal sampai selesai."],["layanan-rumah-tangga","Layanan Rumah Tangga On-Demand","Booking & Reservasi","Penyedia jasa, pelanggan, dan pesanan per jam. Pencocokan otomatis belum ada; penugasan manual."],["manajemen-event","Manajemen Event","Booking & Reservasi","Acara, peserta, registrasi tiket, dan check-in kehadiran."],["manajemen-gedung","Manajemen Gedung dan Fasilitas","Booking & Reservasi","Ruangan, penyewa, dan jadwal pemakaian fasilitas beserta biayanya."],["rental-kendaraan","Rental Kendaraan","Booking & Reservasi","Armada, penyewa, sewa per hari, dan biaya total."],["reservasi-hotel","Reservasi Hotel","Booking & Reservasi","Kamar, tamu, reservasi per malam, check-in dan check-out."],["reservasi-restoran","Reservasi Restoran","Booking & Reservasi","Meja, tamu, reservasi per orang dengan deposit, dan kehadiran."],["salon-spa","Salon dan Spa Booking","Booking & Reservasi","Reservasi perawatan dengan terapis, durasi, dan biaya, lengkap dengan rekap."],["tiket-acara","Tiket","Booking & Reservasi","Acara, pembeli, pemesanan tiket, pembayaran, dan kehadiran."],["transportasi-publik","Transportasi Publik","Booking & Reservasi","Rute, penumpang, dan tiket per kursi. Pelacakan real-time belum ada."],["tour-travel","Wisata, Tour dan Travel Booking","Booking & Reservasi","Paket wisata, peserta, booking per orang, pembayaran, dan keberangkatan."],["cbt-ujian","CBT dan Ujian Online","Pendidikan & Riset","Ujian, peserta, pencatatan hasil, dan nilai. Soal terenkripsi memakai modul LMS."],["flashcards","Language Learning dan Flashcards","Pendidikan & Riset","Deck kartu kosakata, tingkat hafalan, dan rekap belajar."],["beasiswa","Manajemen Beasiswa","Pendidikan & Riset","Program beasiswa, pendaftar, seleksi, dan keputusan penerima."],["manajemen-sekolah","Manajemen Sekolah","Pendidikan & Riset","Kelas, siswa, nilai, dan absensi harian."],["marketplace-tutor","Marketplace Tutor dan Les Privat","Pendidikan & Riset","Tutor, murid, sesi les berbiaya, dan pembayaran. Pencocokan otomatis belum ada."],["peer-review","Peer Review dan Manajemen Konferensi","Pendidikan & Riset","Konferensi, penulis, naskah, dan skor review sampai keputusan."],["penelitian-pkm","Penelitian dan PkM","Pendidikan & Riset","Skema hibah, peneliti, proposal, dan dana yang diajukan."],["pmb","Penerimaan Mahasiswa Baru (PMB)","Pendidikan & Riset","Program studi, pendaftar, verifikasi berkas, dan jadwal tes seleksi."],["plagiarisme","Pengecekan Plagiarisme","Pendidikan & Riset","Koleksi sendiri, penulis, dan hasil pengecekan kemiripan yang diinput manual. Pembanding web dan mesin pembanding tidak termasuk."],["daycare","Penitipan Anak (Daycare)","Pendidikan & Riset","Anak per kelas, catatan penitipan dan penjemputan, serta biaya. Data contoh fiktif."],["pesantren-tpq","Pesantren dan Manajemen TPQ","Pendidikan & Riset","Santri per kelas, penilaian hafalan atau akademik, dan rekap nilai."],["portal-alumni","Portal Alumni","Pendidikan & Riset","Data alumni per angkatan, kegiatan, donasi, dan mentoring."],["repository-ojs","Repository Institusi dan Jurnal (OJS)","Pendidikan & Riset","Jurnal, naskah, ulasan reviewer, dan penerbitan."],["research-data","Research Data Management","Pendidikan & Riset","Proyek riset, peneliti, dan dataset beralur draf, review, terbit."],["crm","CRM","Kantor & Layanan Publik","Peluang penjualan per segmen dengan prioritas, tahap negosiasi, dan tindak lanjut."],["e-government","E-Government dan SPBE (Layanan)","Kantor & Layanan Publik","Layanan satu instansi: permohonan, prioritas, dan tindak lanjut. Integrasi lintas instansi belum ada."],["manajemen-dokumen","Manajemen Dokumen dan Arsip","Kantor & Layanan Publik","Dokumen per kategori, riwayat versi, pengesahan, dan arsip. Tanda tangan tersertifikasi butuh penyelenggara eksternal."],["kebencanaan","Manajemen Kebencanaan","Kantor & Layanan Publik","Laporan kejadian bencana, prioritas, dan penanganan. Peta belum ada."],["manajemen-legal","Manajemen Legal dan Kasus","Kantor & Layanan Publik","Perkara per jenis, prioritas, tahap penanganan, dan catatan tindakan."],["manajemen-proyek","Manajemen Proyek","Kantor & Layanan Publik","Proyek, tugas berprioritas, status pengerjaan, dan catatan tindak lanjut."],["vendor-procurement","Manajemen Vendor dan Procurement","Kantor & Layanan Publik","Vendor, barang, dan pembelian dengan persetujuan sampai diterima."],["pengaduan","Pengaduan Masyarakat","Kantor & Layanan Publik","Terima pengaduan warga, tindak lanjut petugas, dan rekap per kategori."],["perizinan-online","Perizinan Online","Kantor & Layanan Publik","Jenis izin, permohonan, verifikasi berjenjang, dan penerbitan."],["persuratan","Persuratan dan Naskah Dinas","Kantor & Layanan Publik","Surat per jenis, disposisi, dan pengarsipan naskah dinas."],["e-procurement","e-Procurement dan LPSE (Pencatat)","Kantor & Layanan Publik","Paket pengadaan, penyedia, dan penawaran sampai pemenang. Ketentuan regulasi pengadaan tidak dimodelkan."],["asuransi","Asuransi Online","Kesehatan, Sosial & SDM","Produk, nasabah, polis, dan klaim berjenjang. Data contoh fiktif."],["donor-darah","Donor Darah","Kesehatan, Sosial & SDM","Data donor per golongan darah, kegiatan donasi, dan volume terkumpul."],["hrm-payroll","HRM dan Payroll","Kesehatan, Sosial & SDM","Pegawai per unit, penggajian, dan presensi. Aturan PPh21 dan BPJS belum dihitung."],["kepegawaian-asn","Kepegawaian ASN dan e-Kinerja","Kesehatan, Sosial & SDM","Pegawai per unit dan penilaian kinerja bulanan atau tahunan."],["kependudukan","Kependudukan","Kesehatan, Sosial & SDM","Penduduk per wilayah dan peristiwa kependudukan. Data pribadi sensitif: kebijakan enkripsi dan akses perlu diputuskan sebelum data nyata. Data contoh fiktif."],["klinik-hewan","Klinik Hewan","Kesehatan, Sosial & SDM","Hewan per spesies, kunjungan periksa atau vaksin, dan biaya."],["konseling-online","Konseling Online","Kesehatan, Sosial & SDM","Jadwal sesi konselor dan klien. Data kesehatan jiwa sensitif: kebijakan privasi perlu diputuskan sebelum data nyata. Data contoh fiktif."],["lims","LIMS (Laboratorium Penelitian)","Kesehatan, Sosial & SDM","Proyek, sampel, dan pengujian dari diterima sampai selesai."],["laboratorium","Laboratorium dan Radiologi","Kesehatan, Sosial & SDM","Layanan pemeriksaan, pasien, dan order dari diterima sampai selesai. Citra DICOM tidak termasuk; data contoh fiktif."],["apotek","Manajemen Apotek","Kesehatan, Sosial & SDM","Daftar obat dan stok, penjualan, dan nota. Stok tidak berkurang otomatis."],["bansos","Manajemen Bansos","Kesehatan, Sosial & SDM","Program bantuan, penerima, dan penyaluran terjadwal."],["komunitas","Manajemen Komunitas","Kesehatan, Sosial & SDM","Anggota per kelompok, kegiatan komunitas, dan biaya kegiatan."],["masjid","Manajemen Masjid dan Rumah Ibadah","Kesehatan, Sosial & SDM","Jamaah per bidang, penerimaan infaq, zakat, wakaf, dan penyalurannya."],["organisasi-keanggotaan","Manajemen Organisasi dan Keanggotaan","Kesehatan, Sosial & SDM","Anggota per bidang, iuran, dan rekap keanggotaan."],["panti-yayasan","Manajemen Panti dan Yayasan","Kesehatan, Sosial & SDM","Penghuni per program, bantuan dan donasi masuk, serta rekap per bulan."],["relawan","Manajemen Relawan","Kesehatan, Sosial & SDM","Data relawan per divisi, penugasan kegiatan, dan jam kontribusi."],["uji-klinis","Manajemen Uji Klinis (Pencatat)","Kesehatan, Sosial & SDM","Studi, subjek, dan kunjungan protokol. Kepatuhan regulasi uji klinis tidak dimodelkan; data contoh fiktif."],["portal-desa","Portal Desa dan Smart Village","Kesehatan, Sosial & SDM","Layanan administrasi desa: permohonan warga, prioritas, dan tindak lanjut."],["rekam-medis","Rekam Medis Elektronik (Pencatat)","Kesehatan, Sosial & SDM","Pasien per poli, kunjungan, dan tindakan berbiaya. Privasi dan regulasi data kesehatan belum diterapkan: tanpa login atau enkripsi, jangan isi data nyata. Data contoh fiktif."],["fleet-management","Fleet Management","Aset, Lapangan & Lingkungan","Kendaraan per jenis, perjalanan, servis, dan biaya. Pelacakan GPS belum ada."],["kehutanan","Kehutanan dan Lingkungan","Aset, Lapangan & Lingkungan","Petak hutan, patroli, dan temuan lapangan. Peta/GIS belum ada; lokasi berupa teks."],["kontraktor-rab","Kontraktor dan Manajemen Konstruksi (RAB)","Aset, Lapangan & Lingkungan","Material, klien, dan rencana anggaran biaya per proyek dengan total otomatis."],["manajemen-aset","Manajemen Aset","Aset, Lapangan & Lingkungan","Daftar aset per kategori dan lokasi, kondisi, serta jadwal dan biaya pemeliharaan."],["manajemen-energi","Manajemen Energi","Aset, Lapangan & Lingkungan","Meter listrik, air, dan gas dengan pembacaan manual serta biaya. Sensor otomatis tidak termasuk."],["mes-industri","Manajemen Industri (MES)","Aset, Lapangan & Lingkungan","Lini dan mesin, catatan produksi dan perawatan, serta biaya. Integrasi mesin tidak termasuk."],["kos-sewa","Manajemen Kos dan Sewa Properti","Aset, Lapangan & Lingkungan","Kamar per blok, penyewa, dan tagihan sewa bulanan atau tahunan."],["perikanan","Manajemen Perikanan","Aset, Lapangan & Lingkungan","Kolam per komoditas, pakan, perawatan, dan panen beserta biayanya."],["sampah-lingkungan","Manajemen Sampah dan Lingkungan","Aset, Lapangan & Lingkungan","Titik pengumpulan sampah per jenis, jadwal pengangkutan, dan biaya operasional."],["peternakan-pertanian","Peternakan dan Pertanian","Aset, Lapangan & Lingkungan","Kandang atau lahan per komoditas, kegiatan harian, dan biaya produksi."],["tambang-energi","Tambang dan Energi","Aset, Lapangan & Lingkungan","Blok tambang per komoditas, produksi dan pengangkutan, serta biaya operasional."],["kolaborasi-tim","Alat Kolaborasi Tim","Konten & Komunikasi","Ruang tim, diskusi, dan pesan berurutan. Chat real-time belum ada; layar perlu dimuat ulang."],["blog-publishing","Blog dan Publishing","Konten & Komunikasi","Artikel per kategori dengan alur draf, review, terbit, dan komentar pembaca. SSR/SEO belum ada."],["cms","CMS","Konten & Komunikasi","Artikel per seksi, revisi, dan halaman statis dengan alur draf sampai terbit."],["email-marketing","Email Marketing dan Newsletter","Konten & Komunikasi","Daftar kontak, kampanye, dan penerima. Pengiriman email butuh layanan eksternal; di sini hanya perencanaan."],["forum-diskusi","Forum Diskusi","Konten & Komunikasi","Topik, utas diskusi, balasan, dan moderasi sebelum tayang."],["job-portal","Job Portal dan Rekrutmen (ATS)","Konten & Komunikasi","Lowongan, pelamar, dan tahap seleksi sampai diterima."],["review-rating","Review dan Rating","Konten & Komunikasi","Kumpulkan ulasan dan rating produk, moderasi sebelum ditampilkan, dan rekap per produk."],["social-scheduler","Social Media Scheduler (Perencana)","Konten & Komunikasi","Akun media sosial dan jadwal posting. Penayangan otomatis lewat API platform belum ada; hanya perencanaan."],["website-builder","Website Builder (Konten Halaman)","Konten & Komunikasi","Situs, halaman, dan blok konten dalam bentuk daftar. Editor seret-dan-lepas belum ada."],["wiki-knowledge-base","Wiki dan Knowledge Base","Konten & Komunikasi","Halaman pengetahuan per ruang dengan riwayat revisi dan status terbit."],["hobi-koleksi","Manajemen Hobi dan Koleksi","Acara & Survei","Katalog koleksi pribadi: jenis, kondisi, dan riwayat perolehan atau perawatan."],["pemilu","Manajemen Pemilu","Acara & Survei","Daerah pemilihan, calon, dan rekap suara per tingkat. Aturan regulasi pemilu belum dimodelkan."],["polling-evoting","Polling dan E-Voting Organisasi","Acara & Survei","Polling, pilihan, dan suara tercatat per kode anonim. Anonimitas dan integritas kriptografis belum ada; hanya untuk pemungutan suara tidak kritis."],["survey-form-builder","Survey dan Form Builder","Acara & Survei","Daftar survei, respons masuk, validasi, dan rekap skor per survei. Pembuat pertanyaan dinamis belum ada di kit."],["wedding-planner","Wedding dan Event Planner","Acara & Survei","Rencanakan acara, pilih vendor, dan hitung total biaya rencana."],["bi-dashboard","BI dan Dashboard Visualisasi Data","Harian & Produktivitas","Sumber data dan metrik yang dicatat, divisualkan oleh dashboard kit. Impor lewat CSV; koneksi data eksternal belum ada."],["fitness-tracker","Fitness Tracker","Harian & Produktivitas","Catat sesi latihan, durasi, dan rencana mingguan dari satu aplikasi."],["konverter-file","Konverter File (Pencatat)","Harian & Produktivitas","Versi sederhana: mencatat antrean dan riwayat konversi file per format. Konversi sungguhan butuh pustaka sisi klien di luar kit."],["note-taking","Note-taking dan Mind Map (Catatan)","Harian & Produktivitas","Versi catatan: buku catatan, isi, dan status draf atau final. Kanvas whiteboard dan mind map belum ada."],["resep-meal-planner","Resep dan Meal Planner","Harian & Produktivitas","Simpan resep, hitung biaya bahan, dan jadwalkan menu masak."],["todo-pribadi","To-Do Pribadi","Harian & Produktivitas","Catat proyek dan tugas pribadi, ubah status dari Baru sampai Selesai, dan lihat ringkasan di dashboard."],["travel-planner","Travel Planner","Harian & Produktivitas","Susun rencana perjalanan, destinasi, dan pengeluaran selama perjalanan."],["api-portal","API Gateway dan Developer Portal (Dokumentasi)","Teknologi & Data","Portal dokumentasi API: kelompok API, endpoint, dan contoh. Gateway dan kunci API tidak termasuk."],["chatbot-builder","Chatbot dan Customer Service Builder","Teknologi & Data","Skenario percakapan berbasis alur dengan langkah dan jawaban. Model bahasa dan penayangan bot butuh layanan eksternal."],["cloud-storage","Cloud Storage dan Drive (Katalog)","Teknologi & Data","Katalog metadata berkas per folder dan pengaturan akses. Penyimpanan objek dan tautan berbagi belum ada; upload di luar lingkup kit."],["devops-dashboard","DevOps Dashboard (Pencatat)","Teknologi & Data","Layanan dan riwayat deploy yang dicatat manual. Integrasi API CI/CD eksternal belum ada."],["iot-dashboard","IoT Dashboard dan Smart Home (Pencatat)","Teknologi & Data","Perangkat dan pembacaan yang dicatat manual. Koneksi MQTT/WebSocket belum ada."],["monitoring-analytics","Monitoring dan Analytics (Pencatat)","Teknologi & Data","Sumber pantau dan peringatan yang dicatat manual. Penampungan log dan metrik otomatis belum ada."],["smart-city","Smart City Dashboard","Teknologi & Data","Titik pantau per sektor dan laporan kondisi. Prototipe dashboard; integrasi sensor tidak termasuk."],["status-page","Status Page dan Incident Management","Teknologi & Data","Status layanan dan insiden berdampak. Pemantauan dan pembaruan terjadwal otomatis belum ada."]];
+var GROUPS = ["Semua"].concat(APPS.reduce(function(a,x){ if(a.indexOf(x[2])<0) a.push(x[2]); return a; }, []));
+var grp = "Semua", q = "", PAGE = 24, shown = PAGE;
+var elChips = document.getElementById("chips"), elList = document.getElementById("list");
+var elMore = document.getElementById("more");
+var elCount = document.getElementById("count"), elEmpty = document.getElementById("empty");
+
+GROUPS.forEach(function(g){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = g;
+  b.setAttribute("aria-pressed", g === grp ? "true" : "false");
+  b.addEventListener("click", function(){
+    grp = g; shown = PAGE;
+    elChips.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+    renderList();
+  });
+  elChips.append(b);
+});
+function renderList(){
+  var items = APPS.filter(function(a){
+    var okG = grp === "Semua" || a[2] === grp;
+    var hay = (a[0]+" "+a[1]+" "+a[2]+" "+a[3]).toLowerCase();
+    return okG && (!q || hay.indexOf(q) >= 0);
+  });
+  var limited = grp === "Semua" && !q;
+  var vis = limited ? items.slice(0, shown) : items;
+  elList.innerHTML = "";
+  vis.forEach(function(a){
+    var link = document.createElement("a");
+    link.className = "row"; link.href = DEMO_BASE + a[0]; link.target = "_blank"; link.rel = "noopener";
+    var h = document.createElement("h3"); h.textContent = a[1];
+    var p = document.createElement("p"); p.textContent = a[3];
+    var u = document.createElement("span"); u.className = "u"; u.textContent = "app.donat.id/" + a[0];
+    var go = document.createElement("span"); go.className = "go"; go.textContent = "Buka demo ↗";
+    link.append(h, p, u, go); elList.append(link);
+  });
+  elCount.textContent = "Menampilkan " + vis.length + " dari " + APPS.length + " aplikasi";
+  elMore.hidden = !(limited && vis.length < items.length);
+  elEmpty.hidden = items.length > 0;
+}
+elMore.addEventListener("click", function(){ shown += PAGE; renderList(); });
+document.getElementById("cari").addEventListener("input", function(e){ q = e.target.value.trim().toLowerCase(); shown = PAGE; renderList(); });
+renderList();
+
+/* ---------- Harga (ubah angka dan isi di sini) ---------- */
+var RUPIAH = function(n){ return "Rp" + n.toLocaleString("id-ID"); };
+var PLANS = [
+  {nama:"Pilih 10", harga:599000, ket:"10 aplikasi pilihan Anda", tombol:"Pesan Pilih 10",
+   isi:[["10 aplikasi dari katalog",1],["Untuk 1 organisasi atau usaha",1],["Cetak, laporan, dan ekspor CSV",1],["117 aplikasi lainnya",0],["Dipasang untuk klien",0]]},
+  {nama:"Semua Aplikasi", harga:990000, ket:"Hanya Rp7.800 per aplikasi", tag:"Paling banyak dipilih", pick:true, tombol:"Pesan Semua Aplikasi",
+   isi:[["Seluruh 127 aplikasi",1],["Untuk 1 organisasi atau usaha",1],["Cetak, laporan, dan ekspor CSV",1],["Aplikasi baru yang dirilis berikutnya",1],["Dipasang untuk klien",0]]},
+  {nama:"Lisensi Agensi", harga:3900000, ket:"Untuk pengembang web dan agensi", tombol:"Pesan Lisensi Agensi",
+   isi:[["Seluruh 127 aplikasi",1],["Dipasang untuk klien tanpa batas",1],["Boleh diberi nama dan merek sendiri",1],["Aplikasi baru yang dirilis berikutnya",1],["Dijual ulang sebagai template",0]]}
+];
+var SULTAN = {nama:"Beli Putus", harga:150000000, teks:"Seluruh 127 aplikasi menjadi milik Anda. Kami berhenti menjual template ini kepada orang lain, dan Anda boleh menjualnya ulang.", tombol:"Tanya Beli Putus"};
+(function(){
+  var box = document.getElementById("plans");
+  PLANS.forEach(function(p){
+    var d = document.createElement("div"); d.className = "plan" + (p.pick ? " pick" : "");
+    var html = (p.tag ? '<span class="tag"></span>' : "") + "<h3></h3><div class=\"price\"></div><ul></ul><a class=\"btn btn-ghost\" data-kontak></a>";
+    d.innerHTML = html;
+    if(p.tag) d.querySelector(".tag").textContent = p.tag;
+    d.querySelector("h3").textContent = p.nama;
+    var pr = d.querySelector(".price"); pr.textContent = RUPIAH(p.harga);
+    var sm = document.createElement("small"); sm.textContent = p.ket; pr.append(sm);
+    p.isi.forEach(function(x){ var li = document.createElement("li"); if(!x[1]) li.className = "x"; li.textContent = x[0]; d.querySelector("ul").append(li); });
+    d.querySelector(".btn").textContent = p.tombol;
+    box.append(d);
+  });
+  var s = document.getElementById("sultan");
+  s.innerHTML = "<div><h3></h3><p></p></div><div><div class=\"price\"></div><a class=\"btn btn-ghost btn-sm\" data-kontak></a></div>";
+  s.querySelector("h3").textContent = SULTAN.nama; s.querySelector("p").textContent = SULTAN.teks;
+  s.querySelector(".price").textContent = RUPIAH(SULTAN.harga); s.querySelector(".btn").textContent = SULTAN.tombol;
+  document.querySelectorAll("[data-kontak]").forEach(function(a){ a.href = KONTAK_URL; a.target = "_blank"; a.rel = "noopener"; });
+})();
+document.documentElement.lang = "id";
+/* Favicon: pastikan terpasang, dan terang di tab mode gelap */
+(function(){
+  var P = "M12 10C7 5 4 14 12 17 20 14 17 5 12 10M12 22A8 8 0 0112 2 8 8 0 0112 22Z";
+  function url(c){ return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20"><path fill="' + c + '" d="' + P + '"/></svg>'); }
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function set(){
+    var l = document.getElementById("fav");
+    if(!l){ l = document.createElement("link"); l.id = "fav"; l.rel = "icon"; l.type = "image/svg+xml"; document.head.appendChild(l); }
+    l.href = url(mq && mq.matches ? "#86AAFF" : "#164391");
+  }
+  set();
+  if(mq && mq.addEventListener) mq.addEventListener("change", set);
+})();
+
+/* ---------- Menu atas: sticky dan burger ---------- */
+(function(){
+  var hd = document.getElementById("top"), nav = document.getElementById("nav"), bg = document.getElementById("burger");
+  function setOpen(o){ nav.classList.toggle("open", o); bg.setAttribute("aria-expanded", o ? "true" : "false"); bg.setAttribute("aria-label", o ? "Tutup menu" : "Buka menu"); }
+  bg.addEventListener("click", function(){ setOpen(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function(e){ if(e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && nav.classList.contains("open")){ setOpen(false); bg.focus(); } });
+  document.addEventListener("click", function(e){ if(nav.classList.contains("open") && !hd.contains(e.target)) setOpen(false); });
+  window.addEventListener("resize", function(){ if(window.innerWidth > 720) setOpen(false); });
+  function onScroll(){ hd.classList.toggle("stuck", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 })();
 </script>
-</body>
-</html>
+
+</body></html>
