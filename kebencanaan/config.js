@@ -1,0 +1,192 @@
+/* Konfigurasi Manajemen Kebencanaan (data saja; tanpa kode). Dibaca modul bersama kit (https://kit.donat.id/):
+   appInfo = identitas, prefix localStorage, kop cetak, profil. appModul = halaman daftar (crud.js). appHitung = kolom hitung (hitung.js).
+   appCetak = dokumen cetak. appLaporan = laporan. appBeranda = landing, dashboard, notifikasi. menuData = menu dan rute. Skema: kebencanaan.data.js. */
+var appInfo = {
+  "nama": "Manajemen Kebencanaan",
+  "organisasi": "BPBD Contoh",
+  "deskripsi": "Laporan kejadian bencana, prioritas, dan penanganan. Peta belum ada.",
+  "prefix": "kebencanaan",
+  "kop": {
+    "logo": "",
+    "kota": "Bandung",
+    "alamat": [
+      "Jl. Contoh No. 17, Bandung",
+      "Telp 022-0000-1106 | kebencanaan@example.com"
+    ]
+  },
+  "profil": {
+    "nama": "Nama Petugas",
+    "jabatan": "Petugas",
+    "peran": "Administrator",
+    "unit": "BPBD Contoh",
+    "email": "kebencanaan@example.com",
+    "telepon": "0812-0000-1106",
+    "bio": "Ganti isi profil ini di config.js (appInfo.profil)."
+  }
+};
+
+var appModul = {
+  "m_jenis": {"tb":"jenis","judul":"Jenis","sub":"Data master jenis","cols":["kode","nama","status","#n_kejadian_jenis"]},
+  "m_kejadian": {"tb":"kejadian","judul":"Kejadian","sub":"Catatan kejadian","cols":["nomor","tgl","nama","pengaju","jenis_id","status"],"alur":["Dilaporkan","Penanganan","Selesai"],"anak":[{"tb":"tindak_kejadian","cols":["tgl","nama","petugas"]}]}
+};
+
+var appHitung = {
+  "n_kejadian_jenis": {"tb":"jenis","t":"Kejadian","fmt":"angka","n":"kejadian"}
+};
+
+var appCetak = {
+  "bukti": {"judul":"Bukti Kejadian","tb":"kejadian","meta":["nama","pengaju","jenis_id"],"catatan":["Dokumen ini dicetak dari aplikasi Manajemen Kebencanaan."],"nomor":"nomor","tanggal":"tgl","anak":{"tb":"tindak_kejadian","cols":["tgl","nama","petugas"]},"ttd":[["Petugas","",""],["Penerima","",""]]}
+};
+
+var appLaporan = {
+  "bulanan": {"judul":"Kejadian per Bulan","sub":"Jumlah per bulan; chip memilih status","tb":"kejadian","per":"tgl","pJudul":"Bulan","kolom":[["Jumlah"]],"chip":"status"},
+  "rekap": {"judul":"Rekap Kejadian per Jenis","sub":"Jumlah per jenis","tb":"kejadian","per":"jenis_id","pJudul":"Jenis","kolom":[["Jumlah"]],"chip":"status"}
+};
+
+var appBeranda = {
+  "istilah": "Kejadian",
+  "tunggu": "Dilaporkan",
+  "tungguTeks": "belum ditangani",
+  "slides": [
+    {
+      "kelas": "v0",
+      "art": "bel",
+      "judul": "Manajemen Kebencanaan",
+      "teks": "Laporan kejadian bencana, prioritas, dan penanganan. Peta belum ada.",
+      "tombol": [
+        [
+          "Buka Dashboard",
+          "dashboard"
+        ],
+        [
+          "Kejadian",
+          "m_kejadian-m_kejadian"
+        ]
+      ]
+    },
+    {
+      "kelas": "v1",
+      "art": "struk",
+      "pill": "Kejadian",
+      "judul": "Dari dilaporkan sampai selesai",
+      "teks": "Catat kejadian sekali, pantau di dashboard. Saat ini {tunggu} kejadian berstatus dilaporkan.",
+      "tombol": [
+        [
+          "Kejadian",
+          "m_kejadian-m_kejadian"
+        ],
+        [
+          "Laporan",
+          "lap-bulanan"
+        ]
+      ]
+    },
+    {
+      "kelas": "v2",
+      "art": "laporan",
+      "pill": "Laporan",
+      "judul": "Laporan siap cetak",
+      "teks": "{jenis} data jenis dan {kejadian} kejadian tercatat. Rekap dibaca dari data yang sama.",
+      "tombol": [
+        [
+          "Rekap",
+          "lap-rekap"
+        ],
+        [
+          "Jenis",
+          "m_jenis-m_jenis"
+        ]
+      ]
+    }
+  ],
+  "kpi": [
+    {
+      "nama": "Jumlah Jenis",
+      "icon": "database",
+      "tb": "jenis"
+    },
+    {
+      "nama": "Jumlah Kejadian",
+      "icon": "struk",
+      "tb": "kejadian"
+    }
+  ],
+  "kpi2": [
+    {
+      "nama": "Kejadian Dilaporkan",
+      "icon": "bel",
+      "tunggu": 1
+    },
+    {
+      "nama": "Kejadian Penanganan",
+      "icon": "process",
+      "tb": "kejadian",
+      "saring": {
+        "status": "Penanganan"
+      }
+    },
+    {
+      "nama": "Kejadian Selesai",
+      "icon": "check",
+      "tb": "kejadian",
+      "saring": {
+        "status": "Selesai"
+      }
+    }
+  ],
+  "bar": {
+    "judul": "Kejadian per Jenis",
+    "tb": "jenis",
+    "per": "nama",
+    "jumlah": "#n_kejadian_jenis",
+    "bagi": 1,
+    "satuan": "catatan"
+  },
+  "terbaru": {
+    "tb": "kejadian",
+    "tgl": "tgl",
+    "kolom": [
+      "nomor",
+      "tgl",
+      "nama"
+    ]
+  },
+  "alur": {
+    "judul": "Satu alur dari data ke laporan",
+    "teks": "Setiap catatan dibuat sekali, lalu dipakai oleh cetak, laporan, dan dashboard.",
+    "langkah": [
+      [
+        "Jenis",
+        "Data acuan aplikasi."
+      ],
+      [
+        "Kejadian",
+        "Catatan utama; alur status di daftar."
+      ],
+      [
+        "Cetak",
+        "Cetak bukti dari detail catatan."
+      ],
+      [
+        "Laporan",
+        "Rekap per bulan dan per kelompok."
+      ]
+    ]
+  }
+};
+
+var menuData = {
+  "rute": {"beranda":"beranda/beranda/1","dashboard":"beranda/dashboard/1","profil":"beranda/profil/1","m_jenis-m_jenis":"m_jenis/m_jenis/1","m_kejadian-m_kejadian":"m_kejadian/m_kejadian/1","lap-bulanan":"lap/bulanan/semua","lap-rekap":"lap/rekap/semua"},
+  "nav": [
+    {"id":1,"parent_id":0,"deskripsi":"","ikon":"house","slot":1,"nama":"Beranda","singkat":"Beranda","url":"beranda"},
+    {"id":2,"parent_id":0,"deskripsi":"Ringkasan data","ikon":"menu","slot":3,"nama":"Dashboard","singkat":"Dashboard","url":"dashboard"},
+    {"id":3,"parent_id":0,"deskripsi":"","ikon":"database","slot":2,"nama":"Data Master","singkat":"Master","url":""},
+    {"id":4,"parent_id":3,"deskripsi":"Data master jenis","ikon":"","nama":"Jenis","singkat":"Jenis","url":"m_jenis-m_jenis"},
+    {"id":5,"parent_id":0,"deskripsi":"","ikon":"bel","slot":4,"nama":"Kejadian","singkat":"Kejadian","url":""},
+    {"id":6,"parent_id":5,"deskripsi":"Catatan kejadian","ikon":"","nama":"Kejadian","singkat":"Kejadian","url":"m_kejadian-m_kejadian"},
+    {"id":7,"parent_id":0,"deskripsi":"","ikon":"chart","slot":4,"nama":"Laporan","singkat":"Laporan","url":""},
+    {"id":8,"parent_id":7,"deskripsi":"Jumlah per bulan; chip memilih status","ikon":"","nama":"Kejadian per Bulan","singkat":"Bulan","url":"lap-bulanan"},
+    {"id":9,"parent_id":7,"deskripsi":"Jumlah per jenis","ikon":"","nama":"Rekap Kejadian per Jenis","singkat":"Kejadian per J","url":"lap-rekap"},
+    {"id":10,"parent_id":0,"deskripsi":"Akun dan hak akses","ikon":"person","slot":5,"nama":"Profil","singkat":"Profil","url":"profil"}
+  ]
+};
