@@ -512,8 +512,10 @@ footer .bar{align-items:center}
 var KONTAK_URL = "/cert/#daftar";   // halaman pendaftaran lisensi (repo donatjs-api melayani /api/*)
 var DEMO_BASE = "https://app.donat.id/";
 
+// Tombol paket membawa ?opt1 / ?opt2 / ?opt3 agar paket langsung terpilih di halaman pendaftaran.
+function kontakHref(a){ return a.dataset.opt ? KONTAK_URL.replace("#daftar", "?" + a.dataset.opt + "#daftar") : KONTAK_URL; }
 document.querySelectorAll("[data-kontak]").forEach(function(a){
-  a.href = KONTAK_URL;
+  a.href = kontakHref(a);
 });
 
 /* ---------- Simulasi alur tiket ---------- */
@@ -618,7 +620,7 @@ var PLANS = [
 var SULTAN = {nama:"Beli Putus", harga:150000000, teks:"Seluruh 127 aplikasi menjadi milik Anda. Kami berhenti menjual template ini kepada orang lain, dan Anda boleh menjualnya ulang.", tombol:"Tanya Beli Putus"};
 (function(){
   var box = document.getElementById("plans");
-  PLANS.forEach(function(p){
+  PLANS.forEach(function(p, i){
     var d = document.createElement("div"); d.className = "plan" + (p.pick ? " pick" : "");
     var html = (p.tag ? '<span class="tag"></span>' : "") + "<h3></h3><div class=\"price\"></div><ul></ul><a class=\"btn btn-ghost\" data-kontak></a>";
     d.innerHTML = html;
@@ -627,14 +629,14 @@ var SULTAN = {nama:"Beli Putus", harga:150000000, teks:"Seluruh 127 aplikasi men
     var pr = d.querySelector(".price"); pr.textContent = RUPIAH(p.harga);
     var sm = document.createElement("small"); sm.textContent = p.ket; pr.append(sm);
     p.isi.forEach(function(x){ var li = document.createElement("li"); if(!x[1]) li.className = "x"; li.textContent = x[0]; d.querySelector("ul").append(li); });
-    d.querySelector(".btn").textContent = p.tombol;
+    d.querySelector(".btn").textContent = p.tombol; d.querySelector(".btn").dataset.opt = "opt" + (i + 1);
     box.append(d);
   });
   var s = document.getElementById("sultan");
   s.innerHTML = "<div><h3></h3><p></p></div><div><div class=\"price\"></div><a class=\"btn btn-ghost btn-sm\" data-kontak></a></div>";
   s.querySelector("h3").textContent = SULTAN.nama; s.querySelector("p").textContent = SULTAN.teks;
   s.querySelector(".price").textContent = RUPIAH(SULTAN.harga); s.querySelector(".btn").textContent = SULTAN.tombol;
-  document.querySelectorAll("[data-kontak]").forEach(function(a){ a.href = KONTAK_URL; });
+  document.querySelectorAll("[data-kontak]").forEach(function(a){ a.href = kontakHref(a); });
 })();
 document.documentElement.lang = "id";
 /* Favicon: pastikan terpasang, dan terang di tab mode gelap */
