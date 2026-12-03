@@ -3,12 +3,14 @@
    appModul = halaman daftar (crud.js): tb, judul, sub, cols ("#nama" = appHitung), alur (tombol Lanjut), anak (tab rincian).
    appHitung = kolom hitung (hitung.js): kali | kurang | jumlah | n.
    appCetak = dokumen cetak (cetak/cetak.js). appLaporan = laporan (laporan.js). appBeranda = landing dan dashboard (beranda.js, notif.js).
+   appKatalog = katalog produk + keranjang + bayar Tunai/QRIS (katalog.js). appInfo.qris = berkas gambar QRIS statis toko (menyusul).
    menuData = menu dan rute (menu.js). Skema tabel ada di kasir.data.js. */
 var appInfo = {
   "nama": "Kasir Toko",
   "organisasi": "Toko Contoh",
   "deskripsi": "Aplikasi kasir sederhana: produk, penjualan beralur status, struk, laporan, dan dashboard dari satu dataset.",
   "prefix": "kasir",
+  "qris": "",
   "kop": {
     "logo": "",
     "kota": "Bandung",
@@ -74,8 +76,14 @@ var appBeranda = {
   "alur": {"judul":"Satu alur dari produk ke laporan","teks":"Setiap penjualan dicatat sekali, lalu dipakai oleh struk, laporan, dan dashboard.","langkah":[["Kategori dan Produk","Daftar barang dagangan, harga, dan stok."],["Penjualan","Draft, dibayar, selesai; item ada di tab."],["Struk","Cetak struk atau nota dari penjualan."],["Laporan","Rekap per bulan dan per kategori."]]}
 };
 
+var appKatalog = {
+  "judul": "Katalog", "sub": "Klik produk untuk menambah ke keranjang",
+  "tb": "produk", "harga": "harga", "stok": "stok", "chip": "kategori_id", "ikon": {"Makanan":"donat","*":"cart"},
+  "keranjang": {"induk":"penjualan","item":"penjualan_item","metode":["Tunai","QRIS"],"status":"Selesai","awalan":"JL-","nama":"Pelanggan umum","cetak":"struk"}
+};
+
 var menuData = {
-  "rute": { "beranda": "beranda/beranda/1", "dashboard": "beranda/dashboard/1", "profil": "beranda/profil/1", "m_kategori-m_kategori": "m_kategori/m_kategori/1", "m_produk-m_produk": "m_produk/m_produk/1", "m_penjualan-m_penjualan": "m_penjualan/m_penjualan/1", "lap-rekap": "lap/rekap/1", "lap-bulanan": "lap/bulanan/semua" },
+  "rute": { "beranda": "beranda/beranda/1", "dashboard": "beranda/dashboard/1", "profil": "beranda/profil/1", "m_kategori-m_kategori": "m_kategori/m_kategori/1", "m_produk-m_produk": "m_produk/m_produk/1", "katalog-katalog": "katalog/katalog/1", "m_penjualan-m_penjualan": "m_penjualan/m_penjualan/1", "lap-rekap": "lap/rekap/1", "lap-bulanan": "lap/bulanan/semua" },
   "nav": [
     {"id":1,"parent_id":0,"slot":1,"nama":"Beranda","singkat":"Beranda","deskripsi":"","url":"beranda","ikon":"house"},
     {"id":2,"parent_id":0,"slot":3,"nama":"Dashboard","singkat":"Dashboard","deskripsi":"Ringkasan data","url":"dashboard","ikon":"menu"},
@@ -83,6 +91,7 @@ var menuData = {
     {"id":4,"parent_id":3,"nama":"Kategori","singkat":"Kategori","deskripsi":"Kelompok produk","url":"m_kategori-m_kategori","ikon":""},
     {"id":5,"parent_id":3,"nama":"Produk","singkat":"Produk","deskripsi":"Produk, harga, dan stok","url":"m_produk-m_produk","ikon":""},
     {"id":6,"parent_id":0,"slot":4,"nama":"Kasir","singkat":"Kasir","deskripsi":"","url":"","ikon":"cart"},
+    {"id":12,"parent_id":6,"nama":"Katalog","singkat":"Katalog","deskripsi":"Pilih produk, keranjang, dan bayar","url":"katalog-katalog","ikon":""},
     {"id":7,"parent_id":6,"nama":"Penjualan","singkat":"Penjualan","deskripsi":"Transaksi, pembayaran, dan struk","url":"m_penjualan-m_penjualan","ikon":""},
     {"id":8,"parent_id":0,"slot":4,"nama":"Laporan","singkat":"Laporan","deskripsi":"","url":"","ikon":"chart"},
     {"id":9,"parent_id":8,"nama":"Rekap Produk","singkat":"Rekap Produk","deskripsi":"Jumlah dan nilai stok per kategori","url":"lap-rekap","ikon":""},
