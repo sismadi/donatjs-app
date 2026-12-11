@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratinjau Template Aplikasi DonatJS</title>
+<style>
+:root{--bg:#f6f7f9;--pn:#fff;--tx:#1b2330;--mu:#677084;--ln:#d9dde5;--ac:#164391;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12161d;--pn:#1b212b;--tx:#e8ecf3;--mu:#98a2b5;--ln:#2d3646;--ac:#86aaff}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+/* drawer pengaturan (pola sama dengan pratinjau landing) */
+#ctl{position:fixed;z-index:20;top:0;bottom:0;right:0;width:min(360px,92vw);background:var(--pn);border-left:1px solid var(--ln);transform:translateX(102%);transition:transform .2s,visibility .2s;display:flex;flex-direction:column;box-shadow:0 0 24px rgba(0,0,0,.18);visibility:hidden}
+#ctl.buka{visibility:visible}
+#ctl.buka{transform:none}
+#ctl header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--ln)}
+#ctl h3{margin:0;font-size:16px}
+#ctl .isi{padding:14px;overflow:auto;flex:1}
+#tutup{width:auto;padding:2px 10px;font-size:18px;line-height:1.2}
+#tabir{position:fixed;z-index:19;inset:0;background:rgba(0,0,0,.3);display:none}
+#tabir.buka{display:block}
+.sub{color:var(--mu);font-size:12px;margin:0 0 12px}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 3px}
+select,input,button{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--tx)}
+button{cursor:pointer;background:var(--pn)}
+button:hover{border-color:var(--ac)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.btns{margin-top:12px;display:grid;gap:6px}
+#info{font-size:12px;color:var(--mu);margin-top:10px}
+main{display:flex;flex-direction:column;min-width:0;height:100vh}
+#bar{padding:8px 12px;border-bottom:1px solid var(--ln);background:var(--pn);display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mu);flex-wrap:wrap}
+#bar button{width:auto;padding:4px 10px}
+#stage{flex:1;display:flex;justify-content:center;background:var(--bg);overflow:auto}
+iframe{border:0;background:#fff;height:100%;width:100%;max-width:100%;transition:width .2s}
+</style>
+</head>
+<body>
+<aside id="ctl" aria-label="Pengaturan pratinjau" aria-hidden="true">
+  <header><h3>Pratinjau template aplikasi</h3><button id="tutup" type="button" aria-label="Tutup">×</button></header>
+  <div class="isi">
+    <p class="sub">Satu halaman untuk semua aplikasi. Pilih aplikasi, sesuaikan nama, lihat hasilnya langsung, lalu unduh tiga berkasnya.</p>
+
+    <label for="cari">Aplikasi (<span id="jml">0</span>)</label>
+    <input id="cari" placeholder="Cari aplikasi, misalnya kasir atau klinik">
+    <select id="app" size="1" style="margin-top:6px"></select>
+
+    <label for="nama">Nama aplikasi</label>
+    <input id="nama" placeholder="Bawaan dari config.js">
+    <label for="org">Nama organisasi atau usaha</label>
+    <input id="org" placeholder="Bawaan dari config.js">
+    <label for="kota">Kota (kop cetak)</label>
+    <input id="kota" placeholder="Bawaan dari config.js">
+
+    <div class="btns">
+      <button id="dlcfg" type="button">Unduh config.js</button>
+      <button id="dldat" type="button">Unduh data.js</button>
+      <button id="dlidx" type="button">Unduh index.html</button>
+      <button id="dlsemua" type="button">Unduh ketiganya</button>
+    </div>
+    <div id="info"></div>
+  </div>
+</aside>
+<div id="tabir"></div>
+
+<main>
+  <div id="bar">
+    <span>Lebar:</span>
+    <button data-w="100%" class="on">Desktop</button>
+    <button data-w="768px">Tablet</button>
+    <button data-w="390px">Ponsel 390</button>
+    <span id="kombi" style="margin-left:auto"></span>
+    <button id="bunduh" type="button" disabled title="Unduh index.html, config.js, dan data.js aplikasi ini">⬇ Unduh app</button>
+    <button id="bpanel" type="button" aria-controls="ctl" aria-expanded="false">☰ Pengaturan</button>
+  </div>
+  <div id="stage"><iframe id="pv" title="Pratinjau"></iframe></div>
+</main>
+
+<script src="katalog.data.js"></script>
+<script>
+/* Pratinjau template aplikasi: pola sama dengan preview.html landing.
+   Satu aplikasi = tiga berkas: index.html, config.js, <slug>.data.js (kerangka dari kit.donat.id).
+   Berkas dibaca dari folder aplikasi (<slug>/) lewat fetch, jadi buka lewat server (python3 -m http.server), bukan file://.
+   Pratinjau dan unduhan memakai teks yang SAMA (hasil bangun()), jadi isinya selalu sesuai. */
+const KIT='https://kit.donat.id/';
+const VER='2026-12-03a';   /* versi kit untuk semua aplikasi di pratinjau dan unduhan; naikkan setelah kit diperbarui */
+const $=id=>document.getElementById(id);
+const S={slug:'kasir',nama:'',org:'',kota:''};
+const rows=APPS.map(a=>({slug:a[0],nama:a[1],kelompok:a[2],deskripsi:a[3]}));
+const cache={};      /* slug -> {idx, cfg, dat} */
+let last=null,tm=0,tok=0;
+
+/* ---- Daftar aplikasi, dikelompokkan seperti katalog ---- */
+function isiApp(filter){
+  const q=(filter||'').toLowerCase(),per={};
+  rows.forEach(r=>{
+    if(q&&!(r.nama+' '+r.slug+' '+r.deskripsi).toLowerCase().includes(q))return;
+    (per[r.kelompok]=per[r.kelompok]||[]).push(r);
+  });
+  const e=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  $('app').innerHTML=Object.keys(per).map(k=>`<optgroup label="${e(k)}">`+per[k].map(r=>`<option value="${r.slug}"${r.slug===S.slug?' selected':''}>${e(r.nama)}</option>`).join('')+'</optgroup>').join('');
+  $('jml').textContent=rows.length;
+}
+
+/* ---- Pembangun: berkas asli aplikasi + penyesuaian nama ---- */
+const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const asli=(re,t)=>{const m=re.exec(t);return m?m[1]:''};
+function bangun(b){
+  const r=rows.find(x=>x.slug===S.slug),av=new Date().toISOString().slice(0,10).replace(/-/g,'')+'a';
+  const nama0=asli(/"nama":\s*"([^"]*)"/,b.cfg),org0=asli(/"organisasi":\s*"([^"]*)"/,b.cfg);
+  const nama=S.nama||nama0,org=S.org||org0;
+  /* config.js: berkas asli + satu blok penyesuaian di akhir (hanya bila ada yang diubah) */
+  let cfg=b.cfg.replace(/\s*$/,'\n'),ubah=[];
+  if(S.nama)ubah.push('appInfo.nama = '+JSON.stringify(S.nama)+';');
+  if(S.org)ubah.push('appInfo.organisasi = '+JSON.stringify(S.org)+';','if (appInfo.profil) { appInfo.profil.unit = '+JSON.stringify(S.org)+'; }');
+  if(S.kota)ubah.push('if (appInfo.kop) { appInfo.kop.kota = '+JSON.stringify(S.kota)+'; }');
+  if(ubah.length)cfg+='\n/* Penyesuaian dari preview.html */\n'+ubah.join('\n')+'\n';
+  /* index.html: versi kit disamakan; judul, nama menu, dan footer mengikuti nama dan organisasi */
+  let idx=b.idx.replace(/(https:\/\/kit\.donat\.id\/[^"'?]+)\?v=[\w-]+/g,'$1?v='+VER);
+  if(S.nama){
+    idx=idx.replace(/<title>[^<]*<\/title>/,'<title>'+esc(nama)+'</title>')
+      .replace(/(apple-mobile-web-app-title" content=")[^"]*"/,'$1'+esc(nama.slice(0,12).trim())+'"')
+      .replace(/(<div class="logo">[\s\S]*?<\/div>\s*<p>)[^<]*(<\/p>)/,'$1'+esc(nama)+'$2');
+  }
+  if(S.org)idx=idx.replace(/(sidebar-footer">)[^<]*(<br>)/,'$1'+esc(org)+'$2');
+  const dName=r.slug+'.data.js';
+  const unduhIdx=idx.replace('src="config.js"','src="config.js?v='+av+'"').replace('src="'+dName+'"','src="'+dName+'?v='+av+'"');
+  return {r,cfg,dat:b.dat,idx,unduhIdx,nama};
+}
+
+async function ambil(slug){
+  if(cache[slug])return cache[slug];
+  const f=async u=>{const x=await fetch(u,{cache:'no-cache'});if(!x.ok)throw new Error(u+' '+x.status);return x.text()};
+  const [idx,cfg,dat]=await Promise.all([f(slug+'/index.html'),f(slug+'/config.js'),f(slug+'/'+slug+'.data.js')]);
+  return cache[slug]={idx,cfg,dat};
+}
+
+/* ---- Render ---- */
+function render(){
+  const t=++tok,fr=$('pv');
+  ambil(S.slug).then(b=>{
+    if(t!==tok)return;
+    const o=last=bangun(b);
+    /* data: URI + srcdoc, bukan blob: (blob dari halaman berasal null/file:// diblokir di dalam iframe) */
+    const uri=x=>'data:text/javascript;charset=utf-8,'+encodeURIComponent(x);
+    const html=o.idx.replace('src="config.js"','src="'+uri(o.cfg)+'"').replace('src="'+o.r.slug+'.data.js"','src="'+uri(o.dat)+'"');
+    fr.removeAttribute('src');fr.srcdoc=html;
+    ['dlcfg','dldat','dlidx','dlsemua','bunduh'].forEach(i=>$(i).disabled=false);
+    $('kombi').textContent=o.r.kelompok+' · '+o.r.slug;
+    $('info').textContent=o.r.deskripsi;
+    $('nama').placeholder='Bawaan: '+asli(/"nama":\s*"([^"]*)"/,b.cfg);
+    $('org').placeholder='Bawaan: '+asli(/"organisasi":\s*"([^"]*)"/,b.cfg);
+    $('kota').placeholder='Bawaan: '+asli(/"kota":\s*"([^"]*)"/,b.cfg);
+  }).catch(()=>{
+    if(t!==tok)return;
+    /* file:// atau berkas tidak ditemukan: tampilkan aplikasinya saja, tanpa penyesuaian dan unduhan */
+    last=null;
+    ['dlcfg','dldat','dlidx','dlsemua','bunduh'].forEach(i=>$(i).disabled=true);
+    fr.removeAttribute('srcdoc');fr.src=S.slug+'/index.html';
+    $('info').textContent='Berkas aplikasi tidak bisa dibaca (halaman dibuka lewat file://?). Jalankan python3 -m http.server di folder ini, lalu buka http://localhost:8000/preview.html. Pratinjau tanpa penyesuaian tetap ditampilkan.';
+  });
+}
+const tunda=()=>{clearTimeout(tm);tm=setTimeout(render,250)};
+
+/* ---- Unduh ---- */
+function unduh(nama,teks,tipe){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([teks],{type:tipe||'text/javascript'}));a.href=u;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const msg=()=>{$('info').textContent='Taruh index.html, config.js, dan '+S.slug+'.data.js dalam satu folder, lalu unggah ke hosting statis apa pun.'};
+$('dlcfg').onclick=()=>{if(last){unduh('config.js',last.cfg);msg()}};
+$('dldat').onclick=()=>{if(last){unduh(last.r.slug+'.data.js',last.dat);msg()}};
+$('dlidx').onclick=()=>{if(last){unduh('index.html',last.unduhIdx,'text/html');msg()}};
+$('bunduh').onclick=$('dlsemua').onclick=()=>{if(!last)return;const o=last;
+  [['index.html',o.unduhIdx,'text/html'],['config.js',o.cfg],[o.r.slug+'.data.js',o.dat]].forEach((x,i)=>setTimeout(()=>unduh(x[0],x[1],x[2]),i*350));msg()};
+
+/* ---- Event ---- */
+$('app').onchange=e=>{S.slug=e.target.value;S.nama=S.org=S.kota='';['nama','org','kota'].forEach(i=>$(i).value='');history.replaceState(null,'','?app='+S.slug);render()};
+$('cari').oninput=e=>isiApp(e.target.value);
+['nama','org','kota'].forEach(k=>$(k).oninput=e=>{S[k]=e.target.value.trim();tunda()});
+document.querySelectorAll('#bar [data-w]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#bar [data-w]').forEach(x=>x.classList.toggle('on',x===b));
+  $('pv').style.width=b.dataset.w;
+});
+const panel=o=>{$('ctl').classList.toggle('buka',o);$('tabir').classList.toggle('buka',o);$('ctl').setAttribute('aria-hidden',o?'false':'true');$('bpanel').setAttribute('aria-expanded',o?'true':'false')};
+$('bpanel').onclick=()=>panel(!$('ctl').classList.contains('buka'));
+$('tutup').onclick=$('tabir').onclick=()=>panel(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
+
+/* ---- Mulai: ?app=<slug> (atau ?niche=<slug>); tanpa parameter atau slug tidak ada = kasir ---- */
+(function(){
+  const p=new URLSearchParams(location.search),q=p.get('app')||p.get('niche');
+  S.slug=rows.some(r=>r.slug===q)?q:'kasir';
+  isiApp();render();
+})();
+</script>
+</body>
+</html>
