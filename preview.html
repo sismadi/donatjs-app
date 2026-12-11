@@ -32,8 +32,9 @@ button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
 main{display:flex;flex-direction:column;min-width:0;height:100vh}
 #bar{padding:8px 12px;border-bottom:1px solid var(--ln);background:var(--pn);display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mu);flex-wrap:wrap}
 #bar button{width:auto;padding:4px 10px}
-#stage{flex:1;display:flex;justify-content:center;background:var(--bg);overflow:auto}
-iframe{border:0;background:#fff;height:100%;width:100%;max-width:100%;transition:width .2s}
+#stage{flex:1;position:relative;background:var(--bg);overflow:hidden;--w:100%}
+/* dua iframe ditumpuk: yang baru dimuat tersembunyi, ditukar setelah siap (tanpa kedip) */
+iframe{border:0;background:#fff;position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:var(--w);max-width:100%;transition:width .2s}
 </style>
 </head>
 <body>
@@ -74,7 +75,7 @@ iframe{border:0;background:#fff;height:100%;width:100%;max-width:100%;transition
     <button id="bunduh" type="button" disabled title="Unduh index.html, config.js, dan data.js aplikasi ini">⬇ Unduh app</button>
     <button id="bpanel" type="button" aria-controls="ctl" aria-expanded="false">☰ Pengaturan</button>
   </div>
-  <div id="stage"><iframe id="pv" title="Pratinjau"></iframe></div>
+  <div id="stage"></div>
 </main>
 
 <script src="katalog.data.js"></script>
@@ -136,16 +137,43 @@ async function ambil(slug){
   return cache[slug]={idx,cfg,dat};
 }
 
-/* ---- Render ---- */
+/* ---- Render ----
+   Isi aplikasi ditulis ke iframe lewat document.write, bukan srcdoc: dokumen srcdoc (about:srcdoc) menolak history.pushState,
+   sehingga menu samping (navigate di script.js kit) gagal. Dokumen hasil document.write memakai alamat preview.html,
+   jadi pushState('?rute') sah dan menu bekerja. Alamat iframe dibersihkan dulu agar router mulai dari beranda
+   (atau dari rute yang sedang dibuka bila hanya nama yang diubah). */
+let aktif=null,aktifSlug='',tunggu=null;
+function iframeBaru(){const f=document.createElement('iframe');f.title='Pratinjau';f.style.visibility='hidden';$('stage').appendChild(f);return f}
+function tampil(f){
+  if(!f.isConnected)return;
+  if(aktif&&aktif!==f)aktif.remove();
+  f.style.visibility='visible';aktif=f;if(tunggu===f)tunggu=null;
+}
+function tulis(html,slug){
+  if(tunggu)tunggu.remove();
+  let rute='';
+  try{if(aktif&&aktifSlug===slug)rute=aktif.contentWindow.location.search||''}catch(e){}
+  const f=tunggu=iframeBaru(),w=f.contentWindow,d=w.document;
+  let selesai=false;const fin=()=>{if(selesai)return;selesai=true;setTimeout(()=>{tampil(f);aktifSlug=slug},150)};
+  d.open();
+  try{w.history.replaceState(null,'',w.location.pathname+rute)}catch(e){}
+  w.addEventListener('load',fin);
+  d.write(html);d.close();
+  setTimeout(fin,4000);   /* cadangan bila kit lambat dimuat */
+}
+function tulisSrc(slug){
+  if(tunggu)tunggu.remove();
+  const f=tunggu=iframeBaru();f.onload=()=>{tampil(f);aktifSlug=slug};f.src=slug+'/index.html';
+}
 function render(){
-  const t=++tok,fr=$('pv');
+  const t=++tok;
   ambil(S.slug).then(b=>{
     if(t!==tok)return;
     const o=last=bangun(b);
-    /* data: URI + srcdoc, bukan blob: (blob dari halaman berasal null/file:// diblokir di dalam iframe) */
+    /* skrip config dan data disisipkan sebagai data: URI (blob: diblokir di dalam iframe saat dibuka dari file://) */
     const uri=x=>'data:text/javascript;charset=utf-8,'+encodeURIComponent(x);
     const html=o.idx.replace('src="config.js"','src="'+uri(o.cfg)+'"').replace('src="'+o.r.slug+'.data.js"','src="'+uri(o.dat)+'"');
-    fr.removeAttribute('src');fr.srcdoc=html;
+    tulis(html,o.r.slug);
     ['dlcfg','dldat','dlidx','dlsemua','bunduh'].forEach(i=>$(i).disabled=false);
     $('kombi').textContent=o.r.kelompok+' · '+o.r.slug;
     $('info').textContent=o.r.deskripsi;
@@ -157,7 +185,7 @@ function render(){
     /* file:// atau berkas tidak ditemukan: tampilkan aplikasinya saja, tanpa penyesuaian dan unduhan */
     last=null;
     ['dlcfg','dldat','dlidx','dlsemua','bunduh'].forEach(i=>$(i).disabled=true);
-    fr.removeAttribute('srcdoc');fr.src=S.slug+'/index.html';
+    tulisSrc(S.slug);
     $('info').textContent='Berkas aplikasi tidak bisa dibaca (halaman dibuka lewat file://?). Jalankan python3 -m http.server di folder ini, lalu buka http://localhost:8000/preview.html. Pratinjau tanpa penyesuaian tetap ditampilkan.';
   });
 }
@@ -173,22 +201,24 @@ $('bunduh').onclick=$('dlsemua').onclick=()=>{if(!last)return;const o=last;
   [['index.html',o.unduhIdx,'text/html'],['config.js',o.cfg],[o.r.slug+'.data.js',o.dat]].forEach((x,i)=>setTimeout(()=>unduh(x[0],x[1],x[2]),i*350));msg()};
 
 /* ---- Event ---- */
-$('app').onchange=e=>{S.slug=e.target.value;S.nama=S.org=S.kota='';['nama','org','kota'].forEach(i=>$(i).value='');history.replaceState(null,'','?app='+S.slug);render()};
+$('app').onchange=e=>{S.slug=e.target.value;S.nama=S.org=S.kota='';['nama','org','kota'].forEach(i=>$(i).value='');history.replaceState(null,'',location.pathname+'#'+S.slug);render()};
 $('cari').oninput=e=>isiApp(e.target.value);
 ['nama','org','kota'].forEach(k=>$(k).oninput=e=>{S[k]=e.target.value.trim();tunda()});
 document.querySelectorAll('#bar [data-w]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#bar [data-w]').forEach(x=>x.classList.toggle('on',x===b));
-  $('pv').style.width=b.dataset.w;
+  $('stage').style.setProperty('--w',b.dataset.w);
 });
 const panel=o=>{$('ctl').classList.toggle('buka',o);$('tabir').classList.toggle('buka',o);$('ctl').setAttribute('aria-hidden',o?'false':'true');$('bpanel').setAttribute('aria-expanded',o?'true':'false')};
 $('bpanel').onclick=()=>panel(!$('ctl').classList.contains('buka'));
 $('tutup').onclick=$('tabir').onclick=()=>panel(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
 
-/* ---- Mulai: ?app=<slug> (atau ?niche=<slug>); tanpa parameter atau slug tidak ada = kasir ---- */
+/* ---- Mulai: #<slug>, ?app=<slug>, atau ?niche=<slug>; tanpa itu atau slug tidak ada = kasir.
+   Query dipindah ke hash: alamat halaman ini dipakai iframe, dan router aplikasi membaca ?rute dari alamat itu ---- */
 (function(){
-  const p=new URLSearchParams(location.search),q=p.get('app')||p.get('niche');
+  const p=new URLSearchParams(location.search),q=p.get('app')||p.get('niche')||location.hash.slice(1);
   S.slug=rows.some(r=>r.slug===q)?q:'kasir';
+  history.replaceState(null,'',location.pathname+'#'+S.slug);
   isiApp();render();
 })();
 </script>
