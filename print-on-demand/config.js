@@ -51,9 +51,16 @@ var appBeranda = {
   "istilah": "Pesanan",
   "tunggu": "Baru",
   "tungguTeks": "belum diproduksi",
+  /* Kunci landing (dibaca landing.js lewat beranda.js): tema, hero, gerak, ikon*, logo, detik, slides.
+     hero.gen dan slides[].gen = ilustrasi gen.js "slug/varian/mode" (slug niche = print-on-demand). */
+  "tema": {"palet": "laut", "font": "sans", "sudut": "bulat", "kartu": "bayangan"},
+  "hero": {"layout": "foto", "gen": "print-on-demand/0/scene", "gelap": 0.6, "tinggi": 460, "tinggiPonsel": 560},
+  "gerak": {"hero": "geser", "kartu": "angkat"},
+  "ikonOpasitas": 0.12, "logo": "donat", "detik": 7,
   "slides": [
     {
       "kelas": "v0",
+      "gen":"print-on-demand/1/scene",
       "art": "printer",
       "judul": "Print on Demand",
       "teks": "Produk cetak, pesanan, dan produksi. Editor desain belum ada; berkas desain dirujuk lewat keterangan.",
@@ -70,6 +77,7 @@ var appBeranda = {
     },
     {
       "kelas": "v1",
+      "gen":"print-on-demand/2/scene",
       "art": "struk",
       "pill": "Pesanan",
       "judul": "Dari baru sampai dikirim",
@@ -87,6 +95,7 @@ var appBeranda = {
     },
     {
       "kelas": "v2",
+      "gen":"print-on-demand/3/scene",
       "art": "laporan",
       "pill": "Laporan",
       "judul": "Laporan siap cetak",
@@ -190,6 +199,35 @@ var appBeranda = {
     ]
   }
 };
+
+// Warna aksen per palet. laut = aksen asli aksen.js (navy, biru, emas, langit, hijau, indigo), maka kosong.
+// Palet lain: biru dan navy ikut tema (--pColor, --pDarkColor) agar benda ilustrasi hero senada; emas, langit, hijau, indigo dipilih selaras dengan palet.
+var appAksenPalet = {
+  laut: {},
+  hutan:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f2c14e", langit: "#4fb3bf", hijau: "#9bd36a", indigo: "#5b6fc9" },
+  senja:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#fcd34d", langit: "#38a3c4", hijau: "#5aa469", indigo: "#7c5cbf" },
+  anggur: { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f4c95d", langit: "#5bb5d9", hijau: "#58b28a", indigo: "#6366d1" },
+  batu:   { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f2b544", langit: "#4fa3d1", hijau: "#4fa57a", indigo: "#6b73c9" },
+  mawar:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f6c453", langit: "#4fb0c6", hijau: "#58b08a", indigo: "#7c6bd6" },
+  emas:   { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f7d58b", langit: "#5fb3c9", hijau: "#6a9e5b", indigo: "#6b5b95" }
+};
+var appAksen = {
+  // lapisan: false = tanpa lapisan gelap transparan di atas hero; bulat: false = tanpa bulatan transparan besar.
+  // warna dasar hero mengikuti tema (appBeranda.tema.palet): --pColor ke --pDarkColor.
+  ilustrasi: { benda: "aksen", latar: ["var(--pColor)", "var(--pDarkColor)"], lapisan: false, bulat: false, kilau: true },
+  // latar dari gen.js: pada = "body" atau selector; gen = "b-xxx" (prop) atau "slug/varian/mode" (scene); daftar = bergilir per elemen
+  latar: [
+    // body: donut chart besar berputar pelan di kanan atas, dan satu kecil di kanan bawah
+    { pada: "body", gen: "b-don", ukuran: 380, posisi: { kanan: -120, atas: -120 }, opasitas: 0.14, putar: 160 },
+    { pada: "body", gen: "b-don", ukuran: 120, posisi: { kanan: "6%", bawah: "8%" }, opasitas: 0.14 },
+    // hero: cincin donut chart di sudut kanan atas (depan: tampil di atas slide)
+    { pada: ".lp-slider", gen: "b-don", ukuran: 230, posisi: { kanan: -70, atas: -70 }, opasitas: 0.4, depan: true },
+    // kartu angka: bentuk bergilir per kartu
+    { pada: ".card.aksen", gen: ["b-gra", "b-don", "b-pie"], ukuran: 40, posisi: { kanan: 14, bawah: 8 }, opasitas: 0.55 }
+  ]
+};
+// pilih warna aksen sesuai palet aktif; palet tidak dikenal = aksen asli
+appAksen.warna = appAksenPalet[appBeranda.tema.palet] || {};
 
 var menuData = {
   "rute": {"beranda":"beranda/beranda/1","dashboard":"beranda/dashboard/1","profil":"beranda/profil/1","m_pelanggan-m_pelanggan":"m_pelanggan/m_pelanggan/1","m_produk-m_produk":"m_produk/m_produk/1","m_pesanan-m_pesanan":"m_pesanan/m_pesanan/1","lap-bulanan":"lap/bulanan/semua","lap-rekap":"lap/rekap/semua"},

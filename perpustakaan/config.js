@@ -50,10 +50,16 @@ var appBeranda = {
   "istilah": "Peminjaman",
   "tunggu": "Dipinjam",
   "tungguTeks": "belum kembali",
+  /* Kunci landing (dibaca landing.js lewat beranda.js): tema, hero, gerak, ikon*, logo, detik, slides.
+     hero.gen dan slides[].gen = ilustrasi gen.js "slug/varian/mode" (slug niche = perpustakaan). */
+  "tema": {"palet": "laut", "font": "sans", "sudut": "bulat", "kartu": "bayangan"},
+  "hero": {"layout": "foto", "gen": "perpustakaan/0/scene", "gelap": 0.6, "tinggi": 460, "tinggiPonsel": 560},
+  "gerak": {"hero": "geser", "kartu": "angkat"},
+  "ikonOpasitas": 0.12, "logo": "donat", "detik": 7,
   "slides": [
-    {"kelas":"v0","art":"buku","judul":"Perpustakaan","teks":"Kelola koleksi buku, anggota, dan peminjaman dari satu aplikasi.","tombol":[["Buka Dashboard","dashboard"],["Daftar Buku","m_buku-m_buku"]]},
-    {"kelas":"v1","art":"calendar","pill":"Peminjaman","judul":"Dari dipinjam sampai kembali","teks":"Catat peminjaman dan pengembalian buku. Saat ini {tunggu} peminjaman belum kembali.","tombol":[["Peminjaman","m_peminjaman-m_peminjaman"],["Peminjaman per Bulan","lap-bulanan"]]},
-    {"kelas":"v2","art":"laporan","pill":"Laporan","judul":"Laporan siap cetak","teks":"{buku} judul buku dalam {kategori} kategori, dengan {anggota} anggota terdaftar.","tombol":[["Rekap Buku","lap-rekap"],["Anggota","m_anggota-m_anggota"]]}
+    {"kelas":"v0","gen":"perpustakaan/1/scene","art":"buku","judul":"Perpustakaan","teks":"Kelola koleksi buku, anggota, dan peminjaman dari satu aplikasi.","tombol":[["Buka Dashboard","dashboard"],["Daftar Buku","m_buku-m_buku"]]},
+    {"kelas":"v1","gen":"perpustakaan/2/scene","art":"calendar","pill":"Peminjaman","judul":"Dari dipinjam sampai kembali","teks":"Catat peminjaman dan pengembalian buku. Saat ini {tunggu} peminjaman belum kembali.","tombol":[["Peminjaman","m_peminjaman-m_peminjaman"],["Peminjaman per Bulan","lap-bulanan"]]},
+    {"kelas":"v2","gen":"perpustakaan/3/scene","art":"laporan","pill":"Laporan","judul":"Laporan siap cetak","teks":"{buku} judul buku dalam {kategori} kategori, dengan {anggota} anggota terdaftar.","tombol":[["Rekap Buku","lap-rekap"],["Anggota","m_anggota-m_anggota"]]}
   ],
   "kpi": [
     {"nama":"Jumlah Judul","icon":"buku","tb":"buku"},
@@ -71,6 +77,35 @@ var appBeranda = {
   "terbaru": {"tb":"peminjaman","tgl":"tgl","kolom":["tgl","nomor","anggota_id","#buku"]},
   "alur": {"judul":"Satu alur dari koleksi ke laporan","teks":"Setiap peminjaman dicatat sekali, lalu dipakai oleh bukti pinjam, laporan, dan dashboard.","langkah":[["Kategori dan Buku","Koleksi buku dan stok eksemplar."],["Anggota","Data anggota yang boleh meminjam."],["Peminjaman","Dipinjam lalu dikembalikan; buku ada di tab."],["Laporan","Rekap koleksi dan peminjaman per bulan."]]}
 };
+
+// Warna aksen per palet. laut = aksen asli aksen.js (navy, biru, emas, langit, hijau, indigo), maka kosong.
+// Palet lain: biru dan navy ikut tema (--pColor, --pDarkColor) agar benda ilustrasi hero senada; emas, langit, hijau, indigo dipilih selaras dengan palet.
+var appAksenPalet = {
+  laut: {},
+  hutan:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f2c14e", langit: "#4fb3bf", hijau: "#9bd36a", indigo: "#5b6fc9" },
+  senja:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#fcd34d", langit: "#38a3c4", hijau: "#5aa469", indigo: "#7c5cbf" },
+  anggur: { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f4c95d", langit: "#5bb5d9", hijau: "#58b28a", indigo: "#6366d1" },
+  batu:   { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f2b544", langit: "#4fa3d1", hijau: "#4fa57a", indigo: "#6b73c9" },
+  mawar:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f6c453", langit: "#4fb0c6", hijau: "#58b08a", indigo: "#7c6bd6" },
+  emas:   { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f7d58b", langit: "#5fb3c9", hijau: "#6a9e5b", indigo: "#6b5b95" }
+};
+var appAksen = {
+  // lapisan: false = tanpa lapisan gelap transparan di atas hero; bulat: false = tanpa bulatan transparan besar.
+  // warna dasar hero mengikuti tema (appBeranda.tema.palet): --pColor ke --pDarkColor.
+  ilustrasi: { benda: "aksen", latar: ["var(--pColor)", "var(--pDarkColor)"], lapisan: false, bulat: false, kilau: true },
+  // latar dari gen.js: pada = "body" atau selector; gen = "b-xxx" (prop) atau "slug/varian/mode" (scene); daftar = bergilir per elemen
+  latar: [
+    // body: donut chart besar berputar pelan di kanan atas, dan satu kecil di kanan bawah
+    { pada: "body", gen: "b-don", ukuran: 380, posisi: { kanan: -120, atas: -120 }, opasitas: 0.14, putar: 160 },
+    { pada: "body", gen: "b-don", ukuran: 120, posisi: { kanan: "6%", bawah: "8%" }, opasitas: 0.14 },
+    // hero: cincin donut chart di sudut kanan atas (depan: tampil di atas slide)
+    { pada: ".lp-slider", gen: "b-don", ukuran: 230, posisi: { kanan: -70, atas: -70 }, opasitas: 0.4, depan: true },
+    // kartu angka: bentuk bergilir per kartu
+    { pada: ".card.aksen", gen: ["b-gra", "b-don", "b-pie"], ukuran: 40, posisi: { kanan: 14, bawah: 8 }, opasitas: 0.55 }
+  ]
+};
+// pilih warna aksen sesuai palet aktif; palet tidak dikenal = aksen asli
+appAksen.warna = appAksenPalet[appBeranda.tema.palet] || {};
 
 var menuData = {
   "rute": { "beranda": "beranda/beranda/1", "dashboard": "beranda/dashboard/1", "profil": "beranda/profil/1", "m_kategori-m_kategori": "m_kategori/m_kategori/1", "m_buku-m_buku": "m_buku/m_buku/1", "m_anggota-m_anggota": "m_anggota/m_anggota/1", "m_peminjaman-m_peminjaman": "m_peminjaman/m_peminjaman/1", "lap-rekap": "lap/rekap/1", "lap-bulanan": "lap/bulanan/semua" },
