@@ -72,7 +72,7 @@ iframe{border:0;background:#fff;position:absolute;top:0;bottom:0;left:50%;transf
     <button data-w="768px">Tablet</button>
     <button data-w="390px">Ponsel 390</button>
     <span id="kombi" style="margin-left:auto"></span>
-    <button id="bunduh" type="button" disabled title="Unduh index.html, config.js, dan data.js aplikasi ini">⬇ Unduh app</button>
+    <button id="bunduh" type="button" disabled title="Unduh index.html, config.js, data.js, dan sw.js aplikasi ini">⬇ Unduh app</button>
     <button id="bpanel" type="button" aria-controls="ctl" aria-expanded="false">☰ Pengaturan</button>
   </div>
   <div id="stage"></div>
@@ -173,7 +173,8 @@ function render(){
     /* skrip config dan data disisipkan sebagai data: URI (blob: diblokir di dalam iframe saat dibuka dari file://) */
     const uri=x=>'data:text/javascript;charset=utf-8,'+encodeURIComponent(x);
     const html=o.idx.replace('src="config.js"','src="'+uri(o.cfg)+'"').replace('src="'+o.r.slug+'.data.js"','src="'+uri(o.dat)+'"');
-    tulis(html,o.r.slug);
+    /* pratinjau tidak mendaftarkan PWA */
+    tulis(html.replace(/<script src="[^"]*\/pwa\.js[^"]*" defer><\/script>\r?\n?/,''),o.r.slug);
     ['dlcfg','dldat','dlidx','dlsemua','bunduh'].forEach(i=>$(i).disabled=false);
     $('kombi').textContent=o.r.kelompok+' · '+o.r.slug;
     $('info').textContent=o.r.deskripsi;
@@ -193,12 +194,12 @@ const tunda=()=>{clearTimeout(tm);tm=setTimeout(render,250)};
 
 /* ---- Unduh ---- */
 function unduh(nama,teks,tipe){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([teks],{type:tipe||'text/javascript'}));a.href=u;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-const msg=()=>{$('info').textContent='Taruh index.html, config.js, dan '+S.slug+'.data.js dalam satu folder, lalu unggah ke hosting statis apa pun.'};
+const msg=()=>{$('info').textContent='Taruh index.html, config.js, '+S.slug+'.data.js, dan sw.js dalam satu folder, lalu unggah ke hosting statis apa pun.'};
 $('dlcfg').onclick=()=>{if(last){unduh('config.js',last.cfg);msg()}};
 $('dldat').onclick=()=>{if(last){unduh(last.r.slug+'.data.js',last.dat);msg()}};
 $('dlidx').onclick=()=>{if(last){unduh('index.html',last.unduhIdx,'text/html');msg()}};
 $('bunduh').onclick=$('dlsemua').onclick=()=>{if(!last)return;const o=last;
-  [['index.html',o.unduhIdx,'text/html'],['config.js',o.cfg],[o.r.slug+'.data.js',o.dat]].forEach((x,i)=>setTimeout(()=>unduh(x[0],x[1],x[2]),i*350));msg()};
+  [['index.html',o.unduhIdx,'text/html'],['config.js',o.cfg],[o.r.slug+'.data.js',o.dat],['sw.js',"importScripts('https://kit.donat.id/pwa/sw-kit.js');\n"]].forEach((x,i)=>setTimeout(()=>unduh(x[0],x[1],x[2]),i*350));msg()};
 
 /* ---- Event ---- */
 $('app').onchange=e=>{S.slug=e.target.value;S.nama=S.org=S.kota='';['nama','org','kota'].forEach(i=>$(i).value='');history.replaceState(null,'',location.pathname+'#'+S.slug);render()};
