@@ -7,13 +7,17 @@
 - Demo: `https://app.donat.id/<slug>`, mis. <https://app.donat.id/kasir>
 - Daftar semua aplikasi dan kelompoknya: [`katalog.data.js`](katalog.data.js) atau <https://app.donat.id/>
 
+## Jasa pemasangan (opsional)
+
+Aplikasi gratis dan bisa dipasang sendiri. Bila ingin dibantu, tersedia jasa pemasangan dan dukungan berbayar: lihat <https://app.donat.id/#harga>.
+
 ## Struktur
 
 ```
 katalog.data.js     daftar aplikasi: [slug, nama, kelompok, deskripsi]
 index.html          halaman katalog
 preview.html        pratinjau dan unduh aplikasi
-cert/               halaman pendaftaran lisensi
+cert/               pendaftaran jasa dan cek sertifikat
 <slug>/
   index.html        kerangka halaman, memuat kit dari kit.donat.id
   config.js         identitas, menu, halaman, hitungan, laporan, dokumen cetak
